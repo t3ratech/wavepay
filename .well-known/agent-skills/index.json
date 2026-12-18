@@ -4,9 +4,9 @@
     {
       "name": "wavepay",
       "type": "skill-md",
-      "description": "Register a merchant, price a product, create hosted or wallet checkouts, poll settlement, run subscriptions, instalments and refunds, and verify licences on T3rnel WavePay.",
+      "description": "Register a merchant, price a product, create localized USD checkout sessions, embed payme.js buttons, manage coupons, pull /v3/events & /v3/payments, run subscriptions, instalments and refunds, and verify licences on T3rnel WavePay.",
       "url": "https://wavepay.t3ratech.co.zw/skill.md",
-      "digest": "sha256:828af148478afc227b3449cfd016be370b55c3ddf9c264685c7d7b12b345ab67"
+      "digest": "sha256:81bf1086a6213f19ff8e10377c77fd4252e8eac622ad0c64ac50dc3ffda77dac"
     }
   ]
 }

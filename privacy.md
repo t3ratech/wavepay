@@ -46,7 +46,7 @@ Our processors operate worldwide, so data may be processed outside Zimbabwe. We 
 
 ## Retention
 
-We keep payment and ledger records for as long as financial record-keeping requires, buyer contact data only as long as it is needed to settle, support and receipt a payment, and operational logs for a short period. Ask us to delete what the law does not require us to keep.
+We keep immutable financial audit and settlement ledger records for seven years as financial record-keeping requires, redact buyer contact details on settled one-off payments after 183 days (while active subscriptions and licence holders keep the contact needed to serve them), and retain operational logs and pull events according to your plan window (7 to 365 days). Ask us to delete what the law does not require us to keep.
 
 ## Your rights
 

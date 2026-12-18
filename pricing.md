@@ -16,10 +16,10 @@ $0 forever
 
 For trying it out: 25 payments a month, test mode, one site. It stops at the cap and never charges.
 
-- 25 payments a month
-- Test mode with fake money
-- One site
-- Signed webhooks and a payments ledger
+- 25 USD payments a month
+- Test mode with fake money & 24 buyer languages
+- One site with payme.js buttons & payment links
+- 48h webhook retries & 7-day /v3/events pull
 - Stops at the cap and never charges
 
 Register free
@@ -32,10 +32,10 @@ $49 USD / month
 
 500 payments included, ten sites, subscriptions, instalments and coupons. After 500, a small percentage.
 
-- 500 payments included
+- 500 USD payments included
 - Then 2.25% of each payment (minimum 10 cents), falling with volume
-- Ten sites, coupons, subscriptions, instalments (BNPL)
-- Own PayPal account, Paynow, EcoCash, crypto
+- Ten sites, percent/fixed coupons, 90-day event pull, subscriptions, BNPL
+- Own PayPal account, Paynow (all 5 wallets), 2Checkout, crypto
 - Reaches $499 at 2,500 payments of $10, exactly Scale's price
 
 Start with Growth
@@ -46,9 +46,9 @@ $499 USD / month
 
 2,500 payments included, unlimited sites, priority support and a response-time promise. After 2,500, a lower percentage.
 
-- 2,500 payments included
+- 2,500 USD payments included
 - Then 1.0% falling to 0.4% on larger volumes
-- Unlimited sites and priority support
+- Unlimited sites, 365-day event pull & priority support
 - Response-time promise for production incidents
 - You always pay the cheaper of Growth and Scale
 
@@ -113,12 +113,17 @@ Each extra payment pays a percentage of its value, by its number in the month, w
 
 Provider fees, bank charges and the transfer tax are paid by you to the provider at cost: WavePay adds no markup to them. Billed monthly in arrears as one invoice with Paynow and PayPal pay links.
 
-## Start in one request
+## Start in two requests
 
 ```
-# Register: returns your live key and a test key (shown once)
+# 1. Register: returns your live key and a test key (shown once)
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register -H 'content-type: application/json' \
   -d '{"name":"My product","ownerEmail":"you@example.com"}'
+
+# 2. Create a localized v3 checkout session (or embed payme.js)
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
+  -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
 
-Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) server at `/mcp` exposes it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).
+Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) endpoints at `/v3/mcp` and `/mcp` expose it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).

@@ -8,13 +8,13 @@ One-file version of https://wavepay.t3ratech.co.zw/docs/index.html for language 
 
 1. `POST /v2/register` `{name, ownerEmail}` returns a live key and a test key (shown once).
 2. Use the `mk_test_…` key for fake-money testing; same routes, simulator settlement.
-3. `POST /v2/checkouts` `{productId, planId, provider, email}` with an `Idempotency-Key` header; send the buyer to `checkoutUrl`; read `GET /v2/checkouts/<reference>/status` or take the signed webhook.
+3. `POST /v3/checkout/sessions` (with `Authorization: Bearer mk_…`) creates a hosted session in 24 languages (plus `payme.js` buttons, payment links, coupons, and 48h retried webhooks / `/v3/events` pull). Or use `POST /v2/checkouts` with `Idempotency-Key`.
 
-Money is in minor units. Internal routes take the key in `x-wavepay-service-key`. Providers: paynow, paynow-mobile, paypal, crypto (method = rail id), twocheckout where enabled.
+Money is USD minor units. `/v3` accepts `Authorization: Bearer mk_…` or `x-wavepay-service-key`; `/v2/internal` uses `x-wavepay-service-key`. Providers: paynow (EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Visa, Mastercard), paynow-mobile, paypal, crypto (method = rail id), twocheckout where enabled.
 
 ## Checkouts and payments
 
-Create a checkout for a plan, send the buyer to the hosted page (or push a wallet prompt), and read the result.
+Create a checkout or v3 hosted session/link/button, send the buyer to the hosted page (or push a wallet prompt), and read the result.
 
 #### `GET /v2/providers`
 
@@ -128,9 +128,205 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal
   -d '{"reference":"…","otp":"…"}'
 ```
 
+#### `GET /v3/providers`
+
+Enabled payment rails in USD (PayNow with EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Cards; PayPal; 2Checkout; USDT-BSC; 11 Crypto rails)
+
+Authentication: None (public)
+
+Responses: 200 { providers, currency: 'USD' }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers
+```
+
+#### `GET /v3/checkout/sessions`
+
+List merchant checkout sessions
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { sessions }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/checkout/sessions`
+
+Create a hosted WavePay v3 checkout session (USD, optional merchant coupon and localized buyer UI)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `productId` (string), `planId` (string), `amountMinor` (integer), `currency` (USD), `couponCode` (string), `locale` (string), `customerEmail` (string), `clientReferenceId` (string), `successUrl` (string), `cancelUrl` (string)
+
+Responses: 201 { id, url, status, amountMinor, discountMinor, currency }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","amountMinor":0,"currency":"USD","couponCode":"…","locale":"…","customerEmail":"…","clientReferenceId":"…","successUrl":"…","cancelUrl":"…"}'
+```
+
+#### `GET /v3/checkout-sessions`
+
+List merchant checkout sessions (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { sessions }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/checkout-sessions`
+
+Create a hosted WavePay v3 checkout session (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 201 { id, url, status, amountMinor, discountMinor, currency }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `GET /v3/checkout/sessions/{id}`
+
+Fetch a single checkout session
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 CheckoutSession object; 404 NOT_FOUND
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/checkout/sessions/{id}/expire`
+
+Expire an open checkout session immediately and emit checkout.session.expired
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, status: 'expired' }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id>/expire \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `GET /v3/payment-links`
+
+List reusable payment links
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { sessions }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/payment-links`
+
+Create a reusable payment link
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `productId` (string), `planId` (string), `amountMinor` (integer), `title` (string)
+
+Responses: 201 Reusable Payment Link object
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","amountMinor":0,"title":"…"}'
+```
+
+#### `POST /v3/payment-links/{id}/disable`
+
+Disable a reusable payment link
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, status }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `GET /v3/buttons`
+
+List payme.js embeddable buttons
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { buttons }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/buttons`
+
+Create a payme.js checkout button configuration
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `productId` (string), `planId` (string), `label` (string), `amountMinor` (integer), `theme` (dark|light), `locale` (string)
+
+Responses: 201 Button configuration
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","label":"…","amountMinor":0,"theme":"dark","locale":"…"}'
+```
+
+#### `POST /v3/buttons/{id}/disable`
+
+Disable a payme.js button configuration
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, active: false }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/public/button-sessions`
+
+Mint an ephemeral Checkout Session when a buyer clicks a payme.js button (supports open-amount donations)
+
+Authentication: None (public)
+
+Body (JSON): `buttonId` (string), `amountMinor` (integer), `customerEmail` (string), `clientReferenceId` (string), `locale` (string), `successUrl` (string), `cancelUrl` (string)
+
+Responses: 201 { id, url, locale, expiresAt }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/public/button-sessions \
+  -H 'content-type: application/json' \
+  -d '{"buttonId":"…","amountMinor":0,"customerEmail":"…","clientReferenceId":"…","locale":"…","successUrl":"…","cancelUrl":"…"}'
+```
+
 ## Merchants, sites and keys
 
-Register, receive keys, bind products to sites, and read what a key can sell.
+Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
 #### `POST /v2/register`
 
@@ -172,6 +368,107 @@ Responses: 200 { webhookUrl, secret }
 ```sh
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal/sites/webhook \
   -H 'x-wavepay-service-key: mk_live_…'
+```
+
+#### `GET /v3/health`
+
+Database-backed readiness and health check
+
+Authentication: None (public)
+
+Responses: 200 { status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' }; 503 Database unconfigured or unreachable
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/health
+```
+
+#### `GET /v3/languages`
+
+List all 24 supported buyer checkout, email, and receipt languages including RTL scripts (ar, arz, ur)
+
+Authentication: None (public)
+
+Responses: 200 { version, default, rtl, count: 24, languages }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages
+```
+
+#### `GET /v3/customers`
+
+List merchant customers
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { customers }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/customers`
+
+Create or upsert a customer by normalized email
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `email` (string), `name` (string), `phone` (string), `preferredLocale` (string)
+
+Responses: 201 Customer object
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"email":"…","name":"…","phone":"…","preferredLocale":"…"}'
+```
+
+#### `GET /v3/products`
+
+List active catalog products
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { products }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/products`
+
+Create or update a merchant product
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `id` (string), `name` (string), `returnUrl` (string)
+
+Responses: 201 { id, name, active }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"id":"…","name":"…","returnUrl":"…"}'
+```
+
+#### `POST /v3/products/{id}/plans`
+
+Create or update a plan and USD price across rails
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `id` (string), `name` (string), `amountMinor` (integer)
+
+Responses: 201 { productId, planId, amountMinor, currency: 'USD' }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products/<id>/plans \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"id":"…","name":"…","amountMinor":0}'
 ```
 
 ## Where the money lands
@@ -527,6 +824,199 @@ Responses: 200 Recovery email sent
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensing/recover
 ```
 
+## Coupons and promotions
+
+Discounts as data, minted by the merchant.
+
+#### `GET /v3/coupons`
+
+List merchant discount coupons
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { coupons }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/coupons`
+
+Create a percentage or fixed USD merchant coupon
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `code` (string), `kind` (percent|fixed), `percentOff` (integer), `amountMinor` (integer), `maxRedemptions` (integer)
+
+Responses: 201 MerchantCoupon object
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"code":"…","kind":"percent","percentOff":0,"amountMinor":0,"maxRedemptions":0}'
+```
+
+#### `GET /v3/coupons/{id}`
+
+Inspect a merchant coupon and its redemptions
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { coupon, redemptions }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `DELETE /v3/coupons/{id}`
+
+Disable a merchant coupon
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, active: false }
+
+```sh
+curl -sX DELETE https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/coupons/{id}/disable`
+
+Disable a merchant coupon (POST alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, active: false }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+## Webhooks and the ledger
+
+Signed settlement webhooks (including v3 48-hour retries, 24-hour dual-secret rotation and exhausted alerts), USD settlement pull, and cursor-paged event streams.
+
+#### `GET /v3/events`
+
+Cursor-paged pull API for missed or polling-based merchant events
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { events, nextCursor, hasMore }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/events/replay`
+
+Re-queue specific outbox events onto webhook deliveries
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `eventId` (string), `eventIds` (string), `afterSeq` (integer), `siteId` (string)
+
+Responses: 200 { ok, queued }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events/replay \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"eventId":"…","eventIds":"…","afterSeq":0,"siteId":"…"}'
+```
+
+#### `GET /v3/payments`
+
+Cursor-paged USD settlement ledger for merchants
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { payments, cursor, hasMore }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payments \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `GET /v3/webhooks/deliveries`
+
+Inspect recent webhook delivery attempts and HTTP status excerpts
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { deliveries }
+
+```sh
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/deliveries \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/webhook-deliveries/{id}/resend`
+
+Re-queue a webhook delivery for immediate redelivery
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { ok, id, status: 'pending' }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhook-deliveries/<id>/resend \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+#### `POST /v3/webhooks/test`
+
+Send a signed webhook.test delivery immediately to verify your endpoint
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `siteId` (string)
+
+Responses: 200 { delivered, webhookUrl, responseStatus }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/test \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"siteId":"…"}'
+```
+
+#### `POST /v3/webhooks/rotate-secret`
+
+Rotate webhook signing secret with a 24-hour dual-signature overlap window
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Body (JSON): `siteId` (string)
+
+Responses: 200 { siteId, webhookSecret, previousSecretGraceUntil }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/rotate-secret \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"siteId":"…"}'
+```
+
+#### `POST /v3/webhooks/retries/run`
+
+Trigger due webhook retry deliveries and 24-hour exhausted notifications now
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+Responses: 200 { delivered, failed, alerted }
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/retries/run \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
 ## MCP and agents
 
 The same API as MCP tools, plus the machine-readable files agents read.
@@ -541,6 +1031,18 @@ Responses: 200 JSON-RPC response
 
 ```sh
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp
+```
+
+#### `POST /v3/mcp`
+
+Model Context Protocol (JSON-RPC 2.0) server covering v3 checkout sessions, coupons, events, and 24-language discovery
+
+Authentication: None (public)
+
+Responses: 200 JSON-RPC 2.0 response
+
+```sh
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp
 ```
 
 ## Test mode
@@ -756,7 +1258,9 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/
 
 | Code | HTTP | Meaning |
 |---|---|---|
+| CURRENCY_UNSUPPORTED | 400 | WavePay v3 settles exclusively in USD. |
 | INVALID_AMOUNT | 400 | See the operation that returned it. |
+| INVALID_COUPON | 400 | The coupon code does not exist, is inactive, or does not meet the minimum amount. |
 | INVALID_CURRENCY | 400 | See the operation that returned it. |
 | INVALID_OTP | 400 | See the operation that returned it. |
 | INVALID_REQUEST | 400 | The request is malformed or a field is missing or not allowed. |
@@ -765,7 +1269,7 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/
 | SETTLEMENT_PROVIDER_UNSUPPORTED | 400 | That provider cannot be connected as your own account. |
 | INVALID_DEVICE_PROOF | 401 | See the operation that returned it. |
 | PROVIDER_SIGNATURE_INVALID | 401 | See the operation that returned it. |
-| SERVICE_UNAUTHORIZED | 401 | The x-wavepay-service-key header is missing, wrong or revoked. |
+| SERVICE_UNAUTHORIZED | 401 | The x-wavepay-service-key or Authorization Bearer header is missing, wrong or revoked. |
 | UNAUTHORIZED | 401 | Missing or wrong credentials. |
 | CHARGE_DECLINED | 402 | See the operation that returned it. |
 | CHECKOUT_ASSOCIATION_DENIED | 403 | See the operation that returned it. |
@@ -776,6 +1280,7 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/
 | MERCHANT_SCOPE_REQUIRED | 403 | This route needs a merchant key, not the global key. |
 | NOT_A_TEST_KEY | 403 | See the operation that returned it. |
 | RESERVATION_ASSOCIATION_DENIED | 403 | See the operation that returned it. |
+| TEST_DISABLED | 403 | See the operation that returned it. |
 | ACTIVATION_NOT_FOUND | 404 | See the operation that returned it. |
 | BNPL_NOT_FOUND | 404 | See the operation that returned it. |
 | COUPON_NOT_FOUND | 404 | See the operation that returned it. |
@@ -793,6 +1298,7 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/
 | UNKNOWN_LICENSE | 404 | See the operation that returned it. |
 | COLLECTION_NOT_SUPPORTED | 409 | See the operation that returned it. |
 | COUPON_ALREADY_REDEEMED | 409 | See the operation that returned it. |
+| COUPON_EXHAUSTED | 409 | The coupon has reached its maximum redemptions. |
 | COUPON_NOT_REDEEMABLE | 409 | See the operation that returned it. |
 | ENTITLEMENT_UNAVAILABLE | 409 | See the operation that returned it. |
 | IDEMPOTENCY_CONFLICT | 409 | The same Idempotency-Key was used with a different request. |
@@ -819,6 +1325,7 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/
 | RESERVATION_UNAVAILABLE | 409 | See the operation that returned it. |
 | SUBSCRIPTION_NOT_ACTIVE | 409 | See the operation that returned it. |
 | TRANSFER_ALREADY_USED | 409 | That transaction already settled a payment. |
+| COUPON_EXPIRED | 410 | The coupon expiration time has passed. |
 | CREDENTIALS_REJECTED | 422 | The provider refused the credentials you connected. |
 | ENVIRONMENT_MISMATCH | 422 | Sandbox credentials on a live deployment, or the reverse. |
 | PAYMENT_MISMATCH | 422 | The payment, amount or address does not match what was asked for. |

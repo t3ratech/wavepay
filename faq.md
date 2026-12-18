@@ -10,7 +10,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## What is WavePay?
 
@@ -18,7 +18,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 ## How do I start accepting payments?
 
-Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v2/checkouts with that product and plan returns a hosted checkout URL. The free tier works immediately — 25 payments per 30 days.
+Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier works immediately — 25 payments per 30 days.
 
 ## Does WavePay take a percentage of my sales?
 
@@ -26,15 +26,15 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## Which payment methods can my customers use?
 
-EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers. Which are enabled on a deployment is reported live by GET /v2/providers.
+EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers, plus eleven crypto rails. Which are enabled on a deployment is reported live by GET /v3/providers and GET /v2/providers.
 
 ## Can an AI agent set up and run payments by itself?
 
-Yes. skill.md is the whole onboarding in one markdown file, and POST /mcp exposes JSON-RPC tools (wavepay_register, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.
+Yes. skill.md is the whole onboarding in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (wavepay_register, create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.
 
 ## How do I know a payment landed?
 
-Poll GET /v2/checkouts/<reference>/status (pending, collected or expired) or register a signed webhook. Every settlement is also in the payments ledger, which you can drain idempotently with since/limit cursors.
+Poll GET /v3/checkout/sessions/<id> or GET /v2/checkouts/<reference>/status (pending, collected or expired), drain cursor-paged events from GET /v3/events?after=<seq> or GET /v3/payments, or receive an HMAC-signed webhook retried across 48 hours with 24-hour dual-secret key rotation.
 
 ## Can a retry charge a customer twice?
 
@@ -43,6 +43,10 @@ No. POST /v2/checkouts takes an Idempotency-Key; repeating a request with the sa
 ## Does WavePay issue licence keys?
 
 Yes. Licensing is built in: a paid checkout emails a licence key, devices activate it for an Ed25519-signed entitlement, and your app verifies that entitlement offline against the public key at GET /v2/licensing/public-key.
+
+## Which languages do hosted checkouts and emails support?
+
+WavePay supports twenty-four buyer languages across checkout pages, receipts and emails, including right-to-left Arabic (ar), Egyptian Arabic (arz) and Urdu (ur), plus Shona, Ndebele, Zulu, Swahili, Hausa, Nigerian Pidgin and major European and Asian languages. Query GET /v3/languages for the live list.
 
 ## Can I charge someone without a browser?
 

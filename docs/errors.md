@@ -8,7 +8,9 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 
 | Code | HTTP | Meaning |
 | --- | --- | --- |
+| `CURRENCY_UNSUPPORTED` | 400 | WavePay v3 settles exclusively in USD. |
 | `INVALID_AMOUNT` | 400 | See the operation that returned it. |
+| `INVALID_COUPON` | 400 | The coupon code does not exist, is inactive, or does not meet the minimum amount. |
 | `INVALID_CURRENCY` | 400 | See the operation that returned it. |
 | `INVALID_OTP` | 400 | See the operation that returned it. |
 | `INVALID_REQUEST` | 400 | The request is malformed or a field is missing or not allowed. |
@@ -17,7 +19,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `SETTLEMENT_PROVIDER_UNSUPPORTED` | 400 | That provider cannot be connected as your own account. |
 | `INVALID_DEVICE_PROOF` | 401 | See the operation that returned it. |
 | `PROVIDER_SIGNATURE_INVALID` | 401 | See the operation that returned it. |
-| `SERVICE_UNAUTHORIZED` | 401 | The x-wavepay-service-key header is missing, wrong or revoked. |
+| `SERVICE_UNAUTHORIZED` | 401 | The x-wavepay-service-key or Authorization Bearer header is missing, wrong or revoked. |
 | `UNAUTHORIZED` | 401 | Missing or wrong credentials. |
 | `CHARGE_DECLINED` | 402 | See the operation that returned it. |
 | `CHECKOUT_ASSOCIATION_DENIED` | 403 | See the operation that returned it. |
@@ -28,6 +30,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `MERCHANT_SCOPE_REQUIRED` | 403 | This route needs a merchant key, not the global key. |
 | `NOT_A_TEST_KEY` | 403 | See the operation that returned it. |
 | `RESERVATION_ASSOCIATION_DENIED` | 403 | See the operation that returned it. |
+| `TEST_DISABLED` | 403 | See the operation that returned it. |
 | `ACTIVATION_NOT_FOUND` | 404 | See the operation that returned it. |
 | `BNPL_NOT_FOUND` | 404 | See the operation that returned it. |
 | `COUPON_NOT_FOUND` | 404 | See the operation that returned it. |
@@ -45,6 +48,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `UNKNOWN_LICENSE` | 404 | See the operation that returned it. |
 | `COLLECTION_NOT_SUPPORTED` | 409 | See the operation that returned it. |
 | `COUPON_ALREADY_REDEEMED` | 409 | See the operation that returned it. |
+| `COUPON_EXHAUSTED` | 409 | The coupon has reached its maximum redemptions. |
 | `COUPON_NOT_REDEEMABLE` | 409 | See the operation that returned it. |
 | `ENTITLEMENT_UNAVAILABLE` | 409 | See the operation that returned it. |
 | `IDEMPOTENCY_CONFLICT` | 409 | The same Idempotency-Key was used with a different request. |
@@ -71,6 +75,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `RESERVATION_UNAVAILABLE` | 409 | See the operation that returned it. |
 | `SUBSCRIPTION_NOT_ACTIVE` | 409 | See the operation that returned it. |
 | `TRANSFER_ALREADY_USED` | 409 | That transaction already settled a payment. |
+| `COUPON_EXPIRED` | 410 | The coupon expiration time has passed. |
 | `CREDENTIALS_REJECTED` | 422 | The provider refused the credentials you connected. |
 | `ENVIRONMENT_MISMATCH` | 422 | Sandbox credentials on a live deployment, or the reverse. |
 | `PAYMENT_MISMATCH` | 422 | The payment, amount or address does not match what was asked for. |

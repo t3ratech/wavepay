@@ -6,7 +6,7 @@ Developer docs
 
 # The whole API in one page
 
-Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpoints are rate-limited per client. Merchant endpoints take your key in the `x-wavepay-service-key` header. Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same reference shaped for autonomous clients; `POST /mcp` speaks JSON-RPC tools.
+Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpoints are rate-limited per client. Merchant endpoints accept `Authorization: Bearer mk_live_…` (or `x-wavepay-service-key`). Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same reference shaped for autonomous clients; `POST /v3/mcp` and `POST /mcp` speak JSON-RPC tools.
 
 ### 0 · Register — no browser
 
@@ -14,61 +14,78 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpo
 POST /v2/register
 { "name": "My Product", "ownerEmail": "you@x.com" }
 // 201 → { "merchantId": "mer_…", "key": "mk_live_…",
-//         "planId": "free", "paymentsPerMonth": 25 }
+//         "testKey": "mk_test_…", "planId": "free", "paymentsPerMonth": 25 }
 // The key is shown once — only its hash is stored.
 ```
 
 One registration per email; 5/day per client. A lost key is re-minted by the operator against the owner email.
 
-### 1 · Start a checkout
+### 1 · Start a v3 checkout session
 
 ```
-POST /v2/checkouts
-Idempotency-Key: <stable per order>
+POST /v3/checkout/sessions
+Authorization: Bearer mk_live_…
 {
   "productId": "your-product",
   "planId": "growth",
-  "provider": "paynow",        // "paynow-mobile" | "paypal"
-  "email": "buyer@x.com",
-  "phone": "+2637…"            // express wallet push only
+  "couponCode": "SAVE20",
+  "locale": "sn",
+  "customerEmail": "buyer@x.com",
+  "clientReferenceId": "ord_1001"
 }
-// 201 → { "checkoutUrl": "…", "reference": "pay_…" }
+// 201 → { "id": "cs_…", "url": "…/pay/cs_…", "discountMinor": … }
 ```
 
-Hand the buyer `checkoutUrl`. With `paynow-mobile` + `phone`, the wallet prompt pushes straight to the handset — no page at all.
+Hand the buyer `url` (localized in 24 languages, RTL for `ar`/`arz`/`ur`), create reusable `POST /v3/payment-links`, embed `payme.js`, or call `POST /v2/checkouts` directly.
 
 ### 2 · Watch it settle
 
 ```
-GET /v2/checkouts/<reference>/status
-// 200 → { "status": "pending" | "collected" | "expired" }
+GET /v3/checkout/sessions/<id>
+GET /v3/events?after=<seq>         // pull missed events
+GET /v3/payments?since=<iso>       // USD payments cursor
 
-// settlement push instead — register a webhook on your site:
-POST /v2/internal/sites/webhook
-x-wavepay-service-key: mk_live_…
-{ "siteId": "…", "url": "https://you.dev/hook" }
-// → returns the HMAC secret once; settlements sign with it.
+// Push delivery + 48h retries + 24h key rotation:
+POST /v3/webhooks/test
+POST /v3/webhooks/rotate-secret    // 24h dual-secret overlap
 ```
 
-### 3 · Catalogue and pricing
+### 3 · Catalogue, coupons and languages
 
 ```
-GET /v2/providers                   // live rails
-GET /v2/pricing?productId=…         // plans, prices, promotions
-
-GET /v2/internal/merchant/catalog   // with your key —
-// the sites, plans and coupons your merchant sees
+GET /v3/providers                   // live USD rails
+GET /v3/languages                   // 24 buyer languages + RTL
+POST /v3/coupons                    // percent or fixed USD off
+GET /v3/customers                   // customer directory
+GET /v2/internal/merchant/catalog   // sites, plans and pricing
 ```
+
+### WavePay v3 Merchant Platform (`/v3`)
+
+All new merchant APIs live under `/v3` (USD-only) and accept either `Authorization: Bearer mk_…` or `x-wavepay-service-key: mk_…`. Mobile wallet express push routes EcoCash, OneMoney, Telecash, InnBucks and O'mari through PayNow.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v3/checkout/sessions` | Create a localized hosted checkout session at `/pay/:id` (supports `couponCode`, `locale`, `clientReferenceId`, `successUrl`, `cancelUrl`) |
+| `GET /v3/checkout/sessions` · `/:id` · `/:id/expire` | List, inspect, or immediately expire checkout sessions (emits `checkout.session.expired`) |
+| `POST /v3/payment-links` · `/:id/disable` | Reusable shareable USD payment links |
+| `POST /v3/buttons` · `/:id/disable` | Configure embeddable `payme.js` buttons (`<script src="https://wavepay.t3ratech.co.zw/payme.js"></script>`) + open-amount `POST /v3/public/button-sessions` |
+| `GET/POST /v3/customers` | Upsert and list merchant customers with preferred buyer locale |
+| `GET/POST /v3/coupons` · `GET /v3/coupons/:id` · `DELETE /v3/coupons/:id` | Create percent or fixed USD discount coupons, inspect redemptions, and disable codes (`POST /v3/coupons/:id/disable`) |
+| `GET /v3/events` · `POST /v3/events/replay` | Monotonic sequence-cursor event pull API (7 / 90 / 365 day retention by plan) plus delivery replay |
+| `GET /v3/payments` | Cursor-paged USD settlement ledger for merchants |
+| `GET /v3/webhooks/deliveries` · `POST /v3/webhook-deliveries/:id/resend` | Inspect outbox delivery attempts and resend failed deliveries |
+| `POST /v3/webhooks/test` · `POST /v3/webhooks/rotate-secret` | Fire signed `webhook.test` events and rotate HMAC secrets with a 24h dual-signature overlap; failed deliveries retry for 48h (8 attempts) and alert by email at 24h |
+| `GET /v3/languages` · `GET /v3/providers` · `GET /v3/health` | 24 buyer checkout & email languages (RTL for `ar`, `arz`, `ur`), live USD rails, and Postgres readiness |
 
 ### MCP — tools for agents
 
 ```
-POST /mcp                       // JSON-RPC 2.0
+POST /v3/mcp                    // v3 sessions, coupons, events, payments, languages
+POST /mcp                       // JSON-RPC 2.0 (v2 checkout, licensing, billing)
 {"jsonrpc":"2.0","id":1,"method":"tools/list"}
-// wavepay_register · wavepay_providers · wavepay_pricing
-// wavepay_checkout · wavepay_checkout_status · wavepay_catalog
-// Merchant tools read the key from the request's
-// x-wavepay-service-key header, same as REST.
+// Merchant tools read Authorization: Bearer mk_… or
+// x-wavepay-service-key on the HTTP request, same as REST.
 ```
 
 ### Licensing (optional, built in)
@@ -82,7 +99,7 @@ GET  /v2/licensing/public-key  // Ed25519 trust root — verify entitlements off
 
 T3rnel Browser sells Pro on this exact flow in production.
 
-### Merchant endpoints
+### v2 Merchant endpoints
 
 | Endpoint | What it does |
 | --- | --- |
@@ -115,4 +132,4 @@ T3rnel Browser sells Pro on this exact flow in production.
 
 ### Rails and rules
 
-**paynow** — hosted PayNow checkout: Visa, Mastercard, ZimSwitch, EcoCash, OneMoney, Telecash, InnBucks, O'mari. **paynow-mobile** — express wallet push to a phone. **twocheckout** — Verifone's 2Checkout: international cards and PayPal, merchant of record, 2Checkout-billed subscriptions, refunds, signed IPN/LCN notifications. **paypal** — international buyers, USD. Prices are minor units (900 = $9.00). Free tier caps at 25 payments/30 days — the cap refuses checkouts as `MERCHANT_LIMIT_REACHED`, never mid-payment. Idempotency-Key retries return the same checkout; `mk_test_…` keys run every route with fake money.
+**paynow** — hosted PayNow checkout: Visa, Mastercard, ZimSwitch, EcoCash, OneMoney, Telecash, InnBucks, O'mari. **paynow-mobile** — express wallet push to a phone (all five Zimbabwe wallets via PayNow). **twocheckout** — Verifone's 2Checkout: international cards and PayPal, merchant of record, 2Checkout-billed subscriptions, refunds, signed IPN/LCN notifications. **paypal** — international buyers, USD. Money is minor units in USD (900 = $9.00). Free tier caps at 25 payments/30 days — the cap refuses checkouts as `MERCHANT_LIMIT_REACHED`, never mid-payment. Idempotency-Key retries return the same checkout; `mk_test_…` keys run every route with fake money.

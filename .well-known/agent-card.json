@@ -1,14 +1,18 @@
 {
   "name": "WavePay",
-  "description": "Checkout, licensing and settlement API for Zimbabwean software — EcoCash, OneMoney, InnBucks, Telecash, ZimSwitch, Visa, Mastercard and PayPal through one integration.",
+  "description": "Checkout, licensing and settlement API for software — EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch, Visa, Mastercard, PayPal and crypto through one integration, plus v3 hosted sessions, coupons, 24 buyer languages and event pull.",
   "url": "https://wavepay.t3ratech.co.zw/",
   "provider": { "organization": "T3raTech", "url": "https://t3ratech.co.zw" },
-  "version": "2.0",
+  "version": "3.0",
   "capabilities": {
+    "checkoutSessions": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions",
     "checkout": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/checkouts",
     "pricing": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/pricing",
-    "providers": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/providers",
+    "providers": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers",
+    "languages": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages",
+    "events": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events",
     "licensing": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensing/checkout",
+    "mcp": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
     "status": "https://wavepay.t3ratech.co.zw/status.html"
   },
   "documentation": "https://wavepay.t3ratech.co.zw/docs.html"

@@ -21,7 +21,7 @@ We build this site to WCAG 2.2 level AA and check every page with an automated c
 - Text contrast of at least 4.5:1 in light, dark and system themes; the theme is your choice and is remembered.
 - Text can be resized and the layout reflows to a 320px window; touch targets are at least 44px on phones.
 - Motion respects `prefers-reduced-motion`; images have text alternatives.
-- Fifteen languages, including right-to-left Arabic, each with its own page and a language chooser that names each language in its own script.
+- Twenty-four languages, including right-to-left Arabic, Egyptian Arabic and Urdu, each with its own home page and localized checkout & email copy and a language chooser that names each language in its own script.
 
 ## Known limits
 

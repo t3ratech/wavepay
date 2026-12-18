@@ -1,7 +1,7 @@
 {
   "name": "WavePay FAQ",
   "url": "https://wavepay.t3ratech.co.zw/faq.html",
-  "dateModified": "2026-10-30",
+  "dateModified": "2026-12-17",
   "questions": [
     {
       "question": "What is WavePay?",
@@ -10,7 +10,7 @@
     },
     {
       "question": "How do I start accepting payments?",
-      "answer": "Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v2/checkouts with that product and plan returns a hosted checkout URL. The free tier works immediately — 25 payments per 30 days.",
+      "answer": "Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier works immediately — 25 payments per 30 days.",
       "url": "https://wavepay.t3ratech.co.zw/faq.html#how-do-i-start"
     },
     {
@@ -20,17 +20,17 @@
     },
     {
       "question": "Which payment methods can my customers use?",
-      "answer": "EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers. Which are enabled on a deployment is reported live by GET /v2/providers.",
+      "answer": "EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers, plus eleven crypto rails. Which are enabled on a deployment is reported live by GET /v3/providers and GET /v2/providers.",
       "url": "https://wavepay.t3ratech.co.zw/faq.html#which-rails"
     },
     {
       "question": "Can an AI agent set up and run payments by itself?",
-      "answer": "Yes. skill.md is the whole onboarding in one markdown file, and POST /mcp exposes JSON-RPC tools (wavepay_register, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.",
+      "answer": "Yes. skill.md is the whole onboarding in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (wavepay_register, create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.",
       "url": "https://wavepay.t3ratech.co.zw/faq.html#can-an-agent-use-it"
     },
     {
       "question": "How do I know a payment landed?",
-      "answer": "Poll GET /v2/checkouts/<reference>/status (pending, collected or expired) or register a signed webhook. Every settlement is also in the payments ledger, which you can drain idempotently with since/limit cursors.",
+      "answer": "Poll GET /v3/checkout/sessions/<id> or GET /v2/checkouts/<reference>/status (pending, collected or expired), drain cursor-paged events from GET /v3/events?after=<seq> or GET /v3/payments, or receive an HMAC-signed webhook retried across 48 hours with 24-hour dual-secret key rotation.",
       "url": "https://wavepay.t3ratech.co.zw/faq.html#how-do-i-know-i-was-paid"
     },
     {
@@ -42,6 +42,11 @@
       "question": "Does WavePay issue licence keys?",
       "answer": "Yes. Licensing is built in: a paid checkout emails a licence key, devices activate it for an Ed25519-signed entitlement, and your app verifies that entitlement offline against the public key at GET /v2/licensing/public-key.",
       "url": "https://wavepay.t3ratech.co.zw/faq.html#licence-keys"
+    },
+    {
+      "question": "Which languages do hosted checkouts and emails support?",
+      "answer": "WavePay supports twenty-four buyer languages across checkout pages, receipts and emails, including right-to-left Arabic (ar), Egyptian Arabic (arz) and Urdu (ur), plus Shona, Ndebele, Zulu, Swahili, Hausa, Nigerian Pidgin and major European and Asian languages. Query GET /v3/languages for the live list.",
+      "url": "https://wavepay.t3ratech.co.zw/faq.html#buyer-languages"
     },
     {
       "question": "Can I charge someone without a browser?",

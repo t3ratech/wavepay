@@ -22,6 +22,7 @@ This site is the human surface; the API is at
 | REST | `https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/*` | `x-wavepay-service-key: mk_live_…` |
 | OpenAPI | `https://wavepay.t3ratech.co.zw/openapi.json` | — |
 | Agent card | `https://wavepay.t3ratech.co.zw/.well-known/agent-card.json` | — |
+| WebMCP tools | `/portal` and `/admin` register read-only tools via `document.modelContext` (Chrome 149+); JSON mirrors at `/portal/api/*` and `/admin/api/*` | session cookie |
 
 Register a merchant without human help:
 

@@ -20,7 +20,7 @@ Una sola API per EcoCash, OneMoney, InnBucks, ZimSwitch, carte e PayPal. Registr
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**lingue
+**24**lingue
 
 Metodi di pagamento
 
@@ -91,42 +91,44 @@ Ogni esempio della documentazione gira prima nella sandbox con una chiave di pro
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Prezzi

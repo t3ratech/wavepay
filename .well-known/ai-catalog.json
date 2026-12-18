@@ -12,8 +12,8 @@
       "identifier": "urn:air:wavepay.t3ratech.co.zw:mcp:wavepay",
       "displayName": "WavePay MCP server",
       "type": "mcp-server",
-      "description": "Tools for registering, pricing, checking out, subscribing, refunding and verifying payments.",
-      "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
+      "description": "Tools for registering, creating v3 checkout sessions and coupons, pulling events/payments, subscribing, refunding and verifying payments.",
+      "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
       "card": "https://wavepay.t3ratech.co.zw/.well-known/mcp/server-card.json"
     },
     {
@@ -24,10 +24,10 @@
       "url": "https://wavepay.t3ratech.co.zw/.well-known/agent-card.json"
     },
     {
-      "identifier": "urn:air:wavepay.t3ratech.co.zw:openapi:v2",
-      "displayName": "WavePay API v2",
+      "identifier": "urn:air:wavepay.t3ratech.co.zw:openapi:v3",
+      "displayName": "WavePay API v3",
       "type": "openapi",
-      "description": "Every route of the checkout, licensing, billing and merchant API.",
+      "description": "Every route of the v3 merchant platform, checkout, licensing, billing and webhook API.",
       "url": "https://wavepay.t3ratech.co.zw/openapi.json"
     },
     {

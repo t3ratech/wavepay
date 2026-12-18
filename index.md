@@ -2,7 +2,7 @@
 
 > Take EcoCash, cards and PayPal with one API. Register in one request, test with fake money, then go live with licence keys, subscriptions and refunds.
 
-Now with crypto, subscriptions and your own PayPal account
+v3 is here: checkout sessions, payme.js buttons, coupons and 24 languages
 
 # Get paid for your software on *every rail your buyers hold*
 
@@ -20,7 +20,7 @@ One API for EcoCash, OneMoney, InnBucks, ZimSwitch, cards and PayPal. Register i
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**languages
+**24**languages
 
 Payment rails
 
@@ -34,9 +34,9 @@ What you get
 
 ## Checkout is the easy part. WavePay is the rest of it.
 
-### Hosted checkout and wallet push
+### Checkout sessions, links and payme.js
 
-Send buyers to a hosted page, or push an EcoCash prompt straight to their phone.
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
 
 ### Licensing built in
 
@@ -46,9 +46,9 @@ Signed entitlements, licence keys by email, device activation and recovery. Your
 
 Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
 
-### Refunds and reversals
+### Reliable webhooks and event pull
 
-Full and partial refunds through the provider, with who did it and why on record.
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
 
 ### A real test environment
 
@@ -56,7 +56,7 @@ A test key beside your live key, a simulator, and time travel to watch a renewal
 
 ### Built for agents
 
-skill.md, OpenAPI, an MCP server and WebMCP tools, so an AI can set up checkout for you.
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
 
 How it works
 
@@ -72,61 +72,63 @@ One request returns a live key and a test key. Free plan, working immediately.
 
 ### Sell
 
-Create a checkout and get a hosted URL, or push a wallet prompt to a phone.
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
 
 3
 
 ### Settle
 
-A signed webhook or a poll confirms the money. The licence key is emailed automatically.
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
 
 For developers
 
 ## Start with curl. Finish with a licence key.
 
-Every example in the documentation runs against the sandbox with a test key first, so you can break things safely.
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
 
 [Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
 
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Pricing
@@ -142,9 +144,9 @@ $0 forever
 25 payments per 30 days
 
 - 1 site
-- Every live rail
-- Signed webhooks
-- Payments ledger
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
 
 [Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
 
@@ -156,7 +158,7 @@ $49 per month
 
 500 payments per 30 days included
 
-- Ten sites, coupons and promotions
+- 10 sites, percent/fixed coupons & customers
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
@@ -198,7 +200,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Can an AI agent use WavePay?
 
-Yes. Point it at skill.md, the OpenAPI document or the MCP server. An agent can register, price, check out and reconcile without a browser.
+Yes. Point it at skill.md, the OpenAPI document or the MCP server (/v3/mcp and /mcp). An agent can register, create sessions and coupons, pull events, and reconcile without a browser.
 
 Guides
 

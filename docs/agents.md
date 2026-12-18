@@ -21,3 +21,19 @@ Authentication: None (public)
 ```
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp
 ```
+
+Model Context Protocol (JSON-RPC 2.0) server covering v3 checkout sessions, coupons, events, and 24-language discovery
+
+Authentication: None (public)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | JSON-RPC 2.0 response |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp
+```

@@ -12,11 +12,12 @@ Add WavePay's Model Context Protocol (MCP) server to Claude Code, OpenAI Codex C
 
 Updated 2026-10-31 · every command below comes from that client's own documentation or a published guide; the badge says which. Client behaviour changes between versions, so run the client's `--help` if a flag is rejected.
 
-## The endpoint
+## The endpoints
 
-One streamable-HTTP MCP server for registration, providers, pricing, checkout, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp`. It speaks JSON-RPC 2.0 (`tools/list`, `tools/call`) and needs no OAuth: an agent registers itself with `wavepay_register` and receives a live key and a test key.
+Streamable-HTTP MCP servers for registration, providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: an agent registers itself with `wavepay_register` and receives a live key and a test key (sent via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
 
 ```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 

@@ -9,12 +9,17 @@
     },
     {
       "kind": "mcp",
-      "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
+      "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
+      "legacyUrl": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
       "transport": "json-rpc-2.0"
     },
     {
       "kind": "markdown",
       "url": "https://wavepay.t3ratech.co.zw/skill.md"
+    },
+    {
+      "kind": "embed",
+      "script": "https://wavepay.t3ratech.co.zw/payme.js"
     }
   ],
   "registration": {
@@ -24,6 +29,12 @@
       "name": "<product>",
       "ownerEmail": "<operator inbox>"
     }
+  },
+  "checkoutSessions": {
+    "method": "POST",
+    "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions",
+    "auth": "Authorization: Bearer mk_…",
+    "currency": "USD"
   },
   "checkout": {
     "method": "POST",

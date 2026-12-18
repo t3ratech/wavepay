@@ -45,9 +45,18 @@
       "Mastercard",
       "PayPal"
     ],
-    "liveCatalog": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/providers"
+    "liveCatalog": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers"
   },
-  "dateModified": "2026-10-30",
+  "languages": {
+    "count": 24,
+    "rtl": [
+      "ar",
+      "arz",
+      "ur"
+    ],
+    "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages"
+  },
+  "dateModified": "2026-12-17",
   "links": {
     "faq": "https://wavepay.t3ratech.co.zw/faq.html",
     "guides": "https://wavepay.t3ratech.co.zw/learn.html",

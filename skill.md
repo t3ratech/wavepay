@@ -245,13 +245,33 @@ refunded when it was not.
   same errors (`idempotencyKey` is an argument)
 - `wavepay_test_billing_run` — `{ "advanceDays" }`, test key only
 
+## WebMCP (browser agents)
+
+The merchant portal (`/portal`) and owner console (`/admin`) register
+read-only WebMCP tools when the browser supports the API
+(`document.modelContext`, Chrome 149+ origin trial / testing flag).
+Tools call session-authenticated JSON endpoints — same data the pages
+render, never plaintext keys or buyer emails:
+
+- `wavepay_portal_overview` — plan, quota usage, status totals, recent payments
+- `wavepay_portal_list_payments` — `{ status?, provider?, q?, limit? }`
+- `wavepay_portal_get_payment` — `{ reference }`
+- `wavepay_portal_list_sites`, `wavepay_portal_list_api_keys`
+- `wavepay_admin_overview`, `wavepay_admin_list_merchants`,
+  `wavepay_admin_list_payments` — owner console equivalents
+
+JSON equivalents: `GET /portal/api/{overview,payments,payments/:ref,sites,keys}`
+and `GET /admin/api/{overview,merchants,payments}` with the portal/admin
+session cookie. All tools are `readOnlyHint` — mutations stay on the
+forms/API keys path.
+
 ## Tiers — priced by payments processed
 
-| Tier | Price | Payments / 30 days | Sites | Coupons | Webhooks |
-|------|-------|--------------------|-------|---------|----------|
-| Free | $0 | 25 | 1 | — | ✓ |
-| Basic | $9/mo | 250 | 3 | ✓ | ✓ |
-| Pro | $29/mo | 2,500 | 10 | ✓ | ✓ |
+| Tier | Price | Payments / 30 days | Sites | Coupons | Event retention |
+|------|-------|--------------------|-------|---------|-----------------|
+| Free | $0 | 25 | 1 | ✓ | 7 days |
+| Growth | $49/mo | 500 | 10 | ✓ | 90 days |
+| Scale | $499/mo | 2,500 | Unlimited | ✓ | 365 days |
 
 Test-mode keys (`mk_test_…`) never count against the cap. Hitting the cap
 refuses new checkouts with `MERCHANT_LIMIT_REACHED` (429) — never a silent
@@ -270,7 +290,37 @@ charge. Upgrading is a normal checkout on `productId: "wavepay"`,
 - Licence keys, if your product uses them, are Ed25519-signed entitlements —
   your app verifies them offline with `/v2/licensing/public-key`.
 
+## WavePay v3 Merchant Platform (`/v3`)
+
+All new merchant platform endpoints sit under `/v3` (USD-only, accepting either
+`Authorization: Bearer mk_live_…` or `x-wavepay-service-key: mk_live_…`):
+
+- **Checkout Sessions & Payment Links**: `POST /v3/checkout/sessions` (alias `/v3/checkout-sessions`),
+  `GET /v3/checkout/sessions/:id`, `POST /v3/checkout/sessions/:id/expire`,
+  `POST /v3/payment-links`, `POST /v3/payment-links/:id/disable`. Hosted at
+  `/pay/:sessionId` in 24 buyer languages (`ar`, `arz`, `ur` in RTL).
+- **Embeddable `payme.js` Buttons**: create a button with `POST /v3/buttons`, disable with
+  `POST /v3/buttons/:id/disable`, embed `<div data-wavepay-button="btn_…"></div>` +
+  `<script src="https://wavepay.t3ratech.co.zw/payme.js"></script>` (supports open-amount `data-amount`).
+- **Customers & Merchant Coupons**: `POST /v3/customers`, `GET /v3/customers`,
+  `POST /v3/coupons`, `GET /v3/coupons/:id`, `DELETE /v3/coupons/:id` / `POST /v3/coupons/:id/disable`
+  (percent or fixed USD discounts).
+- **Transactional Webhook Outbox & Pull API**: every state change records an
+  event row and enqueues matching site webhook deliveries atomically. Deliveries
+  retry with exponential backoff over 48 hours (8 attempts), email the merchant
+  after 24 hours exhausted, support zero-downtime 24-hour dual-secret rotation
+  (`POST /v3/webhooks/rotate-secret`), test pings (`POST /v3/webhooks/test`),
+  redelivery (`POST /v3/webhook-deliveries/:id/resend` & `POST /v3/events/replay`),
+  and cursor polling via `GET /v3/events?after=<seq>` & `GET /v3/payments?since=<iso>`.
+- **Mobile Wallets & Languages**: Zimbabwe mobile express push routes EcoCash,
+  OneMoney, Telecash, InnBucks, and O'mari through PayNow; `GET /v3/languages`
+  publishes all 24 supported buyer checkout & email locales.
+- **v3 MCP**: `POST /v3/mcp` exposes `create_checkout_session`, `create_coupon`,
+  `list_events`, `list_payments`, `list_languages`, `get_providers`,
+  `verify_checkout_status`, `wavepay_register`, `wavepay_checkout`, and more.
+
 ## Status
 
 Live probes: `https://wavepay.t3ratech.co.zw/status.html` — every check on
 that page is a real HTTP request, run in the reader's browser.
+

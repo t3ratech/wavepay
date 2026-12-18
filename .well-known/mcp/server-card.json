@@ -5,23 +5,24 @@
   "serverInfo": {
     "name": "wavepay",
     "title": "T3rnel WavePay",
-    "version": "2.1.0"
+    "version": "3.0.0"
   },
-  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). Merchants self-register with one POST.",
+  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). WavePay v3 adds checkout sessions, payment links, embeddable payme.js buttons, coupons, 48h retried webhook outbox + pull APIs, and 24 buyer languages. Merchants self-register with one POST.",
   "iconUrl": "https://wavepay.t3ratech.co.zw/assets/favicon.svg",
   "documentationUrl": "https://wavepay.t3ratech.co.zw/docs.html#mcp",
   "transport": {
     "type": "streamable-http",
-    "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp"
+    "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp"
   },
   "authentication": {
     "required": false,
     "schemes": [
+      "bearer",
       "api-key"
     ],
-    "header": "x-wavepay-service-key",
+    "header": "Authorization",
     "registration": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register",
-    "note": "none for wavepay_register; x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools — mint both via POST /v2/register or the register tool"
+    "note": "none for wavepay_register; Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools — mint both via POST /v2/register or wavepay_register"
   },
   "capabilities": {
     "tools": {
@@ -35,19 +36,43 @@
     },
     {
       "name": "wavepay_providers",
-      "description": "List the payment rails this deployment has enabled right now."
+      "description": "List the USD payment rails this deployment has enabled right now (PayNow wallets & cards, PayPal, 2Checkout, USDT-BSC, Crypto)."
     },
     {
       "name": "wavepay_pricing",
       "description": "Plans, prices and promotions for a product id."
     },
     {
+      "name": "create_checkout_session",
+      "description": "Create a WavePay v3 localized hosted Checkout Session (/pay/:id) with optional couponCode, customerEmail, and locale across 24 languages."
+    },
+    {
       "name": "wavepay_checkout",
       "description": "Create a hosted checkout (or a wallet push with a phone and method) and get the buyer URL or next step."
     },
     {
+      "name": "verify_checkout_status",
+      "description": "Verify the settlement state of a v3 checkout session or v2 payment reference."
+    },
+    {
       "name": "wavepay_checkout_status",
       "description": "Poll a checkout's settlement status by reference."
+    },
+    {
+      "name": "create_coupon",
+      "description": "Create a percentage or fixed USD merchant discount coupon."
+    },
+    {
+      "name": "list_events",
+      "description": "Pull cursor-paged transactional merchant events from /v3/events."
+    },
+    {
+      "name": "list_payments",
+      "description": "Pull cursor-paged USD settlement payments from /v3/payments."
+    },
+    {
+      "name": "list_languages",
+      "description": "List all 24 supported buyer checkout and email languages including RTL scripts (ar, arz, ur)."
     },
     {
       "name": "wavepay_features",

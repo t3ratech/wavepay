@@ -15,13 +15,14 @@ The reply carries `merchantId`, a live key (`mk_live_…`) and a test key (`mk_t
 
 ## Use the key
 
-Send it on every merchant call:
+Send it on every merchant call using `Authorization: Bearer` (recommended on `/v3`) or `x-wavepay-service-key`:
 
 ```
+Authorization: Bearer mk_test_…
 x-wavepay-service-key: mk_test_…
 ```
 
-Test keys use the simulator and move no money. Live keys take real payments within the limits of the merchant's plan.
+Test keys use the simulator and move no money. Live keys take real USD payments within the limits of the merchant's plan.
 
 ## Limits
 
@@ -33,5 +34,5 @@ Test keys use the simulator and move no money. Live keys take real payments with
 
 * Protected-resource metadata: https://wavepay.t3ratech.co.zw/.well-known/oauth-protected-resource
 * OpenAPI: https://wavepay.t3ratech.co.zw/openapi.json
-* MCP: https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp (card at https://wavepay.t3ratech.co.zw/.well-known/mcp/server-card.json)
+* MCP: https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp and https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp (card at https://wavepay.t3ratech.co.zw/.well-known/mcp/server-card.json)
 * Skill: https://wavepay.t3ratech.co.zw/skill.md

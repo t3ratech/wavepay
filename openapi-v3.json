@@ -1,0 +1,1311 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WavePay Public API v3",
+    "version": "2.1.0",
+    "description": "The /v3 merchant platform, served by the Rust Worker (t3rnel-wavepay-v3). Not live on the production hostname until cutover; see docs/CUTOVER.md. The live API is openapi.json.",
+    "contact": {
+      "email": "support@t3ratech.co.zw",
+      "url": "https://wavepay.t3ratech.co.zw/docs.html"
+    },
+    "license": {
+      "name": "Proprietary"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://t3rnel-wavepay-v3.t3ratech.workers.dev"
+    }
+  ],
+  "security": [
+    {
+      "merchantKey": []
+    }
+  ],
+  "paths": {
+    "/v3/health": {
+      "get": {
+        "summary": "Shallow process liveness check (database is unchecked unless ?deep=1)",
+        "security": [],
+        "operationId": "v3Health",
+        "responses": {
+          "200": {
+            "description": "{ status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'unchecked' }"
+          },
+          "503": {
+            "description": "Database unconfigured or unreachable when ?deep=1"
+          }
+        }
+      }
+    },
+    "/v3/ready": {
+      "get": {
+        "summary": "Database-backed readiness check (queries Neon SELECT 1)",
+        "security": [],
+        "operationId": "v3Ready",
+        "responses": {
+          "200": {
+            "description": "{ status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' }"
+          },
+          "503": {
+            "description": "Database unconfigured or unreachable"
+          }
+        }
+      }
+    },
+    "/v3/languages": {
+      "get": {
+        "summary": "List all 24 supported buyer checkout, email, and receipt languages including RTL scripts (ar, arz, ur)",
+        "security": [],
+        "operationId": "v3ListLanguages",
+        "responses": {
+          "200": {
+            "description": "{ version, default, rtl, count: 24, languages }"
+          }
+        }
+      }
+    },
+    "/v3/providers": {
+      "get": {
+        "summary": "Enabled payment rails in USD (PayNow, Mobile push, Pesepay, Flutterwave, Paystack, Paddle, Lemon Squeezy, Polar, 2Checkout, SWIFT, PayPal, USDT-BSC, Crypto)",
+        "security": [],
+        "operationId": "v3ListProviders",
+        "responses": {
+          "200": {
+            "description": "{ providers, currency: 'USD' }"
+          }
+        }
+      }
+    },
+    "/v3/pricing/unified": {
+      "get": {
+        "summary": "Unified T3ratech USD pricing matrix across Browser, Power Testing, and Connectors (15% annual discount, 20% reseller/affiliate, $100 restore fee, $50 min payout)",
+        "security": [],
+        "operationId": "v3UnifiedPricing",
+        "responses": {
+          "200": {
+            "description": "{ currency: 'USD', tiers, products, annualDiscountPct, resellerDiscountPct, affiliateCommissionPct, unarchiveFeeMinor, minCreatorPayoutMinor }"
+          }
+        }
+      }
+    },
+    "/v3/checkout/route": {
+      "post": {
+        "summary": "Evaluate A9.3 regional payment routing and BD61 EU/EEA/UK withdrawal-waiver requirements before checkout",
+        "security": [],
+        "operationId": "v3RouteCheckout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "buyerCountry": { "type": "string" },
+                  "vatId": { "type": "string" },
+                  "mode": { "type": "string", "enum": ["subscription", "one_time", "marketplace", "enterprise"] },
+                  "planId": { "type": "string" },
+                  "provider": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ decision, withdrawalWaiverVersion, withdrawalWaiverStatement, noRefundPolicyStatement }"
+          }
+        }
+      }
+    },
+    "/v3/entitlements/unified": {
+      "get": {
+        "summary": "Query unified tier and cross-product unlock across t3rnel-browser, t3rnel-power-testing, and t3rnel-connectors",
+        "security": [],
+        "operationId": "v3UnifiedEntitlements",
+        "parameters": [
+          { "name": "email", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "subjectHash", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ subjectHash, tier, crossProductUnlocked, unlockedProducts, products, entitlements, grants }"
+          }
+        }
+      }
+    },
+    "/v3/checkout/sessions": {
+      "get": {
+        "summary": "List merchant checkout sessions",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListCheckoutSessions",
+        "responses": {
+          "200": {
+            "description": "{ sessions }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a hosted WavePay v3 checkout session (USD, optional merchant coupon and localized buyer UI)",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3CreateCheckoutSession",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "productId"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "enum": [
+                      "USD"
+                    ]
+                  },
+                  "couponCode": {
+                    "type": "string"
+                  },
+                  "locale": {
+                    "type": "string"
+                  },
+                  "buyerCountry": {
+                    "type": "string"
+                  },
+                  "vatId": {
+                    "type": "string"
+                  },
+                  "withdrawalWaiverAccepted": {
+                    "type": "boolean"
+                  },
+                  "successUrl": {
+                    "type": "string"
+                  },
+                  "cancelUrl": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{ id, url, status, amountMinor, discountMinor, currency }"
+          }
+        }
+      }
+    },
+    "/v3/checkout/sessions/{id}": {
+      "get": {
+        "summary": "Fetch a single checkout session",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3GetCheckoutSession",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CheckoutSession object"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          }
+        }
+      }
+    },
+    "/v3/checkout/sessions/{id}/expire": {
+      "post": {
+        "summary": "Expire an open checkout session immediately and emit checkout.session.expired",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ExpireCheckoutSession",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, status: 'expired' }"
+          }
+        }
+      }
+    },
+    "/v3/payment-links": {
+      "get": {
+        "summary": "List reusable payment links",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListPaymentLinks",
+        "responses": {
+          "200": {
+            "description": "{ sessions }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a reusable payment link",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3CreatePaymentLink",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "productId"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Reusable Payment Link object"
+          }
+        }
+      }
+    },
+    "/v3/payment-links/{id}/disable": {
+      "post": {
+        "summary": "Disable a reusable payment link",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3DisablePaymentLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, status }"
+          }
+        }
+      }
+    },
+    "/v3/customers": {
+      "get": {
+        "summary": "List merchant customers",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListCustomers",
+        "responses": {
+          "200": {
+            "description": "{ customers }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create or upsert a customer by normalized email",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3UpsertCustomer",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "phone": {
+                    "type": "string"
+                  },
+                  "preferredLocale": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Customer object"
+          }
+        }
+      }
+    },
+    "/v3/customers/{id}": {
+      "get": {
+        "summary": "Fetch a single merchant customer by id",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3GetCustomer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Customer object"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          }
+        }
+      }
+    },
+    "/v3/coupons": {
+      "get": {
+        "summary": "List merchant discount coupons",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListCoupons",
+        "responses": {
+          "200": {
+            "description": "{ coupons }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a percentage or fixed USD merchant coupon",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3CreateCoupon",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "kind"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "percent",
+                      "fixed"
+                    ]
+                  },
+                  "percentOff": {
+                    "type": "integer"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "maxRedemptions": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "MerchantCoupon object"
+          }
+        }
+      }
+    },
+    "/v3/coupons/{id}": {
+      "get": {
+        "summary": "Inspect a merchant coupon and its redemptions",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3GetCoupon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ coupon, redemptions }"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Disable a merchant coupon",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3DisableCoupon",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, active: false }"
+          }
+        }
+      }
+    },
+    "/v3/coupons/{id}/disable": {
+      "post": {
+        "summary": "Disable a merchant coupon (POST alias)",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3DisableCouponPost",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, active: false }"
+          }
+        }
+      }
+    },
+    "/v3/buttons": {
+      "get": {
+        "summary": "List payme.js embeddable buttons",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListButtons",
+        "responses": {
+          "200": {
+            "description": "{ buttons }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a payme.js checkout button configuration",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3CreateButton",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "productId"
+                ],
+                "properties": {
+                  "productId": {
+                    "type": "string"
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "theme": {
+                    "type": "string",
+                    "enum": [
+                      "dark",
+                      "light"
+                    ]
+                  },
+                  "locale": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Button configuration"
+          }
+        }
+      }
+    },
+    "/v3/buttons/{id}/disable": {
+      "post": {
+        "summary": "Disable a payme.js button configuration",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3DisableButton",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, active: false }"
+          }
+        }
+      }
+    },
+    "/v3/public/button-sessions": {
+      "post": {
+        "summary": "Mint an ephemeral Checkout Session when a buyer clicks a payme.js button",
+        "security": [],
+        "operationId": "v3PublicButtonSession",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "buttonId"
+                ],
+                "properties": {
+                  "buttonId": {
+                    "type": "string"
+                  },
+                  "locale": {
+                    "type": "string"
+                  },
+                  "successUrl": {
+                    "type": "string"
+                  },
+                  "cancelUrl": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{ id, url, locale, expiresAt }"
+          }
+        }
+      }
+    },
+    "/v3/events": {
+      "get": {
+        "summary": "Cursor-paged pull API for missed or polling-based merchant events",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3PullEvents",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ events, nextCursor, hasMore }"
+          }
+        }
+      }
+    },
+    "/v3/events/replay": {
+      "post": {
+        "summary": "Re-queue specific outbox events onto webhook deliveries",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ReplayEvents",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sinceSeq": { "type": "integer" },
+                  "afterSeq": { "type": "integer" },
+                  "eventId": { "type": "string" },
+                  "eventIds": { "type": "array", "items": { "type": "string" } },
+                  "siteId": { "type": "string" },
+                  "limit": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ ok, queued }"
+          }
+        }
+      }
+    },
+    "/v3/payments": {
+      "get": {
+        "summary": "Cursor-paged USD settlement ledger for merchants",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3PullPayments",
+        "parameters": [
+          { "name": "status", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "updatedAfter", "in": "query", "required": false, "schema": { "type": "integer" } },
+          { "name": "clientReferenceId", "in": "query", "required": false, "schema": { "type": "string" } },
+          { "name": "cursor", "in": "query", "required": false, "schema": { "type": "integer" } },
+          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ payments, cursor, hasMore }"
+          }
+        }
+      }
+    },
+    "/v3/webhooks/deliveries": {
+      "get": {
+        "summary": "Inspect recent webhook delivery attempts and HTTP status excerpts",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3WebhookDeliveries",
+        "responses": {
+          "200": {
+            "description": "{ deliveries }"
+          }
+        }
+      }
+    },
+    "/v3/webhook-deliveries": {
+      "get": {
+        "summary": "Inspect recent webhook delivery attempts (alias of /v3/webhooks/deliveries)",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3WebhookDeliveriesAlias",
+        "responses": {
+          "200": {
+            "description": "{ deliveries }"
+          }
+        }
+      }
+    },
+    "/v3/webhook-deliveries/{id}/resend": {
+      "post": {
+        "summary": "Re-queue a webhook delivery for immediate redelivery",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ResendWebhookDelivery",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ ok, id, status: 'pending' }"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          }
+        }
+      }
+    },
+    "/v3/webhooks/test": {
+      "post": {
+        "summary": "Send a signed webhook.test delivery immediately to verify your endpoint",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3TestWebhook",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "siteId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ delivered, webhookUrl, responseStatus }"
+          }
+        }
+      }
+    },
+    "/v3/webhooks/rotate-secret": {
+      "post": {
+        "summary": "Rotate webhook signing secret with a 24-hour dual-signature overlap window",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3RotateWebhookSecret",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "siteId": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ siteId, webhookSecret, previousSecretGraceUntil }"
+          }
+        }
+      }
+    },
+    "/v3/webhooks/retries/run": {
+      "post": {
+        "summary": "Trigger due webhook retry deliveries and 24-hour exhausted notifications now",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3RunWebhookRetries",
+        "responses": {
+          "200": {
+            "description": "{ delivered, failed, alerted }"
+          }
+        }
+      }
+    },
+    "/v3/products": {
+      "get": {
+        "summary": "List active catalog products",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListProducts",
+        "responses": {
+          "200": {
+            "description": "{ products }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create or update a merchant product",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3UpsertProduct",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "returnUrl"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "returnUrl": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{ id, name, active }"
+          }
+        }
+      }
+    },
+    "/v3/products/{id}/plans": {
+      "post": {
+        "summary": "Create or update a plan and USD price across rails",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3UpsertProductPlan",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "amountMinor"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "{ productId, planId, amountMinor, currency: 'USD' }"
+          }
+        }
+      }
+    },
+    "/v3/invoices/swift": {
+      "get": {
+        "summary": "List Enterprise SWIFT wire / B2B purchase-order invoices",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3ListSwiftInvoices",
+        "responses": {
+          "200": { "description": "{ invoices }" }
+        }
+      },
+      "post": {
+        "summary": "Issue a Net-30 Enterprise SWIFT wire / Purchase Order invoice in USD",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3CreateSwiftInvoice",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["buyerName", "buyerEmail", "amountMinor"],
+                "properties": {
+                  "productId": { "type": "string" },
+                  "planId": { "type": "string" },
+                  "seatCount": { "type": "integer" },
+                  "buyerName": { "type": "string" },
+                  "buyerEmail": { "type": "string" },
+                  "amountMinor": { "type": "integer" },
+                  "purchaseOrder": { "type": "string" },
+                  "billingAddress": { "type": "string" },
+                  "vatId": { "type": "string" },
+                  "dueDays": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "{ invoice, bankDetails }" }
+        }
+      }
+    },
+    "/v3/invoices/swift/{id}": {
+      "get": {
+        "summary": "Fetch a single SWIFT wire invoice",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3GetSwiftInvoice",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "{ invoice }" },
+          "404": { "description": "NOT_FOUND" }
+        }
+      }
+    },
+    "/v3/invoices/swift/{id}/mark-paid": {
+      "post": {
+        "summary": "Mark a SWIFT wire invoice settled and grant cross-product Enterprise entitlement",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3MarkSwiftInvoicePaid",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "{ ok, invoiceId, entitlementId, paymentReference, status: 'paid' }" }
+        }
+      }
+    },
+    "/v3/marketplace/creators/{id}/ledger": {
+      "get": {
+        "summary": "Inspect a marketplace creator's 80/20 earnings balance and $50 payout eligibility",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3CreatorMarketplaceLedger",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "{ creatorId, currency: 'USD', availableMinor, paidOutMinor, minPayoutMinor: 5000, canPayout, entries, payouts }" }
+        }
+      }
+    },
+    "/v3/marketplace/payouts": {
+      "get": {
+        "summary": "List marketplace creator payouts",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3ListMarketplacePayouts",
+        "parameters": [
+          { "name": "creatorId", "in": "query", "required": false, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "{ payouts }" }
+        }
+      },
+      "post": {
+        "summary": "Create a marketplace creator payout (>= $50.00 / 5000 minor units across paypal, payoneer, ecocash, usdc)",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3CreateMarketplacePayout",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["creatorId", "rail", "destination"],
+                "properties": {
+                  "creatorId": { "type": "string" },
+                  "rail": { "type": "string", "enum": ["paypal", "payoneer", "ecocash", "usdc"] },
+                  "destination": { "type": "string" },
+                  "amountMinor": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "MarketplacePayout object" }
+        }
+      }
+    },
+    "/v3/marketplace/payouts/{id}/mark-paid": {
+      "post": {
+        "summary": "Mark a pending marketplace creator payout settled",
+        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "operationId": "v3MarkMarketplacePayoutPaid",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "{ ok, id, status: 'paid' }" }
+        }
+      }
+    },
+    "/v3/mcp": {
+      "post": {
+        "summary": "Model Context Protocol (JSON-RPC 2.0) server covering v3 checkout sessions, coupons, events, and 24-language discovery",
+        "security": [],
+        "operationId": "v3Mcp",
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "merchantKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-wavepay-service-key",
+        "description": "mk_live_… / mk_test_… — minted by POST /v2/register, SHA-256 stored, shown once"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Authorization: Bearer mk_live_… or mk_test_… on all /v3 merchant routes"
+      }
+    }
+  }
+}

@@ -19,7 +19,7 @@ For buyers outside Zimbabwe, WavePay offers Visa and Mastercard through the host
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## How it works
 
@@ -87,7 +87,7 @@ To accept EcoCash, register a WavePay merchant, then create a checkout with prov
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## How it works
 
@@ -162,7 +162,7 @@ WavePay reaches OneMoney, InnBucks, Telecash, O'mari and ZimSwitch through the s
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## How it works
 
@@ -252,7 +252,7 @@ We build this site to WCAG 2.2 level AA and check every page with an automated c
 - Text contrast of at least 4.5:1 in light, dark and system themes; the theme is your choice and is remembered.
 - Text can be resized and the layout reflows to a 320px window; touch targets are at least 44px on phones.
 - Motion respects `prefers-reduced-motion`; images have text alternatives.
-- Fifteen languages, including right-to-left Arabic, each with its own page and a language chooser that names each language in its own script.
+- Twenty-four languages, including right-to-left Arabic, Egyptian Arabic and Urdu, each with its own home page and localized checkout & email copy and a language chooser that names each language in its own script.
 
 ## Known limits
 
@@ -351,7 +351,7 @@ WavePay is payment infrastructure for AI agents: skill.md is the whole onboardin
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -421,7 +421,7 @@ Now with crypto, subscriptions and your own PayPal account
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**لغة
+**24**لغة
 
 وسائل الدفع
 
@@ -492,42 +492,44 @@ skill.md وOpenAPI وخادم MCP وأدوات WebMCP، ليتمكن الذكا�
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 الأسعار
@@ -626,6 +628,468 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/arz/
+
+# WavePay — بوابة الدفع والتراخيص للبرمجيات
+
+> اقبل EcoCash والكروت وPayPal بـ API واحد. سجّل بطلب واحد، وجرّب بفلوس وهمية، وانطلق مع مفاتيح التراخيص والاشتراكات والاسترداد.
+
+v3 متاح الآن: جلسات الدفع، أزرار payme.js، الكوبونات و24 لغة
+
+# اقبض مقابل برمجياتك عبر *كل وسيلة دفع مع عملائك*
+
+API واحد لـ EcoCash وOneMoney وInnBucks وZimSwitch والكروت وPayPal. سجّل بطلب واحد وجرّب بفلوس وهمية مع مفاتيح تراخيص واشتراكات.
+
+[ابدأ مجانًا](https://wavepay.t3ratech.co.zw/pricing.html#register) [اقرأ الوثائق](https://wavepay.t3ratech.co.zw/docs.html) [للوكلاء](https://wavepay.t3ratech.co.zw/skill.md)
+
+- خطة مجانية بدون بطاقة
+- رسوم تقل مع نموك
+- REST وMCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+ما وسائل الدفع التي أستطيع قبولها؟
+
+EcoCash وOneMoney وInnBucks وTelecash وO'mari وZimSwitch عبر Paynow؛ Visa وMastercard وPayPal؛ والعملات الرقمية على 11 شبكة. 2Checkout جاهز ويعمل عند تفعيل الحساب.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+هل يمكن لوكيل ذكاء اصطناعي استخدام WavePay؟
+
+نعم. وجّهه إلى skill.md أو مستند OpenAPI أو خادم MCP (/v3/mcp) لتسجيل المتجر وإنشاء الجلسات وسحب الأحداث بدون متصفح.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[ابدأ مجانًا](https://wavepay.t3ratech.co.zw/pricing.html#register)[اقرأ الوثائق](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
+Source: https://wavepay.t3ratech.co.zw/bn/
+
+# WavePay — সফটওয়্যারের জন্য চেকআউট ও লাইসেন্সিং
+
+> একটি API দিয়ে EcoCash, কার্ড ও PayPal গ্রহণ করুন। এক রিকোয়েস্টে রেজিস্টার করুন, টেস্ট মোডে পরীক্ষা করুন এবং লাইসেন্স ও সাবস্ক্রিপশন চালু করুন।
+
+v3 এসেছে: চেকআউট সেশন, payme.js বাটন, কুপন ও ২৪টি ভাষা
+
+# আপনার সফটওয়্যারের পেমেন্ট নিন *ক্রেতার প্রতিটি পেমেন্ট মাধ্যমে*
+
+EcoCash, OneMoney, InnBucks, ZimSwitch, কার্ড ও PayPal-এর জন্য একটি API। এক রিকোয়েস্টে রেজিস্টার করে টেস্ট ও লাইভ লাইসেন্স চালু করুন।
+
+[বিনামূল্যে শুরু করুন](https://wavepay.t3ratech.co.zw/pricing.html#register) [ডকস পড়ুন](https://wavepay.t3ratech.co.zw/docs.html) [এজেন্টদের জন্য](https://wavepay.t3ratech.co.zw/skill.md)
+
+- ফ্রি প্ল্যান, কার্ড লাগবে না
+- ভলিউম বাড়লে ফি কমে
+- REST এবং MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+আমি কোন পেমেন্ট মাধ্যম গ্রহণ করতে পারব?
+
+Paynow-এর মাধ্যমে EcoCash, OneMoney, InnBucks, Telecash, O'mari ও ZimSwitch; Visa, Mastercard ও PayPal; এবং ১১টি ক্রিপ্টো রেল। অনুমোদনের পর 2Checkout চালু হয়।
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+একটি AI এজেন্ট কি WavePay ব্যবহার করতে পারে?
+
+হ্যাঁ। skill.md, OpenAPI বা MCP সার্ভারে (/v3/mcp) নির্দেশ দিন—ব্রাউজার ছাড়াই রেজিস্ট্রেশন, চেকআউট ও রিকনসাইল করা যায়।
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[বিনামূল্যে শুরু করুন](https://wavepay.t3ratech.co.zw/pricing.html#register)[ডকস পড়ুন](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/compare-wavepay-vs-2checkout-verifone.html
 
 > 2Checkout, now Verifone, is a merchant of record that sells on your behalf and handles tax; WavePay is not a merchant of record: it routes buyers to payment rails, can…
@@ -638,7 +1102,7 @@ COMPARE
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 Merchant of record: it is the seller to your buyer
 
@@ -720,7 +1184,7 @@ A card-only processor cannot take a mobile-wallet payment, so buyers who hold Ec
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ✕ Not offered
 
@@ -797,7 +1261,7 @@ Flutterwave is a pan-African payment gateway with its own country coverage; Wave
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 Payments across many African countries
 
@@ -879,7 +1343,7 @@ Integrating each rail yourself means one integration, one reconciliation feed an
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 One per wallet, card scheme and PayPal
 
@@ -961,7 +1425,7 @@ Paynow is the Zimbabwean gateway WavePay itself uses for EcoCash, OneMoney, InnB
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 Yes, it is the gateway
 
@@ -1048,7 +1512,7 @@ Integrating PayPal directly gives you one rail and its own reconciliation; WaveP
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 PayPal (cards and PayPal balance)
 
@@ -1127,7 +1591,7 @@ How WavePay compares with integrating PayPal, Paynow, 2Checkout (Verifone) or Fl
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ### [WavePay vs integrating each payment rail yourself](https://wavepay.t3ratech.co.zw/compare-wavepay-vs-integrating-each-rail.html)
 
@@ -1252,7 +1716,7 @@ WavePay takes crypto on eleven rails — Bitcoin, Ethereum, Solana, BNB, Litecoi
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -1322,7 +1786,7 @@ Eine API für EcoCash, OneMoney, InnBucks, ZimSwitch, Karten und PayPal. In eine
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**Sprachen
+**24**Sprachen
 
 Zahlungsarten
 
@@ -1393,42 +1857,44 @@ Jedes Beispiel der Dokumentation läuft zuerst mit einem Testschlüssel in der S
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Preise
@@ -1541,7 +2007,7 @@ WavePay is a developer-first payment API: register with one POST, get a live key
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -1597,7 +2063,7 @@ Developer docs
 
 # The whole API in one page
 
-Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpoints are rate-limited per client. Merchant endpoints take your key in the `x-wavepay-service-key` header. Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same reference shaped for autonomous clients; `POST /mcp` speaks JSON-RPC tools.
+Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpoints are rate-limited per client. Merchant endpoints accept `Authorization: Bearer mk_live_…` (or `x-wavepay-service-key`). Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same reference shaped for autonomous clients; `POST /v3/mcp` and `POST /mcp` speak JSON-RPC tools.
 
 ### 0 · Register — no browser
 
@@ -1605,61 +2071,78 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpo
 POST /v2/register
 { "name": "My Product", "ownerEmail": "you@x.com" }
 // 201 → { "merchantId": "mer_…", "key": "mk_live_…",
-//         "planId": "free", "paymentsPerMonth": 25 }
+//         "testKey": "mk_test_…", "planId": "free", "paymentsPerMonth": 25 }
 // The key is shown once — only its hash is stored.
 ```
 
 One registration per email; 5/day per client. A lost key is re-minted by the operator against the owner email.
 
-### 1 · Start a checkout
+### 1 · Start a v3 checkout session
 
 ```
-POST /v2/checkouts
-Idempotency-Key: <stable per order>
+POST /v3/checkout/sessions
+Authorization: Bearer mk_live_…
 {
   "productId": "your-product",
   "planId": "growth",
-  "provider": "paynow",        // "paynow-mobile" | "paypal"
-  "email": "buyer@x.com",
-  "phone": "+2637…"            // express wallet push only
+  "couponCode": "SAVE20",
+  "locale": "sn",
+  "customerEmail": "buyer@x.com",
+  "clientReferenceId": "ord_1001"
 }
-// 201 → { "checkoutUrl": "…", "reference": "pay_…" }
+// 201 → { "id": "cs_…", "url": "…/pay/cs_…", "discountMinor": … }
 ```
 
-Hand the buyer `checkoutUrl`. With `paynow-mobile` + `phone`, the wallet prompt pushes straight to the handset — no page at all.
+Hand the buyer `url` (localized in 24 languages, RTL for `ar`/`arz`/`ur`), create reusable `POST /v3/payment-links`, embed `payme.js`, or call `POST /v2/checkouts` directly.
 
 ### 2 · Watch it settle
 
 ```
-GET /v2/checkouts/<reference>/status
-// 200 → { "status": "pending" | "collected" | "expired" }
+GET /v3/checkout/sessions/<id>
+GET /v3/events?after=<seq>         // pull missed events
+GET /v3/payments?since=<iso>       // USD payments cursor
 
-// settlement push instead — register a webhook on your site:
-POST /v2/internal/sites/webhook
-x-wavepay-service-key: mk_live_…
-{ "siteId": "…", "url": "https://you.dev/hook" }
-// → returns the HMAC secret once; settlements sign with it.
+// Push delivery + 48h retries + 24h key rotation:
+POST /v3/webhooks/test
+POST /v3/webhooks/rotate-secret    // 24h dual-secret overlap
 ```
 
-### 3 · Catalogue and pricing
+### 3 · Catalogue, coupons and languages
 
 ```
-GET /v2/providers                   // live rails
-GET /v2/pricing?productId=…         // plans, prices, promotions
-
-GET /v2/internal/merchant/catalog   // with your key —
-// the sites, plans and coupons your merchant sees
+GET /v3/providers                   // live USD rails
+GET /v3/languages                   // 24 buyer languages + RTL
+POST /v3/coupons                    // percent or fixed USD off
+GET /v3/customers                   // customer directory
+GET /v2/internal/merchant/catalog   // sites, plans and pricing
 ```
+
+### WavePay v3 Merchant Platform (`/v3`)
+
+All new merchant APIs live under `/v3` (USD-only) and accept either `Authorization: Bearer mk_…` or `x-wavepay-service-key: mk_…`. Mobile wallet express push routes EcoCash, OneMoney, Telecash, InnBucks and O'mari through PayNow.
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v3/checkout/sessions` | Create a localized hosted checkout session at `/pay/:id` (supports `couponCode`, `locale`, `clientReferenceId`, `successUrl`, `cancelUrl`) |
+| `GET /v3/checkout/sessions` · `/:id` · `/:id/expire` | List, inspect, or immediately expire checkout sessions (emits `checkout.session.expired`) |
+| `POST /v3/payment-links` · `/:id/disable` | Reusable shareable USD payment links |
+| `POST /v3/buttons` · `/:id/disable` | Configure embeddable `payme.js` buttons (`<script src="https://wavepay.t3ratech.co.zw/payme.js"></script>`) + open-amount `POST /v3/public/button-sessions` |
+| `GET/POST /v3/customers` | Upsert and list merchant customers with preferred buyer locale |
+| `GET/POST /v3/coupons` · `GET /v3/coupons/:id` · `DELETE /v3/coupons/:id` | Create percent or fixed USD discount coupons, inspect redemptions, and disable codes (`POST /v3/coupons/:id/disable`) |
+| `GET /v3/events` · `POST /v3/events/replay` | Monotonic sequence-cursor event pull API (7 / 90 / 365 day retention by plan) plus delivery replay |
+| `GET /v3/payments` | Cursor-paged USD settlement ledger for merchants |
+| `GET /v3/webhooks/deliveries` · `POST /v3/webhook-deliveries/:id/resend` | Inspect outbox delivery attempts and resend failed deliveries |
+| `POST /v3/webhooks/test` · `POST /v3/webhooks/rotate-secret` | Fire signed `webhook.test` events and rotate HMAC secrets with a 24h dual-signature overlap; failed deliveries retry for 48h (8 attempts) and alert by email at 24h |
+| `GET /v3/languages` · `GET /v3/providers` · `GET /v3/health` | 24 buyer checkout & email languages (RTL for `ar`, `arz`, `ur`), live USD rails, and Postgres readiness |
 
 ### MCP — tools for agents
 
 ```
-POST /mcp                       // JSON-RPC 2.0
+POST /v3/mcp                    // v3 sessions, coupons, events, payments, languages
+POST /mcp                       // JSON-RPC 2.0 (v2 checkout, licensing, billing)
 {"jsonrpc":"2.0","id":1,"method":"tools/list"}
-// wavepay_register · wavepay_providers · wavepay_pricing
-// wavepay_checkout · wavepay_checkout_status · wavepay_catalog
-// Merchant tools read the key from the request's
-// x-wavepay-service-key header, same as REST.
+// Merchant tools read Authorization: Bearer mk_… or
+// x-wavepay-service-key on the HTTP request, same as REST.
 ```
 
 ### Licensing (optional, built in)
@@ -1673,7 +2156,7 @@ GET  /v2/licensing/public-key  // Ed25519 trust root — verify entitlements off
 
 T3rnel Browser sells Pro on this exact flow in production.
 
-### Merchant endpoints
+### v2 Merchant endpoints
 
 | Endpoint | What it does |
 | --- | --- |
@@ -1706,7 +2189,7 @@ T3rnel Browser sells Pro on this exact flow in production.
 
 ### Rails and rules
 
-**paynow** — hosted PayNow checkout: Visa, Mastercard, ZimSwitch, EcoCash, OneMoney, Telecash, InnBucks, O'mari. **paynow-mobile** — express wallet push to a phone. **twocheckout** — Verifone's 2Checkout: international cards and PayPal, merchant of record, 2Checkout-billed subscriptions, refunds, signed IPN/LCN notifications. **paypal** — international buyers, USD. Prices are minor units (900 = $9.00). Free tier caps at 25 payments/30 days — the cap refuses checkouts as `MERCHANT_LIMIT_REACHED`, never mid-payment. Idempotency-Key retries return the same checkout; `mk_test_…` keys run every route with fake money.
+**paynow** — hosted PayNow checkout: Visa, Mastercard, ZimSwitch, EcoCash, OneMoney, Telecash, InnBucks, O'mari. **paynow-mobile** — express wallet push to a phone (all five Zimbabwe wallets via PayNow). **twocheckout** — Verifone's 2Checkout: international cards and PayPal, merchant of record, 2Checkout-billed subscriptions, refunds, signed IPN/LCN notifications. **paypal** — international buyers, USD. Money is minor units in USD (900 = $9.00). Free tier caps at 25 payments/30 days — the cap refuses checkouts as `MERCHANT_LIMIT_REACHED`, never mid-payment. Idempotency-Key retries return the same checkout; `mk_test_…` keys run every route with fake money.
 
 
 ---
@@ -1735,6 +2218,22 @@ Authentication: None (public)
 
 ```
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp
+```
+
+Model Context Protocol (JSON-RPC 2.0) server covering v3 checkout sessions, coupons, events, and 24-language discovery
+
+Authentication: None (public)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | JSON-RPC 2.0 response |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp
 ```
 
 
@@ -2061,13 +2560,13 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal
 
 Source: https://wavepay.t3ratech.co.zw/docs/checkouts.html
 
-> Create a checkout for a plan, send the buyer to the hosted page (or push a wallet prompt), and read the result.
+> Create a checkout or v3 hosted session/link/button, send the buyer to the hosted page (or push a wallet prompt), and read the result.
 
 API reference
 
 # Checkouts and payments
 
-Create a checkout for a plan, send the buyer to the hosted page (or push a wallet prompt), and read the result.
+Create a checkout or v3 hosted session/link/button, send the buyer to the hosted page (or push a wallet prompt), and read the result.
 
 Enabled payment rails on this deployment
 
@@ -2257,6 +2756,450 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal
   -d '{"reference":"…","otp":"…"}'
 ```
 
+Enabled payment rails in USD (PayNow with EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Cards; PayPal; 2Checkout; USDT-BSC; 11 Crypto rails)
+
+Authentication: None (public)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { providers, currency: 'USD' } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers
+```
+
+List merchant checkout sessions
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { sessions } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a hosted WavePay v3 checkout session (USD, optional merchant coupon and localized buyer UI)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `productId` | string | yes |
+| `planId` | string | no |
+| `amountMinor` | integer | no |
+| `currency` | USD | no |
+| `couponCode` | string | no |
+| `locale` | string | no |
+| `customerEmail` | string | no |
+| `clientReferenceId` | string | no |
+| `successUrl` | string | no |
+| `cancelUrl` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { id, url, status, amountMinor, discountMinor, currency } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","amountMinor":0,"currency":"USD","couponCode":"…","locale":"…","customerEmail":"…","clientReferenceId":"…","successUrl":"…","cancelUrl":"…"}'
+```
+
+List merchant checkout sessions (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { sessions } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a hosted WavePay v3 checkout session (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { id, url, status, amountMinor, discountMinor, currency } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Fetch a single checkout session
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | CheckoutSession object |
+| 404 | NOT_FOUND |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Expire an open checkout session immediately and emit checkout.session.expired
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, status: 'expired' } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id>/expire \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+List reusable payment links
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { sessions } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a reusable payment link
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `productId` | string | yes |
+| `planId` | string | no |
+| `amountMinor` | integer | no |
+| `title` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | Reusable Payment Link object |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","amountMinor":0,"title":"…"}'
+```
+
+Disable a reusable payment link
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, status } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+List payme.js embeddable buttons
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { buttons } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a payme.js checkout button configuration
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `productId` | string | yes |
+| `planId` | string | no |
+| `label` | string | no |
+| `amountMinor` | integer | no |
+| `theme` | dark \| light | no |
+| `locale` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | Button configuration |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"…","planId":"…","label":"…","amountMinor":0,"theme":"dark","locale":"…"}'
+```
+
+Disable a payme.js button configuration
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, active: false } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Mint an ephemeral Checkout Session when a buyer clicks a payme.js button (supports open-amount donations)
+
+Authentication: None (public)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `buttonId` | string | yes |
+| `amountMinor` | integer | no |
+| `customerEmail` | string | no |
+| `clientReferenceId` | string | no |
+| `locale` | string | no |
+| `successUrl` | string | no |
+| `cancelUrl` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { id, url, locale, expiresAt } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/public/button-sessions \
+  -H 'content-type: application/json' \
+  -d '{"buttonId":"…","amountMinor":0,"customerEmail":"…","clientReferenceId":"…","locale":"…","successUrl":"…","cancelUrl":"…"}'
+```
+
+
+---
+
+Source: https://wavepay.t3ratech.co.zw/docs/coupons.html
+
+> Discounts as data, minted by the merchant. Every coupons and promotions operation with parameters, responses and a working example.
+
+API reference
+
+# Coupons and promotions
+
+Discounts as data, minted by the merchant.
+
+List merchant discount coupons
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { coupons } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a percentage or fixed USD merchant coupon
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `code` | string | yes |
+| `kind` | percent \| fixed | yes |
+| `percentOff` | integer | no |
+| `amountMinor` | integer | no |
+| `maxRedemptions` | integer | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | MerchantCoupon object |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"code":"…","kind":"percent","percentOff":0,"amountMinor":0,"maxRedemptions":0}'
+```
+
+Inspect a merchant coupon and its redemptions
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { coupon, redemptions } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Disable a merchant coupon
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, active: false } |
+
+#### Example
+
+```
+curl -sX DELETE https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Disable a merchant coupon (POST alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, active: false } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id>/disable \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
 
 ---
 
@@ -2355,7 +3298,9 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 
 | Code | HTTP | Meaning |
 | --- | --- | --- |
+| `CURRENCY_UNSUPPORTED` | 400 | WavePay v3 settles exclusively in USD. |
 | `INVALID_AMOUNT` | 400 | See the operation that returned it. |
+| `INVALID_COUPON` | 400 | The coupon code does not exist, is inactive, or does not meet the minimum amount. |
 | `INVALID_CURRENCY` | 400 | See the operation that returned it. |
 | `INVALID_OTP` | 400 | See the operation that returned it. |
 | `INVALID_REQUEST` | 400 | The request is malformed or a field is missing or not allowed. |
@@ -2364,7 +3309,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `SETTLEMENT_PROVIDER_UNSUPPORTED` | 400 | That provider cannot be connected as your own account. |
 | `INVALID_DEVICE_PROOF` | 401 | See the operation that returned it. |
 | `PROVIDER_SIGNATURE_INVALID` | 401 | See the operation that returned it. |
-| `SERVICE_UNAUTHORIZED` | 401 | The x-wavepay-service-key header is missing, wrong or revoked. |
+| `SERVICE_UNAUTHORIZED` | 401 | The x-wavepay-service-key or Authorization Bearer header is missing, wrong or revoked. |
 | `UNAUTHORIZED` | 401 | Missing or wrong credentials. |
 | `CHARGE_DECLINED` | 402 | See the operation that returned it. |
 | `CHECKOUT_ASSOCIATION_DENIED` | 403 | See the operation that returned it. |
@@ -2375,6 +3320,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `MERCHANT_SCOPE_REQUIRED` | 403 | This route needs a merchant key, not the global key. |
 | `NOT_A_TEST_KEY` | 403 | See the operation that returned it. |
 | `RESERVATION_ASSOCIATION_DENIED` | 403 | See the operation that returned it. |
+| `TEST_DISABLED` | 403 | See the operation that returned it. |
 | `ACTIVATION_NOT_FOUND` | 404 | See the operation that returned it. |
 | `BNPL_NOT_FOUND` | 404 | See the operation that returned it. |
 | `COUPON_NOT_FOUND` | 404 | See the operation that returned it. |
@@ -2392,6 +3338,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `UNKNOWN_LICENSE` | 404 | See the operation that returned it. |
 | `COLLECTION_NOT_SUPPORTED` | 409 | See the operation that returned it. |
 | `COUPON_ALREADY_REDEEMED` | 409 | See the operation that returned it. |
+| `COUPON_EXHAUSTED` | 409 | The coupon has reached its maximum redemptions. |
 | `COUPON_NOT_REDEEMABLE` | 409 | See the operation that returned it. |
 | `ENTITLEMENT_UNAVAILABLE` | 409 | See the operation that returned it. |
 | `IDEMPOTENCY_CONFLICT` | 409 | The same Idempotency-Key was used with a different request. |
@@ -2418,6 +3365,7 @@ Every error is JSON, `{ "error": { "code": "…" } }`, with the HTTP status belo
 | `RESERVATION_UNAVAILABLE` | 409 | See the operation that returned it. |
 | `SUBSCRIPTION_NOT_ACTIVE` | 409 | See the operation that returned it. |
 | `TRANSFER_ALREADY_USED` | 409 | That transaction already settled a payment. |
+| `COUPON_EXPIRED` | 410 | The coupon expiration time has passed. |
 | `CREDENTIALS_REJECTED` | 422 | The provider refused the credentials you connected. |
 | `ENVIRONMENT_MISMATCH` | 422 | Sandbox credentials on a live deployment, or the reverse. |
 | `PAYMENT_MISMATCH` | 422 | The payment, amount or address does not match what was asked for. |
@@ -2444,7 +3392,7 @@ API reference
 
 [Download the whole reference as Markdown](https://wavepay.t3ratech.co.zw/wavepay-docs.md)
 
-Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. JSON in, JSON out. Everything under `/v2/internal/` takes your key in the `x-wavepay-service-key` header; checkout pages and the price list are public.
+Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. JSON in, JSON out. Routes under `/v3/` accept `Authorization: Bearer mk_…` (or `x-wavepay-service-key`) and settle in USD; `/v2/internal/` uses `x-wavepay-service-key`.
 
 ## 1. Register
 
@@ -2460,19 +3408,19 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register
 
 The `mk_test_…` key uses the same routes and settles through a simulator. It never reaches a provider and never counts against your plan.
 
-## 3. Take a payment
+## 3. Take a payment (v3 session, payme.js, or v2 checkout)
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/checkouts \
-  -H 'content-type: application/json' -H 'Idempotency-Key: order-1001' \
-  -d '{"productId":"my-product","planId":"growth","provider":"paynow","email":"buyer@example.com"}'
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
+  -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
 
-Send the buyer to `checkoutUrl`, then read `GET /v2/checkouts/<reference>/status` or receive the signed webhook. Providers: `paynow`, `paynow-mobile`, `paypal`, `crypto` (set `method` to a rail id) and `twocheckout` where enabled.
+Send the buyer to `url` (24 localized languages including RTL Arabic, Egyptian Arabic and Urdu), or embed `<script src="https://wavepay.t3ratech.co.zw/payme.js"></script>`, or poll `GET /v3/events` / `GET /v3/payments` alongside 48-hour retried signed webhooks. Providers: `paynow` (including EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Visa, Mastercard), `paynow-mobile`, `paypal`, `crypto` and `twocheckout` where enabled.
 
 ## Conventions
 
-- **Money** is in minor units (cents). **Idempotency**: send an `Idempotency-Key` on every checkout; a repeat returns the same checkout.
+- **Money** is in minor units (USD cents). **Idempotency**: send an `Idempotency-Key` on checkouts, subscriptions, BNPL and refunds; a repeat returns the same record.
 - **Errors** are `{"error":{"code":"…"}}` with a meaningful HTTP status; see [Errors](https://wavepay.t3ratech.co.zw/docs/errors.html).
 - **One page for models:** [wavepay-docs.md](https://wavepay.t3ratech.co.zw/wavepay-docs.md) is this whole reference as a single Markdown file, and [llms.txt](https://wavepay.t3ratech.co.zw/llms.txt) indexes the site.
 - **Security:** Secrets are shown once and stored only as hashes (merchant keys) or sealed with AES-GCM (provider credentials, buyer addresses); they are never logged or returned. [How we protect your keys and data](https://wavepay.t3ratech.co.zw/security.html).
@@ -2543,13 +3491,13 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensin
 
 Source: https://wavepay.t3ratech.co.zw/docs/merchants.html
 
-> Register, receive keys, bind products to sites, and read what a key can sell. Every merchants, sites and keys operation with parameters, responses and a working example.
+> Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
 API reference
 
 # Merchants, sites and keys
 
-Register, receive keys, bind products to sites, and read what a key can sell.
+Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
 Register a merchant account — no key required — returns a live key and a test key
 
@@ -2610,6 +3558,161 @@ Authentication: Merchant key in x-wavepay-service-key
 ```
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal/sites/webhook \
   -H 'x-wavepay-service-key: mk_live_…'
+```
+
+Database-backed readiness and health check
+
+Authentication: None (public)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' } |
+| 503 | Database unconfigured or unreachable |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/health
+```
+
+List all 24 supported buyer checkout, email, and receipt languages including RTL scripts (ar, arz, ur)
+
+Authentication: None (public)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { version, default, rtl, count: 24, languages } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages
+```
+
+List merchant customers
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { customers } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create or upsert a customer by normalized email
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `email` | string | yes |
+| `name` | string | no |
+| `phone` | string | no |
+| `preferredLocale` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | Customer object |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"email":"…","name":"…","phone":"…","preferredLocale":"…"}'
+```
+
+List active catalog products
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { products } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create or update a merchant product
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `name` | string | yes |
+| `returnUrl` | string | yes |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { id, name, active } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"id":"…","name":"…","returnUrl":"…"}'
+```
+
+Create or update a plan and USD price across rails
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `id` | string | yes |
+| `name` | string | yes |
+| `amountMinor` | integer | yes |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { productId, planId, amountMinor, currency: 'USD' } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products/<id>/plans \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"id":"…","name":"…","amountMinor":0}'
 ```
 
 
@@ -3081,6 +4184,204 @@ curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/test/pay/
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/docs/webhooks.html
+
+> Signed settlement webhooks (including v3 48-hour retries, 24-hour dual-secret rotation and exhausted alerts), USD settlement pull, and cursor-paged event streams.
+
+API reference
+
+# Webhooks and the ledger
+
+Signed settlement webhooks (including v3 48-hour retries, 24-hour dual-secret rotation and exhausted alerts), USD settlement pull, and cursor-paged event streams.
+
+Cursor-paged pull API for missed or polling-based merchant events
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `after` | query | no | integer |
+| `limit` | query | no | integer |
+| `type` | query | no | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { events, nextCursor, hasMore } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Re-queue specific outbox events onto webhook deliveries
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `eventId` | string | no |
+| `eventIds` | string | no |
+| `afterSeq` | integer | no |
+| `siteId` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, queued } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events/replay \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"eventId":"…","eventIds":"…","afterSeq":0,"siteId":"…"}'
+```
+
+Cursor-paged USD settlement ledger for merchants
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `since` | query | no | string |
+| `status` | query | no | string |
+| `limit` | query | no | integer |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { payments, cursor, hasMore } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payments \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Inspect recent webhook delivery attempts and HTTP status excerpts
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { deliveries } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/deliveries \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Re-queue a webhook delivery for immediate redelivery
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { ok, id, status: 'pending' } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhook-deliveries/<id>/resend \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Send a signed webhook.test delivery immediately to verify your endpoint
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `siteId` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { delivered, webhookUrl, responseStatus } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/test \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"siteId":"…"}'
+```
+
+Rotate webhook signing secret with a 24-hour dual-signature overlap window
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Body (JSON)
+
+| Field | Type | Required |
+| --- | --- | --- |
+| `siteId` | string | no |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { siteId, webhookSecret, previousSecretGraceUntil } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/rotate-secret \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{"siteId":"…"}'
+```
+
+Trigger due webhook retry deliveries and 24-hour exhausted notifications now
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { delivered, failed, alerted } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/retries/run \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/es/
 
 # WavePay — pagos y licencias para software
@@ -3105,7 +4406,7 @@ Una API para EcoCash, OneMoney, InnBucks, ZimSwitch, tarjetas y PayPal. Regístr
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**idiomas
+**24**idiomas
 
 Medios de pago
 
@@ -3176,42 +4477,44 @@ Cada ejemplo de la documentación se ejecuta primero en el entorno de pruebas co
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Precios
@@ -3324,7 +4627,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## What is WavePay?
 
@@ -3332,7 +4635,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 ## How do I start accepting payments?
 
-Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v2/checkouts with that product and plan returns a hosted checkout URL. The free tier works immediately — 25 payments per 30 days.
+Two calls. POST /v2/register with a name and an email returns a live merchant key (mk_live_…) once; POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier works immediately — 25 payments per 30 days.
 
 ## Does WavePay take a percentage of my sales?
 
@@ -3340,15 +4643,15 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## Which payment methods can my customers use?
 
-EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers. Which are enabled on a deployment is reported live by GET /v2/providers.
+EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyers; Visa, Mastercard and PayPal for international buyers, plus eleven crypto rails. Which are enabled on a deployment is reported live by GET /v3/providers and GET /v2/providers.
 
 ## Can an AI agent set up and run payments by itself?
 
-Yes. skill.md is the whole onboarding in one markdown file, and POST /mcp exposes JSON-RPC tools (wavepay_register, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.
+Yes. skill.md is the whole onboarding in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (wavepay_register, create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). No browser, OAuth or email round-trip is needed.
 
 ## How do I know a payment landed?
 
-Poll GET /v2/checkouts/<reference>/status (pending, collected or expired) or register a signed webhook. Every settlement is also in the payments ledger, which you can drain idempotently with since/limit cursors.
+Poll GET /v3/checkout/sessions/<id> or GET /v2/checkouts/<reference>/status (pending, collected or expired), drain cursor-paged events from GET /v3/events?after=<seq> or GET /v3/payments, or receive an HMAC-signed webhook retried across 48 hours with 24-hour dual-secret key rotation.
 
 ## Can a retry charge a customer twice?
 
@@ -3357,6 +4660,10 @@ No. POST /v2/checkouts takes an Idempotency-Key; repeating a request with the sa
 ## Does WavePay issue licence keys?
 
 Yes. Licensing is built in: a paid checkout emails a licence key, devices activate it for an Ed25519-signed entitlement, and your app verifies that entitlement offline against the public key at GET /v2/licensing/public-key.
+
+## Which languages do hosted checkouts and emails support?
+
+WavePay supports twenty-four buyer languages across checkout pages, receipts and emails, including right-to-left Arabic (ar), Egyptian Arabic (arz) and Urdu (ur), plus Shona, Ndebele, Zulu, Swahili, Hausa, Nigerian Pidgin and major European and Asian languages. Query GET /v3/languages for the live list.
 
 ## Can I charge someone without a browser?
 
@@ -3441,7 +4748,7 @@ Une seule API pour EcoCash, OneMoney, InnBucks, ZimSwitch, les cartes et PayPal.
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**langues
+**24**langues
 
 Moyens de paiement
 
@@ -3512,42 +4819,44 @@ Chaque exemple de la documentation s'exécute d'abord dans le bac à sable avec 
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Tarifs
@@ -3660,7 +4969,7 @@ WavePay sells through 2Checkout as provider twocheckout: a signed buy-link for o
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## One-time checkout
 
@@ -3730,7 +5039,7 @@ WavePay BNPL takes a deposit at checkout and collects the rest from the customer
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## How a plan runs
 
@@ -3794,7 +5103,7 @@ Send a stable Idempotency-Key with every POST /v2/checkouts — derived from you
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The failure it prevents
 
@@ -3850,7 +5159,7 @@ WavePay signs each licence entitlement with an Ed25519 private key it never shar
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -3908,7 +5217,7 @@ A card token or a PayPal subscription can be charged every period with nobody pr
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## Two collection modes
 
@@ -3974,7 +5283,7 @@ POST /v2/register returns a live key and a test key (mk_test_…); the test key 
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## Getting a test key
 
@@ -4026,6 +5335,237 @@ Register, get a live key and a test key, and take a test payment in minutes.
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/ha/
+
+# WavePay — biyan kuɗi da lasisi ga manhaja
+
+> Karɓi EcoCash, katuna da PayPal da API guda ɗaya. Yi rajista a buƙata ɗaya, gwada da kuɗin gwaji, sannan ka fita live da maɓallan lasisi da biyan kuɗi.
+
+v3 ya zo: zaman biyan kuɗi, maɓallin payme.js, kuɗin ragi da harsuna 24
+
+# Karɓi kuɗin manhajarka ta *kowace hanyar da mai siye ke da ita*
+
+API guda ɗaya don EcoCash, OneMoney, InnBucks, ZimSwitch, katuna da PayPal. Yi rajista a buƙata ɗaya kuma ka fara sayarwa da lasisi da biyan kuɗi.
+
+[Fara kyauta](https://wavepay.t3ratech.co.zw/pricing.html#register) [Karanta takardu](https://wavepay.t3ratech.co.zw/docs.html) [Don wakilai](https://wavepay.t3ratech.co.zw/skill.md)
+
+- Tsarin kyauta, babu kati
+- Kuɗin aiki na raguwa da girma
+- REST da MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+Waɗanne hanyoyin biyan kuɗi zan iya karɓa?
+
+EcoCash, OneMoney, InnBucks, Telecash, O'mari da ZimSwitch ta Paynow; Visa, Mastercard da PayPal; da crypto a hanyoyi 11. 2Checkout yana nan idan an amince da asusu.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+Shin wakilin AI zai iya amfani da WavePay?
+
+Eh. Nuna masa skill.md, OpenAPI ko uwar garken MCP (/v3/mcp) domin ya yi rajista, ya ƙirƙiri biyan kuɗi da ragi, kuma ya daidaita ba tare da burauza ba.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[Fara kyauta](https://wavepay.t3ratech.co.zw/pricing.html#register)[Karanta takardu](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/hi/
 
 # WavePay — सॉफ़्टवेयर के लिए भुगतान और लाइसेंस
@@ -4050,7 +5590,7 @@ EcoCash, OneMoney, InnBucks, ZimSwitch, कार्ड और PayPal के ल
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**भाषाएँ
+**24**भाषाएँ
 
 भुगतान माध्यम
 
@@ -4121,42 +5661,44 @@ skill.md, OpenAPI, एक MCP सर्वर और WebMCP टूल, ताक
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 मूल्य
@@ -4279,7 +5821,7 @@ Satu API untuk EcoCash, OneMoney, InnBucks, ZimSwitch, kartu, dan PayPal. Daftar
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**bahasa
+**24**bahasa
 
 Metode pembayaran
 
@@ -4350,42 +5892,44 @@ Setiap contoh dalam dokumentasi dijalankan lebih dulu di sandbox dengan kunci uj
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Harga
@@ -4490,7 +6034,7 @@ Source: https://wavepay.t3ratech.co.zw/
 
 > Take EcoCash, cards and PayPal with one API. Register in one request, test with fake money, then go live with licence keys, subscriptions and refunds.
 
-Now with crypto, subscriptions and your own PayPal account
+v3 is here: checkout sessions, payme.js buttons, coupons and 24 languages
 
 # Get paid for your software on *every rail your buyers hold*
 
@@ -4508,7 +6052,7 @@ One API for EcoCash, OneMoney, InnBucks, ZimSwitch, cards and PayPal. Register i
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**languages
+**24**languages
 
 Payment rails
 
@@ -4522,9 +6066,9 @@ What you get
 
 ## Checkout is the easy part. WavePay is the rest of it.
 
-### Hosted checkout and wallet push
+### Checkout sessions, links and payme.js
 
-Send buyers to a hosted page, or push an EcoCash prompt straight to their phone.
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
 
 ### Licensing built in
 
@@ -4534,9 +6078,9 @@ Signed entitlements, licence keys by email, device activation and recovery. Your
 
 Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
 
-### Refunds and reversals
+### Reliable webhooks and event pull
 
-Full and partial refunds through the provider, with who did it and why on record.
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
 
 ### A real test environment
 
@@ -4544,7 +6088,7 @@ A test key beside your live key, a simulator, and time travel to watch a renewal
 
 ### Built for agents
 
-skill.md, OpenAPI, an MCP server and WebMCP tools, so an AI can set up checkout for you.
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
 
 How it works
 
@@ -4560,61 +6104,63 @@ One request returns a live key and a test key. Free plan, working immediately.
 
 ### Sell
 
-Create a checkout and get a hosted URL, or push a wallet prompt to a phone.
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
 
 3
 
 ### Settle
 
-A signed webhook or a poll confirms the money. The licence key is emailed automatically.
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
 
 For developers
 
 ## Start with curl. Finish with a licence key.
 
-Every example in the documentation runs against the sandbox with a test key first, so you can break things safely.
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
 
 [Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
 
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Pricing
@@ -4630,9 +6176,9 @@ $0 forever
 25 payments per 30 days
 
 - 1 site
-- Every live rail
-- Signed webhooks
-- Payments ledger
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
 
 [Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
 
@@ -4644,7 +6190,7 @@ $49 per month
 
 500 payments per 30 days included
 
-- Ten sites, coupons and promotions
+- 10 sites, percent/fixed coupons & customers
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
@@ -4686,7 +6232,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Can an AI agent use WavePay?
 
-Yes. Point it at skill.md, the OpenAPI document or the MCP server. An agent can register, price, check out and reconcile without a browser.
+Yes. Point it at skill.md, the OpenAPI document or the MCP server (/v3/mcp and /mcp). An agent can register, create sessions and coupons, pull events, and reconcile without a browser.
 
 Guides
 
@@ -4729,11 +6275,12 @@ Add WavePay's Model Context Protocol (MCP) server to Claude Code, OpenAI Codex C
 
 Updated 2026-10-31 · every command below comes from that client's own documentation or a published guide; the badge says which. Client behaviour changes between versions, so run the client's `--help` if a flag is rejected.
 
-## The endpoint
+## The endpoints
 
-One streamable-HTTP MCP server for registration, providers, pricing, checkout, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp`. It speaks JSON-RPC 2.0 (`tools/list`, `tools/call`) and needs no OAuth: an agent registers itself with `wavepay_register` and receives a live key and a test key.
+Streamable-HTTP MCP servers for registration, providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: an agent registers itself with `wavepay_register` and receives a live key and a test key (sent via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
 
 ```
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
@@ -5080,7 +6627,7 @@ Una sola API per EcoCash, OneMoney, InnBucks, ZimSwitch, carte e PayPal. Registr
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**lingue
+**24**lingue
 
 Metodi di pagamento
 
@@ -5151,42 +6698,44 @@ Ogni esempio della documentazione gira prima nella sandbox con una chiave di pro
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Prezzi
@@ -5309,7 +6858,7 @@ EcoCash、OneMoney、InnBucks、ZimSwitch、カード、PayPalを1つのAPIで�
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**言語
+**24**言語
 
 決済手段
 
@@ -5380,42 +6929,44 @@ skill.md、OpenAPI、MCPサーバー、WebMCPツールにより、AIがチェッ
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 料金
@@ -5588,6 +7139,237 @@ Register, get a live key and a test key, and take a test payment in minutes.
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/mr/
+
+# WavePay — सॉफ्टवेअरसाठी चेकआउट आणि परवाना
+
+> एका API द्वारे EcoCash, कार्ड आणि PayPal स्वीकारा. एका विनंतीसह नोंदणी करा, टेस्ट मोडमध्ये तपासा आणि परवाना व सबस्क्रिप्शन सुरू करा.
+
+v3 उपलब्ध: चेकआउट सेशन्स, payme.js बटणे, कूपन आणि २४ भाषा
+
+# तुमच्या सॉफ्टवेअरचे पैसे घ्या *खरेदीदाराच्या प्रत्येक पेमेंट मार्गाने*
+
+EcoCash, OneMoney, InnBucks, ZimSwitch, कार्ड आणि PayPal साठी एक API. एका विनंतीत नोंदणी करा, टेस्ट करा आणि परवाना की व सबस्क्रिप्शनसह लाइव्ह व्हा.
+
+[मोफत सुरू करा](https://wavepay.t3ratech.co.zw/pricing.html#register) [दस्तऐवज वाचा](https://wavepay.t3ratech.co.zw/docs.html) [एजंट्ससाठी](https://wavepay.t3ratech.co.zw/skill.md)
+
+- मोफत प्लॅन, कार्डची गरज नाही
+- व्हॉल्यूम वाढल्यास शुल्क कमी
+- REST आणि MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+मी कोणत्या पेमेंट पद्धती स्वीकारू शकतो?
+
+Paynow द्वारे EcoCash, OneMoney, InnBucks, Telecash, O'mari आणि ZimSwitch; Visa, Mastercard आणि PayPal; आणि ११ क्रिप्टो रेल. मंजुरीनंतर 2Checkout सक्रिय होते.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+AI एजंट WavePay वापरू शकतो का?
+
+होय. skill.md, OpenAPI दस्तऐवज किंवा MCP सर्व्हर (/v3/mcp) वापरा; एजंट ब्राउझरशिवाय नोंदणी आणि पेमेंट हाताळू शकतो.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[मोफत सुरू करा](https://wavepay.t3ratech.co.zw/pricing.html#register)[दस्तऐवज वाचा](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/multi-currency-payment-gateway.html
 
 # Multi-currency payment gateway: cards, PayPal and crypto behind…
@@ -5602,7 +7384,7 @@ WavePay is a multi-currency payment gateway API: Visa and Mastercard and PayPal 
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -5672,7 +7454,7 @@ I-API eyodwa ye-EcoCash, i-OneMoney, i-InnBucks, i-ZimSwitch, amakhadi le-PayPal
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**izilimi
+**24**izilimi
 
 Izindlela zokukhokha
 
@@ -5743,42 +7525,44 @@ Isibonelo ngasinye semibhalo siqala sisebenze endaweni yokulinga ngokhiye wokuli
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Intengo
@@ -5889,7 +7673,7 @@ Charge for an API with WavePay by selling plans through checkout, issuing a lice
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -5949,7 +7733,7 @@ Charge for an app or SaaS with WavePay by pricing plans as data, sending buyers 
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -6007,7 +7791,7 @@ Charge for a bot with WavePay by pushing a wallet prompt to the user's phone wit
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -6065,7 +7849,7 @@ Sell a browser extension with WavePay by creating a checkout for your Pro plan, 
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -6124,7 +7908,7 @@ In a game, charge a player without leaving the session by using provider paynow-
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -6170,6 +7954,237 @@ Register, get a live key and a test key, and take a test payment in minutes.
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/pcm/
+
+# WavePay — checkout and licence keys for software
+
+> Collect EcoCash, cards and PayPal with one API. Register with one request, test am with fake money, then go live with licence keys and subscriptions.
+
+v3 don land: checkout sessions, payme.js buttons, coupons and 24 languages
+
+# Collect money for your software for *every payment rail wey your buyers get*
+
+One API for EcoCash, OneMoney, InnBucks, ZimSwitch, cards and PayPal. Register once, test with fake money, and run licence keys plus subscriptions.
+
+[Start free](https://wavepay.t3ratech.co.zw/pricing.html#register) [Read docs](https://wavepay.t3ratech.co.zw/docs.html) [For agents](https://wavepay.t3ratech.co.zw/skill.md)
+
+- Free plan dey, no card needed
+- Fee dey drop as you grow
+- REST and MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+Which payment methods I fit collect?
+
+EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch pass Paynow; Visa, Mastercard and PayPal; plus 11 crypto rails. 2Checkout ready to switch on once approval land.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+AI agent fit use WavePay by itself?
+
+Yes. Point am to skill.md, OpenAPI doc or our MCP server (/v3/mcp) so e fit register, create sessions and coupons, pull events and settle everything without browser.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[Start free](https://wavepay.t3ratech.co.zw/pricing.html#register)[Read docs](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/pricing.html
 
 # WavePay pricing: Free, Growth $49 and Scale $499, plus a small…
@@ -6190,10 +8205,10 @@ $0 forever
 
 For trying it out: 25 payments a month, test mode, one site. It stops at the cap and never charges.
 
-- 25 payments a month
-- Test mode with fake money
-- One site
-- Signed webhooks and a payments ledger
+- 25 USD payments a month
+- Test mode with fake money & 24 buyer languages
+- One site with payme.js buttons & payment links
+- 48h webhook retries & 7-day /v3/events pull
 - Stops at the cap and never charges
 
 Register free
@@ -6206,10 +8221,10 @@ $49 USD / month
 
 500 payments included, ten sites, subscriptions, instalments and coupons. After 500, a small percentage.
 
-- 500 payments included
+- 500 USD payments included
 - Then 2.25% of each payment (minimum 10 cents), falling with volume
-- Ten sites, coupons, subscriptions, instalments (BNPL)
-- Own PayPal account, Paynow, EcoCash, crypto
+- Ten sites, percent/fixed coupons, 90-day event pull, subscriptions, BNPL
+- Own PayPal account, Paynow (all 5 wallets), 2Checkout, crypto
 - Reaches $499 at 2,500 payments of $10, exactly Scale's price
 
 Start with Growth
@@ -6220,9 +8235,9 @@ $499 USD / month
 
 2,500 payments included, unlimited sites, priority support and a response-time promise. After 2,500, a lower percentage.
 
-- 2,500 payments included
+- 2,500 USD payments included
 - Then 1.0% falling to 0.4% on larger volumes
-- Unlimited sites and priority support
+- Unlimited sites, 365-day event pull & priority support
 - Response-time promise for production incidents
 - You always pay the cheaper of Growth and Scale
 
@@ -6287,15 +8302,20 @@ Each extra payment pays a percentage of its value, by its number in the month, w
 
 Provider fees, bank charges and the transfer tax are paid by you to the provider at cost: WavePay adds no markup to them. Billed monthly in arrears as one invoice with Paynow and PayPal pay links.
 
-## Start in one request
+## Start in two requests
 
 ```
-# Register: returns your live key and a test key (shown once)
+# 1. Register: returns your live key and a test key (shown once)
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register -H 'content-type: application/json' \
   -d '{"name":"My product","ownerEmail":"you@example.com"}'
+
+# 2. Create a localized v3 checkout session (or embed payme.js)
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
+  -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
 
-Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) server at `/mcp` exposes it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).
+Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) endpoints at `/v3/mcp` and `/mcp` expose it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).
 
 
 ---
@@ -6350,7 +8370,7 @@ Our processors operate worldwide, so data may be processed outside Zimbabwe. We 
 
 ## Retention
 
-We keep payment and ledger records for as long as financial record-keeping requires, buyer contact data only as long as it is needed to settle, support and receipt a payment, and operational logs for a short period. Ask us to delete what the law does not require us to keep.
+We keep immutable financial audit and settlement ledger records for seven years as financial record-keeping requires, redact buyer contact details on settled one-off payments after 183 days (while active subscriptions and licence holders keep the contact needed to serve them), and retain operational logs and pull events according to your plan window (7 to 365 days). Ask us to delete what the law does not require us to keep.
 
 ## Your rights
 
@@ -6404,7 +8424,7 @@ Uma API para EcoCash, OneMoney, InnBucks, ZimSwitch, cartões e PayPal. Registe-
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**idiomas
+**24**idiomas
 
 Meios de pagamento
 
@@ -6475,42 +8495,44 @@ Todos os exemplos da documentação correm primeiro no ambiente de testes com um
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Preços
@@ -6633,7 +8655,7 @@ Now with crypto, subscriptions and your own PayPal account
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**языков
+**24**языков
 
 Способы оплаты
 
@@ -6704,42 +8726,44 @@ skill.md, OpenAPI, MCP-сервер и инструменты WebMCP: ИИ мо�
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Цены
@@ -6852,7 +8876,7 @@ WavePay is a subscription payment API for SaaS: recurring billing on PayPal and 
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -7011,7 +9035,7 @@ API imwe yeEcoCash, OneMoney, InnBucks, ZimSwitch, makadhi nePayPal. Nyoresa nec
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**mitauro
+**24**mitauro
 
 Nzira dzekubhadhara
 
@@ -7082,42 +9106,44 @@ Muenzaniso wese mumagwaro unotanga wamhanya musandbox nekiyi yekuyedza, kuti ukw
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Mitengo
@@ -7240,7 +9266,7 @@ API moja kwa EcoCash, OneMoney, InnBucks, ZimSwitch, kadi na PayPal. Jisajili kw
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**lugha
+**24**lugha
 
 Njia za malipo
 
@@ -7311,42 +9337,44 @@ Kila mfano katika nyaraka unaendeshwa kwanza kwenye mazingira ya majaribio na uf
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 Bei
@@ -7445,6 +9473,237 @@ Jisajili kwa ombi moja. Bila kadi, bila simu.
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/te/
+
+# WavePay — సాఫ్ట్‌వేర్ కోసం చెకౌట్ మరియు లైసెన్సింగ్
+
+> ఒకే API ద్వారా EcoCash, కార్డులు మరియు PayPal స్వీకరించండి. ఒకే అభ్యర్థనతో నమోదు చేసుకోండి, టెస్ట్ మోడ్‌లో పరీక్షించి లైసెన్స్‌లతో లైవ్ వెళ్లండి.
+
+v3 వచ్చింది: చెకౌట్ సెషన్లు, payme.js బటన్లు, కూపన్లు, 24 భాషలు
+
+# మీ సాఫ్ట్‌వేర్‌కు చెల్లింపులు తీసుకోండి *కొనుగోలుదారు ఉపయోగించే ప్రతి మార్గంలో*
+
+EcoCash, OneMoney, InnBucks, ZimSwitch, కార్డులు మరియు PayPal కోసం ఒక API. ఒక అభ్యర్థనలో నమోదు చేసి లైసెన్స్ మరియు సబ్‌స్క్రిప్షన్లతో లైవ్ వెళ్లండి.
+
+[ఉచితంగా ప్రారంభించండి](https://wavepay.t3ratech.co.zw/pricing.html#register) [డాక్స్ చదవండి](https://wavepay.t3ratech.co.zw/docs.html) [ఏజెంట్ల కోసం](https://wavepay.t3ratech.co.zw/skill.md)
+
+- ఉచిత ప్లాన్, కార్డు అవసరం లేదు
+- వాల్యూమ్ పెరిగితే రుసుము తగ్గుతుంది
+- REST మరియు MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+నేను ఏ చెల్లింపు పద్ధతులను అంగీకరించగలను?
+
+Paynow ద్వారా EcoCash, OneMoney, InnBucks, Telecash, O'mari మరియు ZimSwitch; Visa, Mastercard మరియు PayPal; 11 క్రిప్టో రైల్స్. ఆమోదం తర్వాత 2Checkout పనిచేస్తుంది.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+AI ఏజెంట్ WavePay ను ఉపయోగించగలదా?
+
+అవును. skill.md, OpenAPI లేదా MCP సర్వర్ (/v3/mcp) ద్వారా బ్రౌజర్ లేకుండానే నమోదు, చెకౌట్ మరియు రికన్సిలియేషన్ చేయవచ్చు.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[ఉచితంగా ప్రారంభించండి](https://wavepay.t3ratech.co.zw/pricing.html#register)[డాక్స్ చదవండి](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/terms.html
 
 > The terms for using WavePay: the service, accounts and keys, fees and taxes, acceptable use, refunds and chargebacks, availability, liability and governing law.
@@ -7519,6 +9778,468 @@ Register, get a live key and a test key, and take a test payment in minutes.
 
 ---
 
+Source: https://wavepay.t3ratech.co.zw/ur/
+
+# WavePay — سافٹ ویئر کے لیے چیک آؤٹ اور لائسنسنگ
+
+> ایک API کے ساتھ EcoCash، کارڈز اور PayPal قبول کریں۔ ایک درخواست میں رجسٹر کریں، فرضی رقم سے ٹیسٹ کریں، اور لائسنس و سبسکرپشن چلائیں۔
+
+اب v3: چیک آؤٹ سیشنز، payme.js بٹن، کوپنز اور 24 زبانیں
+
+# اپنے سافٹ ویئر کی ادائیگی لیں *ہر اس طریقے سے جو خریدار استعمال کرے*
+
+EcoCash، OneMoney، InnBucks، ZimSwitch، کارڈز اور PayPal کے لیے ایک API۔ ایک درخواست میں رجسٹر کریں اور لائسنس کلید و سبسکرپشن کے ساتھ لائیو جائیں۔
+
+[مفت شروع کریں](https://wavepay.t3ratech.co.zw/pricing.html#register) [دستاویزات پڑھیں](https://wavepay.t3ratech.co.zw/docs.html) [ایجنٹس کے لیے](https://wavepay.t3ratech.co.zw/skill.md)
+
+- مفت پلان، کارڈ کی ضرورت نہیں
+- حجم بڑھنے کے ساتھ فیس کم
+- REST اور MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+میں کون سے ادائیگی کے طریقے قبول کر سکتا ہوں؟
+
+Paynow کے ذریعے EcoCash، OneMoney، InnBucks، Telecash، O'mari اور ZimSwitch؛ Visa، Mastercard اور PayPal؛ اور 11 کرپٹو نیٹ ورکس۔ منظوری پر 2Checkout بھی فعال ہوتا ہے۔
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+کیا کوئی AI ایجنٹ WavePay استعمال کر سکتا ہے؟
+
+جی ہاں۔ اسے skill.md، OpenAPI دستاویز یا MCP سرور (/v3/mcp) کی طرف رہنمائی کریں تاکہ وہ براؤزر کے بغیر رجسٹر اور چیک آؤٹ کر سکے۔
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[مفت شروع کریں](https://wavepay.t3ratech.co.zw/pricing.html#register)[دستاویزات پڑھیں](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
+Source: https://wavepay.t3ratech.co.zw/vi/
+
+# WavePay — thanh toán và cấp phép cho phần mềm
+
+> Nhận EcoCash, thẻ và PayPal qua một API duy nhất. Đăng ký trong một yêu cầu, thử bằng tiền giả rồi vận hành chính thức với khóa bản quyền và gói định kỳ.
+
+v3 đã sẵn sàng: phiên thanh toán, nút payme.js, mã giảm giá và 24 ngôn ngữ
+
+# Nhận thanh toán cho phần mềm trên *mọi phương thức khách hàng sử dụng*
+
+Một API cho EcoCash, OneMoney, InnBucks, ZimSwitch, thẻ và PayPal. Đăng ký bằng một yêu cầu, thử nghiệm miễn phí và bật khóa bản quyền lẫn gói định kỳ.
+
+[Bắt đầu miễn phí](https://wavepay.t3ratech.co.zw/pricing.html#register) [Đọc tài liệu](https://wavepay.t3ratech.co.zw/docs.html) [Cho agent](https://wavepay.t3ratech.co.zw/skill.md)
+
+- Gói miễn phí, không cần thẻ
+- Phí giảm dần theo sản lượng
+- REST và MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+Tôi có thể chấp nhận những phương thức thanh toán nào?
+
+EcoCash, OneMoney, InnBucks, Telecash, O'mari và ZimSwitch qua Paynow; Visa, Mastercard và PayPal; cùng 11 mạng crypto. 2Checkout sẵn sàng bật khi tài khoản được duyệt.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+Tác tử AI có thể sử dụng WavePay không?
+
+Có. Chỉ cần trỏ tới skill.md, tài liệu OpenAPI hoặc máy chủ MCP (/v3/mcp) để tự đăng ký, tạo phiên thanh toán, mã giảm giá và đối soát không cần trình duyệt.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[Bắt đầu miễn phí](https://wavepay.t3ratech.co.zw/pricing.html#register)[Đọc tài liệu](https://wavepay.t3ratech.co.zw/docs.html)
+
+
+---
+
 Source: https://wavepay.t3ratech.co.zw/zh/
 
 # WavePay — 软件的支付与许可证服务
@@ -7543,7 +10264,7 @@ Now with crypto, subscriptions and your own PayPal account
 
 **2%→0.4%**usage fee, falling with volume
 
-**15**种语言
+**24**种语言
 
 支付渠道
 
@@ -7614,42 +10335,44 @@ skill.md、OpenAPI、MCP 服务器和 WebMCP 工具，让 AI 替你配置结账�
 curl MCP JavaScript
 
 ```
-# 1. register: a live key and a test key, shown once 
+# 1. register: returns a live key and a test key (shown once) 
 curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
   -H 'content-type: application/json' \
   -d '{"name":"My App","ownerEmail":"you@example.com"}'
 
-# 2. sell: returns a hosted checkout URL 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/checkouts \
-  -H 'x-wavepay-service-key: mk_test_… ' \
-  -H 'idempotency-key: order-1001' \
-  -d '{"productId":"my-app","planId":"pro","provider":"paynow","email":"buyer@example.com"}'
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/mcp 
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
-    "name": "wavepay_checkout",
-    "arguments": { "productId": "my-app", "planId": "pro",
-                   "provider": "paynow", "email": "buyer@example.com" } } }
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, wavepay_providers, wavepay_pricing,
-#        wavepay_checkout, wavepay_checkout_status, wavepay_subscribe … 
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
 ```
-const res = await fetch("https://wavepay.t3ratech.co.zw/v2/checkouts", {
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
-    "x-wavepay-service-key": process.env.WAVEPAY_KEY,
-    "idempotency-key": crypto.randomUUID(),
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
   },
-  body: JSON.stringify({ productId: "my-app", planId: "pro",
-                         provider: "paypal", email: "buyer@example.com" }),
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
 });
-const { checkoutUrl, reference } = await res.json();
+const { id, url, locale } = await res.json();
 ```
 
 价格
@@ -7762,7 +10485,7 @@ WavePay is a Zimbabwe payment gateway API: one POST /v2/checkouts reaches EcoCas
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
-Updated 2026-10-30 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
+Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (recommended): 500 payments per 30 days for $49/month; Scale: 2,500 payments per 30 days for $499/month
 
 ## The flow
 
@@ -7804,6 +10527,237 @@ Register, get a live key and a test key, and take a test payment in minutes.
 - [How to take payments in a game](https://wavepay.t3ratech.co.zw/payments-for-games.html)
 - [Accept EcoCash payments in your software](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html)
 - [FAQ](https://wavepay.t3ratech.co.zw/faq.html)
+
+
+---
+
+Source: https://wavepay.t3ratech.co.zw/zu/
+
+# WavePay — ukukhokha namalayisense esofthiwe
+
+> Yamukela i-EcoCash, amakhadi ne-PayPal nge-API eyodwa. Bhalisa ngesicelo esisodwa, hlola ngemali yokuzenzela bese uya bukhoma ngamalayisense.
+
+v3 isikhona: ama-checkout session, i-payme.js, amakhuphoni nezilimi ezingama-24
+
+# Khokhelwa isofthiwe yakho ku- *zonke izindlela zokukhokha zabathengi*
+
+I-API eyodwa ye-EcoCash, OneMoney, InnBucks, ZimSwitch, amakhadi ne-PayPal. Bhalisa kanye bese uqala ukuthengisa ngamalayisense nama-subscription.
+
+[Qala mahhala](https://wavepay.t3ratech.co.zw/pricing.html#register) [Funda imibhalo](https://wavepay.t3ratech.co.zw/docs.html) [Okwama-agent](https://wavepay.t3ratech.co.zw/skill.md)
+
+- Uhlelo lwamahhala, akudingeki khadi
+- Imali yesevisi iyehla uma ukhula
+- REST ne-MCP
+
+**20**payment methods
+
+**25**free payments a month
+
+**2%→0.4%**usage fee, falling with volume
+
+**24**languages
+
+Payment rails
+
+## Every rail a buyer might hold
+
+Zimbabwean wallets, cards, PayPal and eleven crypto rails. The providers endpoint always says what is live today.
+
+EcoCash OneMoney InnBucks Telecash O'mari ZimSwitch Visa Mastercard PayPal Bitcoin Ethereum Solana BNB Litecoin Dogecoin Tron USDT USDC 2Checkout · coming soon
+
+What you get
+
+## Checkout is the easy part. WavePay is the rest of it.
+
+### Checkout sessions, links and payme.js
+
+Drop a payme.js button on your site, share a payment link, or create a localized v3 checkout session with coupons in 24 languages.
+
+### Licensing built in
+
+Signed entitlements, licence keys by email, device activation and recovery. Your app verifies offline.
+
+### Subscriptions and instalments
+
+Recurring plans, buy now pay later on cards, and a clear past-due period before access ends.
+
+### Reliable webhooks and event pull
+
+Transactional outbox, 48-hour webhook retries, 24-hour key overlap on rotation, and cursor-paged /v3/events & /v3/payments.
+
+### A real test environment
+
+A test key beside your live key, a simulator, and time travel to watch a renewal happen.
+
+### Built for agents
+
+skill.md, OpenAPI, an MCP server (/v3/mcp) and WebMCP tools, so an AI can set up checkout for you.
+
+How it works
+
+## Three requests from nothing to paid
+
+1
+
+### Register
+
+One request returns a live key and a test key. Free plan, working immediately.
+
+2
+
+### Sell
+
+Create a v3 checkout session or payment link, embed payme.js, or push a wallet prompt to a phone.
+
+3
+
+### Settle
+
+A signed webhook (retried for 48 hours) or /v3/events confirms settlement. The licence key is emailed automatically.
+
+For developers
+
+## Start with curl. Finish with a licence key.
+
+Every example in the documentation runs against the sandbox with a test key first, using Authorization: Bearer mk_test_… or x-wavepay-service-key.
+
+[Open the API reference](https://wavepay.t3ratech.co.zw/docs.html)
+
+curl MCP JavaScript
+
+```
+# 1. register: returns a live key and a test key (shown once) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
+  -H 'content-type: application/json' \
+  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+
+# 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
+curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+  -H 'Authorization: Bearer mk_test_… ' \
+  -H 'content-type: application/json' \
+  -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
+```
+
+```
+# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+  "params": {
+    "name": "create_checkout_session",
+    "arguments": { "productId": "my-app", "planId": "growth",
+                   "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
+
+# tools: wavepay_register, get_providers, list_languages,
+#        create_checkout_session, create_coupon, list_events, list_payments … 
+```
+
+```
+// Drop-in payme.js button or v3 Events cursor pull:
+// &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
+// &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
+const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+  method: "POST",
+  headers: {
+    "content-type": "application/json",
+    "authorization": `Bearer ${process.env.WAVEPAY_KEY}`,
+  },
+  body: JSON.stringify({ productId: "my-app", planId: "growth",
+                         amountMinor: 4900, customerEmail: "buyer@example.com" }),
+});
+const { id, url, locale } = await res.json();
+```
+
+Pricing
+
+## Priced by payments, not by rake
+
+A plan for the software, plus a small percentage that falls as your volume grows. Provider fees are paid to the provider at cost.
+
+### Free
+
+$0 forever
+
+25 payments per 30 days
+
+- 1 site
+- Every live rail & 24 languages
+- 48h webhook retries & 7d event pull
+- payme.js buttons & payment links
+
+[Register free](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+Recommended
+
+### Growth
+
+$49 per month
+
+500 payments per 30 days included
+
+- 10 sites, percent/fixed coupons & customers
+- Subscriptions and instalments (buy now, pay later, BNPL)
+- Then 2.25% a payment, falling with volume
+
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+### Scale
+
+$499 per month
+
+2,500 payments per 30 days included
+
+- Unlimited sites
+- Priority support and a response-time promise
+- Then 1.0% a payment, falling to 0.4%
+
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+
+[A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
+
+Questions
+
+## Answers before you ask
+
+Yiziphi izindlela zokukhokha engingazamukela?
+
+I-EcoCash, OneMoney, InnBucks, Telecash, O'mari ne-ZimSwitch nge-Paynow; Visa, Mastercard ne-PayPal; kanye ne-crypto eyi-11. I-2Checkout iyavuleka uma i-akhawunti ivunywa.
+
+Do you take a percentage of my sales?
+
+Only after your plan's included payments, and the percentage falls as your volume grows (from 2% down to 0.4%, with a small minimum per payment). Provider fees are paid to the provider at cost with no WavePay markup.
+
+Can I test without real money?
+
+Yes. Registration gives you a test key that uses a simulator. It never reaches a provider and never counts against your plan.
+
+How do buyers get their licence?
+
+When a payment settles, WavePay emails a licence key, and your app can verify the signed entitlement offline.
+
+Ingabe i-AI agent ingasebenzisa i-WavePay?
+
+Yebo. Yikhombe ku-skill.md, i-OpenAPI noma iseva ye-MCP (/v3/mcp) ukuze ibhalise, idale amakhuphoni, idonse imicimbi futhi ilungise ngaphandle kwesiphequluli.
+
+Guides
+
+## Answers for the thing you are building
+
+### Payment rails
+
+[EcoCash](https://wavepay.t3ratech.co.zw/accept-ecocash-payments.html), [OneMoney, InnBucks, Telecash, O'mari, ZimSwitch](https://wavepay.t3ratech.co.zw/accept-zimbabwe-wallet-payments.html), [Visa, Mastercard, PayPal](https://wavepay.t3ratech.co.zw/accept-card-and-paypal-payments.html)
+
+### Your kind of software
+
+[Browser extensions](https://wavepay.t3ratech.co.zw/payments-for-browser-extensions.html), [Games](https://wavepay.t3ratech.co.zw/payments-for-games.html), [Apps](https://wavepay.t3ratech.co.zw/payments-for-apps.html), [APIs](https://wavepay.t3ratech.co.zw/payments-for-apis.html), [Bots](https://wavepay.t3ratech.co.zw/payments-for-bots.html)
+
+### Questions and guides
+
+[FAQ](https://wavepay.t3ratech.co.zw/faq.html), [Subscriptions](https://wavepay.t3ratech.co.zw/guide-recurring-payments.html), [Buy now, pay later (BNPL)](https://wavepay.t3ratech.co.zw/guide-buy-now-pay-later.html), [Test mode](https://wavepay.t3ratech.co.zw/guide-test-mode.html), [Guides](https://wavepay.t3ratech.co.zw/learn.html)
+
+## Ready to take your first payment?
+
+Register in one request. No card, no call.
+
+[Qala mahhala](https://wavepay.t3ratech.co.zw/pricing.html#register)[Funda imibhalo](https://wavepay.t3ratech.co.zw/docs.html)
 
 
 ---
@@ -8057,13 +11011,33 @@ refunded when it was not.
   same errors (`idempotencyKey` is an argument)
 - `wavepay_test_billing_run` — `{ "advanceDays" }`, test key only
 
+## WebMCP (browser agents)
+
+The merchant portal (`/portal`) and owner console (`/admin`) register
+read-only WebMCP tools when the browser supports the API
+(`document.modelContext`, Chrome 149+ origin trial / testing flag).
+Tools call session-authenticated JSON endpoints — same data the pages
+render, never plaintext keys or buyer emails:
+
+- `wavepay_portal_overview` — plan, quota usage, status totals, recent payments
+- `wavepay_portal_list_payments` — `{ status?, provider?, q?, limit? }`
+- `wavepay_portal_get_payment` — `{ reference }`
+- `wavepay_portal_list_sites`, `wavepay_portal_list_api_keys`
+- `wavepay_admin_overview`, `wavepay_admin_list_merchants`,
+  `wavepay_admin_list_payments` — owner console equivalents
+
+JSON equivalents: `GET /portal/api/{overview,payments,payments/:ref,sites,keys}`
+and `GET /admin/api/{overview,merchants,payments}` with the portal/admin
+session cookie. All tools are `readOnlyHint` — mutations stay on the
+forms/API keys path.
+
 ## Tiers — priced by payments processed
 
-| Tier | Price | Payments / 30 days | Sites | Coupons | Webhooks |
-|------|-------|--------------------|-------|---------|----------|
-| Free | $0 | 25 | 1 | — | ✓ |
-| Basic | $9/mo | 250 | 3 | ✓ | ✓ |
-| Pro | $29/mo | 2,500 | 10 | ✓ | ✓ |
+| Tier | Price | Payments / 30 days | Sites | Coupons | Event retention |
+|------|-------|--------------------|-------|---------|-----------------|
+| Free | $0 | 25 | 1 | ✓ | 7 days |
+| Growth | $49/mo | 500 | 10 | ✓ | 90 days |
+| Scale | $499/mo | 2,500 | Unlimited | ✓ | 365 days |
 
 Test-mode keys (`mk_test_…`) never count against the cap. Hitting the cap
 refuses new checkouts with `MERCHANT_LIMIT_REACHED` (429) — never a silent
@@ -8081,6 +11055,35 @@ charge. Upgrading is a normal checkout on `productId: "wavepay"`,
   fake payments against the same routes.
 - Licence keys, if your product uses them, are Ed25519-signed entitlements —
   your app verifies them offline with `/v2/licensing/public-key`.
+
+## WavePay v3 Merchant Platform (`/v3`)
+
+All new merchant platform endpoints sit under `/v3` (USD-only, accepting either
+`Authorization: Bearer mk_live_…` or `x-wavepay-service-key: mk_live_…`):
+
+- **Checkout Sessions & Payment Links**: `POST /v3/checkout/sessions` (alias `/v3/checkout-sessions`),
+  `GET /v3/checkout/sessions/:id`, `POST /v3/checkout/sessions/:id/expire`,
+  `POST /v3/payment-links`, `POST /v3/payment-links/:id/disable`. Hosted at
+  `/pay/:sessionId` in 24 buyer languages (`ar`, `arz`, `ur` in RTL).
+- **Embeddable `payme.js` Buttons**: create a button with `POST /v3/buttons`, disable with
+  `POST /v3/buttons/:id/disable`, embed `<div data-wavepay-button="btn_…"></div>` +
+  `<script src="https://wavepay.t3ratech.co.zw/payme.js"></script>` (supports open-amount `data-amount`).
+- **Customers & Merchant Coupons**: `POST /v3/customers`, `GET /v3/customers`,
+  `POST /v3/coupons`, `GET /v3/coupons/:id`, `DELETE /v3/coupons/:id` / `POST /v3/coupons/:id/disable`
+  (percent or fixed USD discounts).
+- **Transactional Webhook Outbox & Pull API**: every state change records an
+  event row and enqueues matching site webhook deliveries atomically. Deliveries
+  retry with exponential backoff over 48 hours (8 attempts), email the merchant
+  after 24 hours exhausted, support zero-downtime 24-hour dual-secret rotation
+  (`POST /v3/webhooks/rotate-secret`), test pings (`POST /v3/webhooks/test`),
+  redelivery (`POST /v3/webhook-deliveries/:id/resend` & `POST /v3/events/replay`),
+  and cursor polling via `GET /v3/events?after=<seq>` & `GET /v3/payments?since=<iso>`.
+- **Mobile Wallets & Languages**: Zimbabwe mobile express push routes EcoCash,
+  OneMoney, Telecash, InnBucks, and O'mari through PayNow; `GET /v3/languages`
+  publishes all 24 supported buyer checkout & email locales.
+- **v3 MCP**: `POST /v3/mcp` exposes `create_checkout_session`, `create_coupon`,
+  `list_events`, `list_payments`, `list_languages`, `get_providers`,
+  `verify_checkout_status`, `wavepay_register`, `wavepay_checkout`, and more.
 
 ## Status
 
