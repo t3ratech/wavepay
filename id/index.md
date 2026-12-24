@@ -66,7 +66,7 @@ Cara kerjanya
 
 ### Buka akun
 
-Kirim email ke support@t3ratech.co.zw berisi nama usaha dan apa yang Anda jual. Kami memverifikasi usaha Anda lalu mengirim kunci langsung dan kunci uji.
+Lanjutkan dengan Google atau GitHub. Akun Anda langsung terbuka dan Anda membuat kunci API di sana. Akun sandbox gratis memberi kunci uji.
 
 2
 
@@ -91,10 +91,10 @@ Setiap contoh dalam dokumentasi dijalankan lebih dulu di sandbox dengan kunci uj
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Panduan
 
 ## Siap menerima pembayaran pertama Anda?
 
-Buka akun lewat email. Paket gratis tidak memerlukan kartu.
+Buka akun dalam satu menit. Paket gratis tidak memerlukan kartu.
 
 [Mulai gratis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Baca dokumentasi](https://wavepay.t3ratech.co.zw/docs.html)

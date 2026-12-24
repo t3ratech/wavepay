@@ -1,10 +1,14 @@
 # Auth.md — accounts and authentication
 
-T3rnel WavePay authenticates API calls with API keys. There is no OAuth authorization server. A person opens the account by email; an agent then needs only the key.
+T3rnel WavePay authenticates API calls with API keys. There is no OAuth authorization server. A person opens the account with Google or GitHub; an agent then needs only the key.
 
 ## Open an account
 
-Email support@t3ratech.co.zw with your business name, what you sell and the site it is sold on. We verify the business and send a live key (`mk_live_…`) and a test key (`mk_test_…`). Only their hashes are stored, so keep them as secrets. A lost key is replaced from the same address.
+1. Open https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup and continue with Google or GitHub. The account is free and opens at once.
+2. Create a live key (`mk_live_…`) there. It is shown once and only its hash is stored, so keep it as a secret. A lost key is replaced in the same place.
+3. For fake money, do the same at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup and create a test key (`mk_test_…`).
+
+Keys from these accounts work with the `/v3` routes and `POST /v2/checkouts` at https://t3rnel-wavepay-v3.t3ratech.workers.dev (test keys at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev). The `/v2/internal` routes answer only keys issued before 24 December 2026.
 
 ## Use the key
 

@@ -66,7 +66,7 @@ skill.md、OpenAPI、MCPサーバー、WebMCPツールにより、AIがチェッ
 
 ### アカウント開設
 
-support@t3ratech.co.zw に事業名と販売内容をお送りください。事業を確認のうえ、本番キーとテストキーをお送りします。
+Google または GitHub で続行します。アカウントはすぐに開設され、その場で API キーを作成できます。テストキーは無料のサンドボックスアカウントで発行できます。
 
 2
 
@@ -91,10 +91,10 @@ support@t3ratech.co.zw に事業名と販売内容をお送りください。事
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ AIエージェントはWavePayを使えますか？
 
 ## 最初の支払いを受け取る準備はできましたか？
 
-メール1通でアカウント開設。無料プランにカードは不要です。
+1分でアカウント開設。無料プランにカードは不要です。
 
 [無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html)

@@ -6,8 +6,8 @@ One-file version of https://wavepay.t3ratech.co.zw/docs/index.html for language 
 
 ## Get started
 
-1. Email support@t3ratech.co.zw with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
-2. Use the `mk_test_…` key for fake-money testing; same routes, simulator settlement.
+1. Open an account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup: continue with Google or GitHub, and create your live key (`mk_live_…`) there. It is free and opens at once. Those keys work with the /v3 routes and POST /v2/checkouts at https://t3rnel-wavepay-v3.t3ratech.workers.dev; the /v2/internal routes answer only keys issued before 24 December 2026.
+2. For fake money, open a sandbox account at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup and use its `mk_test_…` key at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev; same routes, simulator settlement.
 3. `POST /v3/checkout/sessions` (with `Authorization: Bearer mk_…`) creates a hosted session in 24 languages (plus `payme.js` buttons, payment links, coupons, and 48h retried webhooks / `/v3/events` pull). Or use `POST /v2/checkouts` with `Idempotency-Key`.
 
 Money is USD minor units. `/v3` accepts `Authorization: Bearer mk_…` or `x-wavepay-service-key`; `/v2/internal` uses `x-wavepay-service-key`. Providers: paynow (EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Visa, Mastercard), paynow-mobile, paypal, crypto (method = rail id), twocheckout where enabled.
@@ -330,7 +330,7 @@ Manage v3 products, customers and supported languages, bind products to sites, a
 
 #### `POST /v2/register`
 
-Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw
+Retired: answers 410. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup
 
 Authentication: None (public)
 

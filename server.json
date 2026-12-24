@@ -18,7 +18,7 @@
       "headers": [
         {
           "name": "x-wavepay-service-key",
-          "description": "Merchant key (mk_live_\u2026), sent when the account is opened by emailing support@t3ratech.co.zw",
+          "description": "Merchant key (mk_live_\u2026), created at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup",
           "isSecret": true
         }
       ]

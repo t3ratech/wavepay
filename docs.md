@@ -10,9 +10,9 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpo
 
 ### 0 · Open an account
 
-Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key (`mk_live_…`) and a test key (`mk_test_…`).
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup). The account opens at once and you create your live key (`mk_live_…`) there. For fake money, open a [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) the same way and create a test key (`mk_test_…`).
 
-The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced when you write from the address on the account.
+The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced in the portal. These keys work with the `/v3` routes and `POST /v2/checkouts` at `https://t3rnel-wavepay-v3.t3ratech.workers.dev`. Keys issued before 24 December 2026 keep working on the older routes, and sign in at the [earlier portal](https://t3rnel-wavepay-production.t3ratech.workers.dev/portal/login).
 
 ### 1 · Start a v3 checkout session
 
@@ -118,7 +118,7 @@ T3rnel Browser sells Pro on this exact flow in production.
 
 ### Test mode
 
-Every account has a live key (`mk_live_…`) and a test key (`mk_test_…`). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: `0771111111` paid, `0772222222` paid after ten seconds, `0773333333` cancelled, `0774444444` failed; or tag the email (`+decline`, `+cancel`, `+delay`). A test checkout's URL is a hosted page with Approve and Decline buttons. Read [the test-mode guide](https://wavepay.t3ratech.co.zw/guide-test-mode.html).
+A free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) gives you test keys (`mk_test_…`). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: `0771111111` paid, `0772222222` paid after ten seconds, `0773333333` cancelled, `0774444444` failed; or tag the email (`+decline`, `+cancel`, `+delay`). A test checkout's URL is a hosted page with Approve and Decline buttons. Read [the test-mode guide](https://wavepay.t3ratech.co.zw/guide-test-mode.html).
 
 ### Subscriptions, instalments and refunds
 

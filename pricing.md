@@ -115,13 +115,15 @@ Provider fees, bank charges and the transfer tax are paid by you to the provider
 
 ## Start in two steps
 
-**1. Open an account.** Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
+**1. Open an account.** It is free, opens at once and needs no card. You create your live key there.
 
-**2. Take a payment.** Try it with the test key first; no money moves.
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup)
+
+**2. Take a payment.** Try it first with a key from a free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup); no money moves.
 
 ```
 # Create a localized v3 checkout session (or embed payme.js)
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```

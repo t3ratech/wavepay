@@ -66,7 +66,7 @@ Zvinoshanda sei
 
 ### Vhura akaundi
 
-Tumira email ku support@t3ratech.co.zw ine zita rebhizinesi rako nezvaunotengesa. Tinoongorora bhizinesi racho tobva tatumira kiyi chaiyo nekiyi yekuyedza.
+Enderera neGoogle kana GitHub. Akaundi yako inovhurika ipapo ipapo, wogadzira kiyi yako yeAPI imomo. Akaundi yesandbox yemahara inokupa makiyi ekuyedza.
 
 2
 
@@ -91,10 +91,10 @@ Muenzaniso wese mumagwaro unotanga wamhanya musandbox nekiyi yekuyedza, kuti ukw
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Nzira dzekutevera
 
 ## Wagadzirira kutambira mubhadharo wako wekutanga here?
 
-Vhura akaundi neemail. Hurongwa hwemahara hahudi kadhi.
+Vhura akaundi neminiti imwe. Hurongwa hwemahara hahudi kadhi.
 
 [Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html)

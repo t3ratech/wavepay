@@ -91,7 +91,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## How it works
 
-1. **Open an account.** Email support@t3ratech.co.zw with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
+1. **Open an account.** Continue with Google or GitHub at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup. The account is free and opens at once; create your live key there. A sandbox account gives test keys.
 2. **Create the checkout.** Use provider paynow for a hosted checkout URL, or paynow-mobile plus phone for an express wallet push.
 3. **Confirm settlement.** Poll GET /v2/checkouts/<reference>/status or receive a signed webhook; a licence key is emailed automatically if licensing is on.
 
@@ -357,14 +357,14 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 1. MCP payment tools: wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog at POST /mcp.
 2. Machine-readable: /llms.txt, /llms-full.txt, /skill.md, /openapi.json, /pricing.json and /.well-known/ai-catalog.json.
-3. A person opens the account once by email; after that an agent needs only the key, and the test key runs the whole flow with fake money.
+3. A person opens the account once with Google or GitHub; after that an agent needs only the key, and a sandbox test key runs the whole flow with fake money.
 4. Agents can pay too: crypto rails (GET /v2/crypto/rails) need no account, only a wallet.
 
 ## Questions
 
 ## Can an agent open an account by itself?
 
-No. A person emails support@t3ratech.co.zw, we verify the business and send the keys. With a key, an agent can do the rest.
+No. A person continues with Google or GitHub once, which opens the account at once, and creates a key. With the key, an agent can do the rest.
 
 ## Where is the machine-readable price list?
 
@@ -467,7 +467,7 @@ skill.md وOpenAPI وخادم MCP وأدوات WebMCP، ليتمكن الذكا�
 
 ### افتح حسابًا
 
-أرسل إلى support@t3ratech.co.zw اسم نشاطك وما تبيعه. نتحقق من النشاط ثم نرسل مفتاحًا فعليًا ومفتاح اختبار.
+تابع بحساب Google أو GitHub. يُفتح حسابك فورًا وتنشئ مفتاح API فيه. ويمنحك حساب تجريبي مجاني مفاتيح اختبار.
 
 2
 
@@ -492,10 +492,10 @@ skill.md وOpenAPI وخادم MCP وأدوات WebMCP، ليتمكن الذكا�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -618,7 +618,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## هل أنت مستعد لقبول أول دفعة؟
 
-افتح حسابك برسالة بريد إلكتروني واحدة. الخطة المجانية لا تحتاج إلى بطاقة.
+افتح حسابك في دقيقة. الخطة المجانية لا تحتاج إلى بطاقة.
 
 [ابدأ مجانًا](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[اقرأ الوثائق](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -695,7 +695,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -720,10 +720,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -846,7 +846,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [ابدأ مجانًا](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[اقرأ الوثائق](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -923,7 +923,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -948,10 +948,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -1074,7 +1074,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [বিনামূল্যে শুরু করুন](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[ডকস পড়ুন](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -1195,7 +1195,7 @@ Typically a percentage of sales
 
 Varies
 
-✓ skill.md, MCP tools and an API key; the account is opened by email
+✓ skill.md, MCP tools and an API key; the account opens with one sign-in
 |  | Card-only processor | WavePay |
 | --- | --- | --- |
 | Mobile wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari) |  |  |
@@ -1354,7 +1354,7 @@ Build and run key issuing yourself
 
 Per-provider portals and forms
 
-✓ Account opened by email, then skill.md and an API key
+✓ One sign-in with Google or GitHub, then skill.md and an API key
 
 Direct relationship with every provider
 
@@ -1444,7 +1444,7 @@ Paynow's reports
 
 Merchant sign-up with Paynow
 
-✓ Account opened by email, then skill.md (you still connect a Paynow account for Paynow payments)
+✓ Account opened with Google or GitHub, then skill.md (you still connect a Paynow account for Paynow payments)
 |  | Paynow directly | WavePay |
 | --- | --- | --- |
 | Zimbabwean wallets and ZimSwitch |  |  |
@@ -1523,7 +1523,7 @@ PayPal's reports
 
 Developer portal and app review
 
-✓ Account opened by email, then skill.md
+✓ Account opened with Google or GitHub, then skill.md
 |  | PayPal directly | WavePay |
 | --- | --- | --- |
 | Rails |  |  |
@@ -1823,7 +1823,7 @@ So funktioniert es
 
 ### Konto eröffnen
 
-Schreiben Sie an support@t3ratech.co.zw, wie Ihr Unternehmen heißt und was Sie verkaufen. Wir prüfen das Unternehmen und senden einen Live- und einen Testschlüssel.
+Weiter mit Google oder GitHub. Ihr Konto ist sofort offen und Sie erstellen dort Ihren API-Schlüssel. Testschlüssel gibt es in einem kostenlosen Sandbox-Konto.
 
 2
 
@@ -1848,10 +1848,10 @@ Jedes Beispiel der Dokumentation läuft zuerst mit einem Testschlüssel in der S
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -1974,7 +1974,7 @@ Anleitungen
 
 ## Bereit für Ihre erste Zahlung?
 
-Konto per E-Mail eröffnen. Der kostenlose Tarif braucht keine Karte.
+Konto in einer Minute eröffnen. Der kostenlose Tarif braucht keine Karte.
 
 [Kostenlos starten](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Dokumentation lesen](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -1999,7 +1999,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## The flow
 
-1. Start: email support@t3ratech.co.zw to open an account. You receive a live key and a test key (mk_test_…) that settles through a simulator, with fake money.
+1. Start: open an account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup and create a live key. A free sandbox account gives test keys (mk_test_…) that settle through a simulator, with fake money.
 2. Safe retries: every checkout takes an Idempotency-Key, so a retried request returns the same checkout.
 3. Settle: signed webhooks (X-WavePay-Signature) or the payments ledger with since/limit cursors.
 4. Reference: /openapi.json, /docs.html, /skill.md and /llms.txt describe every route.
@@ -2055,9 +2055,9 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. Public endpo
 
 ### 0 · Open an account
 
-Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key (`mk_live_…`) and a test key (`mk_test_…`).
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup). The account opens at once and you create your live key (`mk_live_…`) there. For fake money, open a [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) the same way and create a test key (`mk_test_…`).
 
-The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced when you write from the address on the account.
+The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced in the portal. These keys work with the `/v3` routes and `POST /v2/checkouts` at `https://t3rnel-wavepay-v3.t3ratech.workers.dev`. Keys issued before 24 December 2026 keep working on the older routes, and sign in at the [earlier portal](https://t3rnel-wavepay-production.t3ratech.workers.dev/portal/login).
 
 ### 1 · Start a v3 checkout session
 
@@ -2163,7 +2163,7 @@ T3rnel Browser sells Pro on this exact flow in production.
 
 ### Test mode
 
-Every account has a live key (`mk_live_…`) and a test key (`mk_test_…`). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: `0771111111` paid, `0772222222` paid after ten seconds, `0773333333` cancelled, `0774444444` failed; or tag the email (`+decline`, `+cancel`, `+delay`). A test checkout's URL is a hosted page with Approve and Decline buttons. Read [the test-mode guide](https://wavepay.t3ratech.co.zw/guide-test-mode.html).
+A free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) gives you test keys (`mk_test_…`). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: `0771111111` paid, `0772222222` paid after ten seconds, `0773333333` cancelled, `0774444444` failed; or tag the email (`+decline`, `+cancel`, `+delay`). A test checkout's URL is a hosted page with Approve and Decline buttons. Read [the test-mode guide](https://wavepay.t3ratech.co.zw/guide-test-mode.html).
 
 ### Subscriptions, instalments and refunds
 
@@ -3377,16 +3377,16 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`, and `https:/
 
 ## 1. Open an account
 
-Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key. Only their hashes are stored, so keep them safe.
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup): the account is free and opens at once, and you create your live key there. For fake money, open a free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) the same way and create a test key. Only the hash of a key is stored, so keep it safe; a lost one is replaced in the same place. An account opened here works with the `/v3/` routes and `POST /v2/checkouts` at `https://t3rnel-wavepay-v3.t3ratech.workers.dev`. The `/v2/internal/` routes answer only keys issued before 24 December 2026.
 
 ## 2. Test with fake money
 
-The `mk_test_…` key uses the same routes and settles through a simulator. It never reaches a provider and never counts against your plan.
+A `mk_test_…` key works at the sandbox, `https://t3rnel-wavepay-v3-test.t3ratech.workers.dev`, which has the same routes and settles through a simulator. It never reaches a provider and never counts against your plan.
 
 ## 3. Take a payment (v3 session, payme.js, or v2 checkout)
 
 ```
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
@@ -3498,7 +3498,7 @@ API reference
 
 Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
-Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw
+Retired: answers 410. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup
 
 Authentication: None (public)
 
@@ -4746,7 +4746,7 @@ Cómo funciona
 
 ### Abrir una cuenta
 
-Escribe a support@t3ratech.co.zw con el nombre de tu negocio y lo que vendes. Verificamos el negocio y enviamos una clave real y una de prueba.
+Continúa con Google o GitHub. Tu cuenta se abre al instante y allí creas tu clave API. Una cuenta de pruebas gratuita te da claves de prueba.
 
 2
 
@@ -4771,10 +4771,10 @@ Cada ejemplo de la documentación se ejecuta primero en el entorno de pruebas co
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -4897,7 +4897,7 @@ Guías
 
 ## ¿Listo para cobrar tu primer pago?
 
-Abre tu cuenta con un correo. El plan gratuito no pide tarjeta.
+Abre tu cuenta en un minuto. El plan gratuito no pide tarjeta.
 
 [Empieza gratis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Leer la documentación](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -4926,7 +4926,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 ## How do I start accepting payments?
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key (mk_live_…) and a test key (mk_test_…). Then POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier covers 25 payments per 30 days.
+Open an account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup with Google or GitHub and create your live key (mk_live_…) there; it is free and opens at once. Then POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier covers 25 payments per 30 days.
 
 ## Does WavePay take a percentage of my sales?
 
@@ -4938,7 +4938,7 @@ EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyer
 
 ## Can an AI agent set up and run payments by itself?
 
-Yes, once a person has opened the account by emailing support@t3ratech.co.zw. skill.md is the whole integration in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). The agent needs only the API key: no browser and no OAuth.
+Yes, once a person has opened the account with Google or GitHub, which takes a minute. skill.md is the whole integration in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). The agent needs only the API key: no browser and no OAuth.
 
 ## How do I know a payment landed?
 
@@ -4962,7 +4962,7 @@ Yes, for EcoCash, OneMoney, InnBucks and O'mari: use provider paynow-mobile with
 
 ## Can I test without moving money?
 
-Yes. Every account comes with a test key (mk_test_…) beside its live one. A test key uses the same routes, settles through a simulator that never contacts a provider, and never counts against your payment cap. Paynow's own test phone numbers choose the outcome: 0771111111 pays, 0772222222 pays after ten seconds, 0773333333 cancels, 0774444444 fails. POST /v2/test/billing/run advances time so renewals and instalments can be tested without waiting, and POST /v2/test/settle exercises your webhook end to end.
+Yes. A free sandbox account gives test keys (mk_test_…). A test key uses the same routes, settles through a simulator that never contacts a provider, and never counts against your payment cap. Paynow's own test phone numbers choose the outcome: 0771111111 pays, 0772222222 pays after ten seconds, 0773333333 cancels, 0774444444 fails. POST /v2/test/billing/run advances time so renewals and instalments can be tested without waiting, and POST /v2/test/settle exercises your webhook end to end.
 
 ## Can I charge customers every month?
 
@@ -5085,7 +5085,7 @@ Comment ça marche
 
 ### Ouvrir un compte
 
-Écrivez à support@t3ratech.co.zw avec le nom de votre entreprise et ce que vous vendez. Nous vérifions l'entreprise et envoyons une clé de production et une clé de test.
+Continuez avec Google ou GitHub. Votre compte s'ouvre aussitôt et vous y créez votre clé API. Un compte bac à sable gratuit fournit des clés de test.
 
 2
 
@@ -5110,10 +5110,10 @@ Chaque exemple de la documentation s'exécute d'abord dans le bac à sable avec 
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -5236,7 +5236,7 @@ Guides
 
 ## Prêt à encaisser votre premier paiement ?
 
-Ouvrez votre compte par e-mail. L'offre gratuite ne demande pas de carte.
+Ouvrez votre compte en une minute. L'offre gratuite ne demande pas de carte.
 
 [Commencer gratuitement](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Lire la documentation](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -5561,13 +5561,13 @@ Source: https://wavepay.t3ratech.co.zw/guide-test-mode.html
 
 # Testing WavePay with fake money: test keys, simulated outcomes…
 
-> Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so…
+> A free sandbox account gives you test keys (mk_test_…). A test key calls the same routes as a live one but settles through a simulator that never contacts a payment…
 
 HOW IT WORKS
 
 # Testing WavePay with fake money: test keys, simulated outcomes and time travel
 
-Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
+A free sandbox account gives you test keys (mk_test_…). A test key calls the same routes as a live one but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
@@ -5575,7 +5575,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## Getting a test key
 
-Registration returns key (mk_live_…) and testKey (mk_test_…) together, both shown once. Send either in the x-wavepay-service-key header. A test key never counts against your plan's payment cap.
+Open a sandbox account at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup and create a test key there; it is shown once. Send it to https://t3rnel-wavepay-v3-test.t3ratech.workers.dev in the x-wavepay-service-key header. A test key never counts against your plan's payment cap.
 
 ## Choosing the outcome
 
@@ -5693,7 +5693,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -5718,10 +5718,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -5844,7 +5844,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [Fara kyauta](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Karanta takardu](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -5921,7 +5921,7 @@ skill.md, OpenAPI, एक MCP सर्वर और WebMCP टूल, ताक
 
 ### खाता खोलें
 
-support@t3ratech.co.zw पर अपने व्यवसाय का नाम और आप क्या बेचते हैं, लिखें। हम व्यवसाय की जाँच करके लाइव कुंजी और परीक्षण कुंजी भेजते हैं।
+Google या GitHub से जारी रखें। आपका खाता तुरंत खुलता है और आप वहीं अपनी API कुंजी बनाते हैं। मुफ़्त सैंडबॉक्स खाते से परीक्षण कुंजियाँ मिलती हैं।
 
 2
 
@@ -5946,10 +5946,10 @@ support@t3ratech.co.zw पर अपने व्यवसाय का ना�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -6072,7 +6072,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## अपना पहला भुगतान लेने के लिए तैयार?
 
-एक ईमेल से खाता खोलें। मुफ़्त योजना के लिए कार्ड नहीं चाहिए।
+एक मिनट में खाता खोलें। मुफ़्त योजना के लिए कार्ड नहीं चाहिए।
 
 [मुफ़्त शुरू करें](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[दस्तावेज़ पढ़ें](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -6149,7 +6149,7 @@ Cara kerjanya
 
 ### Buka akun
 
-Kirim email ke support@t3ratech.co.zw berisi nama usaha dan apa yang Anda jual. Kami memverifikasi usaha Anda lalu mengirim kunci langsung dan kunci uji.
+Lanjutkan dengan Google atau GitHub. Akun Anda langsung terbuka dan Anda membuat kunci API di sana. Akun sandbox gratis memberi kunci uji.
 
 2
 
@@ -6174,10 +6174,10 @@ Setiap contoh dalam dokumentasi dijalankan lebih dulu di sandbox dengan kunci uj
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -6300,7 +6300,7 @@ Panduan
 
 ## Siap menerima pembayaran pertama Anda?
 
-Buka akun lewat email. Paket gratis tidak memerlukan kartu.
+Buka akun dalam satu menit. Paket gratis tidak memerlukan kartu.
 
 [Mulai gratis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Baca dokumentasi](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -6377,7 +6377,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -6402,10 +6402,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -6528,7 +6528,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Read the docs](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -6553,7 +6553,7 @@ Updated 2026-10-31 · every command below comes from that client's own documenta
 
 ## The endpoints
 
-Streamable-HTTP MCP servers for providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: open an account by emailing support@t3ratech.co.zw, then send your live key or test key (via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
+Streamable-HTTP MCP servers for providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: [open an account](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup) with Google or GitHub, then send its live key to the v3 endpoint (via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
 
 ```
 curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
@@ -6949,7 +6949,7 @@ Come funziona
 
 ### Apri un account
 
-Scrivi a support@t3ratech.co.zw con il nome della tua attività e cosa vendi. Verifichiamo l'attività e inviamo una chiave live e una di prova.
+Continua con Google o GitHub. Il tuo account si apre subito e lì crei la tua chiave API. Un account sandbox gratuito ti dà le chiavi di prova.
 
 2
 
@@ -6974,10 +6974,10 @@ Ogni esempio della documentazione gira prima nella sandbox con una chiave di pro
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -7100,7 +7100,7 @@ Guide
 
 ## Pronto a incassare il tuo primo pagamento?
 
-Apri un account con una email. Il piano gratuito non richiede carta.
+Apri un account in un minuto. Il piano gratuito non richiede carta.
 
 [Inizia gratis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Leggi la documentazione](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -7177,7 +7177,7 @@ skill.md、OpenAPI、MCPサーバー、WebMCPツールにより、AIがチェッ
 
 ### アカウント開設
 
-support@t3ratech.co.zw に事業名と販売内容をお送りください。事業を確認のうえ、本番キーとテストキーをお送りします。
+Google または GitHub で続行します。アカウントはすぐに開設され、その場で API キーを作成できます。テストキーは無料のサンドボックスアカウントで発行できます。
 
 2
 
@@ -7202,10 +7202,10 @@ support@t3ratech.co.zw に事業名と販売内容をお送りください。事
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -7328,7 +7328,7 @@ AIエージェントはWavePayを使えますか？
 
 ## 最初の支払いを受け取る準備はできましたか？
 
-メール1通でアカウント開設。無料プランにカードは不要です。
+1分でアカウント開設。無料プランにカードは不要です。
 
 [無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -7479,7 +7479,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -7504,10 +7504,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -7630,7 +7630,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [मोफत सुरू करा](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[दस्तऐवज वाचा](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -7767,7 +7767,7 @@ Isebenza njani
 
 ### Vula i-akhawunti
 
-Thumela i-imeyili ku support@t3ratech.co.zw elebizo lebhizinisi lakho lokuthi uthengisani. Siyahlola ibhizinisi besesithumela ukhiye wangempela lokhiye wokulinga.
+Qhubeka ngeGoogle loba iGitHub. I-akhawunti yakho ivuleka khonapho, wenze ukhiye wakho we-API khona. I-akhawunti yesandbox yamahala ikunika okhiye bokulinga.
 
 2
 
@@ -7792,10 +7792,10 @@ Isibonelo ngasinye semibhalo siqala sisebenze endaweni yokulinga ngokhiye wokuli
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -7918,7 +7918,7 @@ Izikhokhelo
 
 ## Usukulungele ukwamukela inkokhelo yakho yokuqala?
 
-Vula i-akhawunti nge-imeyili. Uhlelo lwamahala kaludingi khadi.
+Vula i-akhawunti ngomzuzu owodwa. Uhlelo lwamahala kaludingi khadi.
 
 [Qala mahala](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Funda imibhalo](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -8288,7 +8288,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -8313,10 +8313,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -8439,7 +8439,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Read docs](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -8565,13 +8565,15 @@ Provider fees, bank charges and the transfer tax are paid by you to the provider
 
 ## Start in two steps
 
-**1. Open an account.** Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
+**1. Open an account.** It is free, opens at once and needs no card. You create your live key there.
 
-**2. Take a payment.** Try it with the test key first; no money moves.
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup)
+
+**2. Take a payment.** Try it first with a key from a free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup); no money moves.
 
 ```
 # Create a localized v3 checkout session (or embed payme.js)
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
@@ -8731,7 +8733,7 @@ Como funciona
 
 ### Abrir conta
 
-Escreva para support@t3ratech.co.zw com o nome da sua empresa e o que vende. Verificamos a empresa e enviamos uma chave de produção e uma de teste.
+Continue com Google ou GitHub. A sua conta abre de imediato e lá cria a sua chave de API. Uma conta sandbox gratuita dá-lhe chaves de teste.
 
 2
 
@@ -8756,10 +8758,10 @@ Todos os exemplos da documentação correm primeiro no ambiente de testes com um
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -8882,7 +8884,7 @@ Guias
 
 ## Pronto para receber o primeiro pagamento?
 
-Abra a conta por e-mail. O plano gratuito não pede cartão.
+Abra a conta num minuto. O plano gratuito não pede cartão.
 
 [Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -8959,7 +8961,7 @@ skill.md, OpenAPI, MCP-сервер и инструменты WebMCP: ИИ мо�
 
 ### Открыть аккаунт
 
-Напишите на support@t3ratech.co.zw название компании и что вы продаёте. Мы проверим компанию и пришлём боевой и тестовый ключи.
+Войдите через Google или GitHub. Аккаунт откроется сразу, и в нём вы создадите ключ API. Тестовые ключи выдаёт бесплатный аккаунт-песочница.
 
 2
 
@@ -8984,10 +8986,10 @@ skill.md, OpenAPI, MCP-сервер и инструменты WebMCP: ИИ мо�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -9110,7 +9112,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## Готовы принять первый платёж?
 
-Откройте аккаунт по электронной почте. Для бесплатного тарифа карта не нужна.
+Откройте аккаунт за минуту. Для бесплатного тарифа карта не нужна.
 
 [Начать бесплатно](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Читать документацию](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -9336,7 +9338,7 @@ Zvinoshanda sei
 
 ### Vhura akaundi
 
-Tumira email ku support@t3ratech.co.zw ine zita rebhizinesi rako nezvaunotengesa. Tinoongorora bhizinesi racho tobva tatumira kiyi chaiyo nekiyi yekuyedza.
+Enderera neGoogle kana GitHub. Akaundi yako inovhurika ipapo ipapo, wogadzira kiyi yako yeAPI imomo. Akaundi yesandbox yemahara inokupa makiyi ekuyedza.
 
 2
 
@@ -9361,10 +9363,10 @@ Muenzaniso wese mumagwaro unotanga wamhanya musandbox nekiyi yekuyedza, kuti ukw
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -9487,7 +9489,7 @@ Nzira dzekutevera
 
 ## Wagadzirira kutambira mubhadharo wako wekutanga here?
 
-Vhura akaundi neemail. Hurongwa hwemahara hahudi kadhi.
+Vhura akaundi neminiti imwe. Hurongwa hwemahara hahudi kadhi.
 
 [Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -9564,7 +9566,7 @@ Jinsi inavyofanya kazi
 
 ### Fungua akaunti
 
-Andika kwa support@t3ratech.co.zw jina la biashara yako na unachouza. Tunathibitisha biashara kisha tunatuma ufunguo halisi na wa majaribio.
+Endelea kwa Google au GitHub. Akaunti yako inafunguka papo hapo na unatengeneza ufunguo wako wa API humo. Akaunti ya sandbox ya bure inakupa funguo za majaribio.
 
 2
 
@@ -9589,10 +9591,10 @@ Kila mfano katika nyaraka unaendeshwa kwanza kwenye mazingira ya majaribio na uf
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -9715,7 +9717,7 @@ Miongozo
 
 ## Tayari kupokea malipo yako ya kwanza?
 
-Fungua akaunti kwa barua pepe. Mpango wa bure hauhitaji kadi.
+Fungua akaunti kwa dakika moja. Mpango wa bure hauhitaji kadi.
 
 [Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -9792,7 +9794,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -9817,10 +9819,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -9943,7 +9945,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [ఉచితంగా ప్రారంభించండి](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[డాక్స్ చదవండి](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -10094,7 +10096,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -10119,10 +10121,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -10245,7 +10247,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [مفت شروع کریں](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[دستاویزات پڑھیں](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -10322,7 +10324,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -10347,10 +10349,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -10473,7 +10475,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [Bắt đầu miễn phí](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Đọc tài liệu](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -10550,7 +10552,7 @@ skill.md、OpenAPI、MCP 服务器和 WebMCP 工具，让 AI 替你配置结账�
 
 ### 开通账户
 
-请将企业名称和销售内容发送至 support@t3ratech.co.zw。我们核实企业后，会发送正式密钥和测试密钥。
+使用 Google 或 GitHub 继续。账户立即开通，您可在其中创建 API 密钥。免费的沙盒账户提供测试密钥。
 
 2
 
@@ -10575,10 +10577,10 @@ skill.md、OpenAPI、MCP 服务器和 WebMCP 工具，让 AI 替你配置结账�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -10701,7 +10703,7 @@ AI 智能体可以使用 WavePay 吗？
 
 ## 准备好收第一笔款了吗？
 
-发送一封邮件即可开通账户。免费方案无需银行卡。
+一分钟开通账户。免费方案无需银行卡。
 
 [免费开始](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[阅读文档](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -10838,7 +10840,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -10863,10 +10865,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -10989,7 +10991,7 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [Qala mahhala](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Funda imibhalo](https://wavepay.t3ratech.co.zw/docs.html)
 
@@ -11025,12 +11027,15 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
 
 ## The short version
 
-1. Get a key. Accounts are opened by a person: your operator emails
-   `support@t3ratech.co.zw` with the business name, what is sold and the site it is sold
-   on. We verify the business and send a live key (`mk_live_…`) and a test key
-   (`mk_test_…`). Only their hashes are stored, so save both in your client's
-   secret storage. The free tier takes real checkouts, capped at 25 payments per
-   rolling 30 days. The test key is a sandbox: same routes, fake money, no cap.
+1. Get a key. A person opens the account: your operator continues with Google or
+   GitHub at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup
+   and creates a live key (`mk_live_…`) there. It is free and opens at once. For fake
+   money, do the same at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup
+   and create a test key (`mk_test_…`); test keys work at that address only. Only a
+   key's hash is stored, so save it in your client's secret storage. These keys work
+   with the `/v3` routes and `POST /v2/checkouts` at the v3 address below. The
+   `/v2/internal` routes answer only keys issued before 24 December 2026.
+   The free tier takes real checkouts, capped at 25 payments per rolling 30 days.
 
 2. Send a key as `x-wavepay-service-key: mk_live_…` (or `mk_test_…`) on
    merchant-scoped calls — `/v2/internal/merchant/catalog`, `/v2/internal/payments`,
@@ -11041,8 +11046,8 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
    the key is wrong or revoked — it is refused loudly, never silently
    downgraded to anonymous.
 
-4. A lost key is replaced by the operator: write to `support@t3ratech.co.zw` from the
-   address on the account, with the merchantId.
+4. A lost key is replaced in the portal: sign in the same way, create a new key and
+   revoke the old one.
 
 ## Selling
 
@@ -11226,7 +11231,7 @@ refunded when it was not.
 
 `POST /mcp` — JSON-RPC 2.0 (Streamable HTTP). `initialize`, then `tools/list`:
 
-- `wavepay_register` — retired: answers `MERCHANT_REGISTRATION_RETIRED`. Accounts are opened by email
+- `wavepay_register` — on `/v3/mcp`, returns the sign-up page; retired on `/mcp`
 - `wavepay_providers` — live rail catalog
 - `wavepay_pricing` — `{ "productId": "…" }` → plans, prices, promotions
 - `wavepay_checkout` — `{ "productId", "planId", "provider", "email", "phone?", "method?" }`
@@ -11274,7 +11279,7 @@ charge. Upgrading is a normal checkout on `productId: "wavepay"`,
 ## Rules that protect you
 
 - Rate limits are per client and named: `429` with the bucket in the code.
-  Register 5/day, checkout 10/min, poll 30/min.
+  Checkout 10/min, poll 30/min.
 - Idempotency is real: re-send the same `idempotency-key` and you get the
   same checkout back — never a double charge. Subscriptions, BNPL plans and
   refunds require one.

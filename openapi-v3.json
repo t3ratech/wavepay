@@ -1566,7 +1566,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-wavepay-service-key",
-        "description": "mk_live_… / mk_test_… — sent when the account is opened by emailing support@t3ratech.co.zw; only the SHA-256 is stored"
+        "description": "mk_live_… / mk_test_… — created in the merchant portal (https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup; test keys at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup); only the SHA-256 is stored"
       },
       "bearerAuth": {
         "type": "http",

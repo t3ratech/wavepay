@@ -18,7 +18,7 @@ WavePay is the checkout, licensing and settlement API for software — apps, bro
 
 ## How do I start accepting payments?
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key (mk_live_…) and a test key (mk_test_…). Then POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier covers 25 payments per 30 days.
+Open an account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup with Google or GitHub and create your live key (mk_live_…) there; it is free and opens at once. Then POST /v3/checkout/sessions (with Authorization: Bearer) or POST /v2/checkouts returns a hosted checkout URL in USD. You can also embed payme.js or share POST /v3/payment-links. The free tier covers 25 payments per 30 days.
 
 ## Does WavePay take a percentage of my sales?
 
@@ -30,7 +30,7 @@ EcoCash, OneMoney, InnBucks, Telecash, O'mari and ZimSwitch for Zimbabwean buyer
 
 ## Can an AI agent set up and run payments by itself?
 
-Yes, once a person has opened the account by emailing support@t3ratech.co.zw. skill.md is the whole integration in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). The agent needs only the API key: no browser and no OAuth.
+Yes, once a person has opened the account with Google or GitHub, which takes a minute. skill.md is the whole integration in one markdown file, and POST /v3/mcp (plus POST /mcp) exposes JSON-RPC tools (create_checkout_session, create_coupon, list_events, list_payments, list_languages, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog). The agent needs only the API key: no browser and no OAuth.
 
 ## How do I know a payment landed?
 
@@ -54,7 +54,7 @@ Yes, for EcoCash, OneMoney, InnBucks and O'mari: use provider paynow-mobile with
 
 ## Can I test without moving money?
 
-Yes. Every account comes with a test key (mk_test_…) beside its live one. A test key uses the same routes, settles through a simulator that never contacts a provider, and never counts against your payment cap. Paynow's own test phone numbers choose the outcome: 0771111111 pays, 0772222222 pays after ten seconds, 0773333333 cancels, 0774444444 fails. POST /v2/test/billing/run advances time so renewals and instalments can be tested without waiting, and POST /v2/test/settle exercises your webhook end to end.
+Yes. A free sandbox account gives test keys (mk_test_…). A test key uses the same routes, settles through a simulator that never contacts a provider, and never counts against your payment cap. Paynow's own test phone numbers choose the outcome: 0771111111 pays, 0772222222 pays after ten seconds, 0773333333 cancels, 0774444444 fails. POST /v2/test/billing/run advances time so renewals and instalments can be tested without waiting, and POST /v2/test/settle exercises your webhook end to end.
 
 ## Can I charge customers every month?
 

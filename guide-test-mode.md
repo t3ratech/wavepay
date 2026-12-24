@@ -1,12 +1,12 @@
 # Testing WavePay with fake money: test keys, simulated outcomes…
 
-> Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so…
+> A free sandbox account gives you test keys (mk_test_…). A test key calls the same routes as a live one but settles through a simulator that never contacts a payment…
 
 HOW IT WORKS
 
 # Testing WavePay with fake money: test keys, simulated outcomes and time travel
 
-Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
+A free sandbox account gives you test keys (mk_test_…). A test key calls the same routes as a live one but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 
@@ -14,7 +14,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## Getting a test key
 
-Registration returns key (mk_live_…) and testKey (mk_test_…) together, both shown once. Send either in the x-wavepay-service-key header. A test key never counts against your plan's payment cap.
+Open a sandbox account at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup and create a test key there; it is shown once. Send it to https://t3rnel-wavepay-v3-test.t3ratech.workers.dev in the x-wavepay-service-key header. A test key never counts against your plan's payment cap.
 
 ## Choosing the outcome
 

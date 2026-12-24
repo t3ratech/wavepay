@@ -28,7 +28,7 @@ Typically a percentage of sales
 
 Varies
 
-✓ skill.md, MCP tools and an API key; the account is opened by email
+✓ skill.md, MCP tools and an API key; the account opens with one sign-in
 |  | Card-only processor | WavePay |
 | --- | --- | --- |
 | Mobile wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari) |  |  |

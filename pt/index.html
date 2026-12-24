@@ -339,7 +339,7 @@ try {
       <p class="kicker">Como funciona</p>
       <h2>Três passos do zero ao pagamento</h2>
     </div>
-    <div class="grid grid-3"><article class="card reveal"><span class="step-num">1</span><h3>Abrir conta</h3><p>Escreva para support@t3ratech.co.zw com o nome da sua empresa e o que vende. Verificamos a empresa e enviamos uma chave de produção e uma de teste.</p></article><article class="card reveal"><span class="step-num">2</span><h3>Vender</h3><p>Crie um checkout e obtenha um URL alojado, ou envie um pedido para um telemóvel.</p></article><article class="card reveal"><span class="step-num">3</span><h3>Liquidar</h3><p>Um webhook assinado ou uma consulta confirma o dinheiro. A chave de licença é enviada automaticamente.</p></article></div>
+    <div class="grid grid-3"><article class="card reveal"><span class="step-num">1</span><h3>Abrir conta</h3><p>Continue com Google ou GitHub. A sua conta abre de imediato e lá cria a sua chave de API. Uma conta sandbox gratuita dá-lhe chaves de teste.</p></article><article class="card reveal"><span class="step-num">2</span><h3>Vender</h3><p>Crie um checkout e obtenha um URL alojado, ou envie um pedido para um telemóvel.</p></article><article class="card reveal"><span class="step-num">3</span><h3>Liquidar</h3><p>Um webhook assinado ou uma consulta confirma o dinheiro. A chave de licença é enviada automaticamente.</p></article></div>
   </section>
 
   <section class="zone band-green" id="developers"><div class="wrap">
@@ -354,10 +354,10 @@ try {
         <input type="radio" name="code" id="tab-1" checked aria-label="curl"><input type="radio" name="code" id="tab-2" aria-label="MCP"><input type="radio" name="code" id="tab-3" aria-label="JavaScript">
         <div class="tab-list"><label for="tab-1">curl</label><label for="tab-2">MCP</label><label for="tab-3">JavaScript</label></div>
         <div class="tab-panels">
-          <div class="tab-panel p1"><pre><code><span class="c-dim"># 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key</span>
+          <div class="tab-panel p1"><pre><code><span class="c-dim"># 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup</span>
 
 <span class="c-dim"># 2. sell (v3 Checkout Session + coupon + 24 buyer languages)</span>
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer <span class="c-key">mk_test_…</span>' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'</code></pre></div>
@@ -443,7 +443,7 @@ const { id, url, locale } = await res.json();</code></pre></div>
 
   <section class="block wrap">
     <div class="band">
-      <div><h2>Pronto para receber o primeiro pagamento?</h2><p>Abra a conta por e-mail. O plano gratuito não pede cartão.</p></div>
+      <div><h2>Pronto para receber o primeiro pagamento?</h2><p>Abra a conta num minuto. O plano gratuito não pede cartão.</p></div>
       <div class="cta-row" style="margin:0"><a class="btn btn-primary btn-lg" href="/pricing.html#get-started">Começar grátis</a><a class="btn btn-ghost btn-lg" href="/docs.html">Ler a documentação</a></div>
     </div>
   </section>

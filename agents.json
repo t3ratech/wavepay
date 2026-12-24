@@ -1,6 +1,6 @@
 {
   "name": "T3rnel WavePay",
-  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). Accounts are opened by emailing support@t3ratech.co.zw.",
+  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). Accounts open at once at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup.",
   "version": "2.1.0",
   "homepage": "https://wavepay.t3ratech.co.zw/",
   "documentation": "https://wavepay.t3ratech.co.zw/skill.md",
@@ -8,13 +8,13 @@
     "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
     "transport": "streamable-http",
     "protocolVersion": "2025-03-26",
-    "authentication": "Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools; accounts are opened by emailing support@t3ratech.co.zw",
+    "authentication": "Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools; accounts open at once at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup",
     "stdioShim": "mcp-server.mjs in the repo forwards stdio MCP clients (Claude Desktop, Cursor, Devin) to the HTTP endpoint"
   },
   "tools": [
     {
       "name": "wavepay_register",
-      "description": "Retired: answers MERCHANT_REGISTRATION_RETIRED. Accounts are opened by emailing support@t3ratech.co.zw."
+      "description": "Retired: answers MERCHANT_REGISTRATION_RETIRED. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup."
     },
     {
       "name": "wavepay_providers",

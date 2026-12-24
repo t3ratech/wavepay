@@ -66,7 +66,7 @@ Jinsi inavyofanya kazi
 
 ### Fungua akaunti
 
-Andika kwa support@t3ratech.co.zw jina la biashara yako na unachouza. Tunathibitisha biashara kisha tunatuma ufunguo halisi na wa majaribio.
+Endelea kwa Google au GitHub. Akaunti yako inafunguka papo hapo na unatengeneza ufunguo wako wa API humo. Akaunti ya sandbox ya bure inakupa funguo za majaribio.
 
 2
 
@@ -91,10 +91,10 @@ Kila mfano katika nyaraka unaendeshwa kwanza kwenye mazingira ya majaribio na uf
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Miongozo
 
 ## Tayari kupokea malipo yako ya kwanza?
 
-Fungua akaunti kwa barua pepe. Mpango wa bure hauhitaji kadi.
+Fungua akaunti kwa dakika moja. Mpango wa bure hauhitaji kadi.
 
 [Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html)

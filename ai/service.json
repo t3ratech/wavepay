@@ -23,15 +23,17 @@
     }
   ],
   "registration": {
-    "method": "email",
-    "address": "support@t3ratech.co.zw",
-    "send": [
-      "business name",
-      "what is sold",
-      "site"
+    "method": "browser",
+    "url": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup",
+    "sandboxUrl": "https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup",
+    "signIn": [
+      "google",
+      "github"
     ],
     "receive": [
-      "live key",
+      "live key"
+    ],
+    "sandboxReceive": [
       "test key"
     ]
   },

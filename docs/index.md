@@ -10,16 +10,16 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`, and `https:/
 
 ## 1. Open an account
 
-Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key. Only their hashes are stored, so keep them safe.
+[Continue with Google or GitHub](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup): the account is free and opens at once, and you create your live key there. For fake money, open a free [sandbox account](https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup) the same way and create a test key. Only the hash of a key is stored, so keep it safe; a lost one is replaced in the same place. An account opened here works with the `/v3/` routes and `POST /v2/checkouts` at `https://t3rnel-wavepay-v3.t3ratech.workers.dev`. The `/v2/internal/` routes answer only keys issued before 24 December 2026.
 
 ## 2. Test with fake money
 
-The `mk_test_…` key uses the same routes and settles through a simulator. It never reaches a provider and never counts against your plan.
+A `mk_test_…` key works at the sandbox, `https://t3rnel-wavepay-v3-test.t3ratech.workers.dev`, which has the same routes and settles through a simulator. It never reaches a provider and never counts against your plan.
 
 ## 3. Take a payment (v3 session, payme.js, or v2 checkout)
 
 ```
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```

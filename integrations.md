@@ -14,7 +14,7 @@ Updated 2026-10-31 · every command below comes from that client's own documenta
 
 ## The endpoints
 
-Streamable-HTTP MCP servers for providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: open an account by emailing support@t3ratech.co.zw, then send your live key or test key (via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
+Streamable-HTTP MCP servers for providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: [open an account](https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup) with Google or GitHub, then send its live key to the v3 endpoint (via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
 
 ```
 curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'

@@ -25,12 +25,15 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
 
 ## The short version
 
-1. Get a key. Accounts are opened by a person: your operator emails
-   `support@t3ratech.co.zw` with the business name, what is sold and the site it is sold
-   on. We verify the business and send a live key (`mk_live_…`) and a test key
-   (`mk_test_…`). Only their hashes are stored, so save both in your client's
-   secret storage. The free tier takes real checkouts, capped at 25 payments per
-   rolling 30 days. The test key is a sandbox: same routes, fake money, no cap.
+1. Get a key. A person opens the account: your operator continues with Google or
+   GitHub at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup
+   and creates a live key (`mk_live_…`) there. It is free and opens at once. For fake
+   money, do the same at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup
+   and create a test key (`mk_test_…`); test keys work at that address only. Only a
+   key's hash is stored, so save it in your client's secret storage. These keys work
+   with the `/v3` routes and `POST /v2/checkouts` at the v3 address below. The
+   `/v2/internal` routes answer only keys issued before 24 December 2026.
+   The free tier takes real checkouts, capped at 25 payments per rolling 30 days.
 
 2. Send a key as `x-wavepay-service-key: mk_live_…` (or `mk_test_…`) on
    merchant-scoped calls — `/v2/internal/merchant/catalog`, `/v2/internal/payments`,
@@ -41,8 +44,8 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
    the key is wrong or revoked — it is refused loudly, never silently
    downgraded to anonymous.
 
-4. A lost key is replaced by the operator: write to `support@t3ratech.co.zw` from the
-   address on the account, with the merchantId.
+4. A lost key is replaced in the portal: sign in the same way, create a new key and
+   revoke the old one.
 
 ## Selling
 
@@ -226,7 +229,7 @@ refunded when it was not.
 
 `POST /mcp` — JSON-RPC 2.0 (Streamable HTTP). `initialize`, then `tools/list`:
 
-- `wavepay_register` — retired: answers `MERCHANT_REGISTRATION_RETIRED`. Accounts are opened by email
+- `wavepay_register` — on `/v3/mcp`, returns the sign-up page; retired on `/mcp`
 - `wavepay_providers` — live rail catalog
 - `wavepay_pricing` — `{ "productId": "…" }` → plans, prices, promotions
 - `wavepay_checkout` — `{ "productId", "planId", "provider", "email", "phone?", "method?" }`
@@ -274,7 +277,7 @@ charge. Upgrading is a normal checkout on `productId: "wavepay"`,
 ## Rules that protect you
 
 - Rate limits are per client and named: `429` with the bucket in the code.
-  Register 5/day, checkout 10/min, poll 30/min.
+  Checkout 10/min, poll 30/min.
 - Idempotency is real: re-send the same `idempotency-key` and you get the
   same checkout back — never a double charge. Subscriptions, BNPL plans and
   refunds require one.

@@ -66,7 +66,7 @@ skill.md、OpenAPI、MCP 服务器和 WebMCP 工具，让 AI 替你配置结账�
 
 ### 开通账户
 
-请将企业名称和销售内容发送至 support@t3ratech.co.zw。我们核实企业后，会发送正式密钥和测试密钥。
+使用 Google 或 GitHub 继续。账户立即开通，您可在其中创建 API 密钥。免费的沙盒账户提供测试密钥。
 
 2
 
@@ -91,10 +91,10 @@ skill.md、OpenAPI、MCP 服务器和 WebMCP 工具，让 AI 替你配置结账�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ AI 智能体可以使用 WavePay 吗？
 
 ## 准备好收第一笔款了吗？
 
-发送一封邮件即可开通账户。免费方案无需银行卡。
+一分钟开通账户。免费方案无需银行卡。
 
 [免费开始](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[阅读文档](https://wavepay.t3ratech.co.zw/docs.html)

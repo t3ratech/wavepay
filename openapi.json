@@ -25,7 +25,7 @@
   "paths": {
     "/v2/register": {
       "post": {
-        "summary": "Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw",
+        "summary": "Retired: answers 410. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup",
         "deprecated": true,
         "security": [],
         "operationId": "registerMerchant",
@@ -1314,7 +1314,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-wavepay-service-key",
-        "description": "mk_live_… / mk_test_… — minted by POST /v2/register, SHA-256 stored, shown once"
+        "description": "mk_live_… / mk_test_… — created in the merchant portal, SHA-256 stored, shown once"
       },
       "bearerAuth": {
         "type": "http",

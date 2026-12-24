@@ -75,8 +75,8 @@ try {
     <div class="grid grid-2" style="margin-top:24px">
       <div class="card">
         <h3>0 · Open an account</h3>
-        <p>Email <a href="mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account">support@t3ratech.co.zw</a> with your business name, what you sell and the site it is sold on. We verify the business and send a live key (<code>mk_live_…</code>) and a test key (<code>mk_test_…</code>).</p>
-        <p class="muted">The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced when you write from the address on the account.</p>
+        <p><a href="https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup">Continue with Google or GitHub</a>. The account opens at once and you create your live key (<code>mk_live_…</code>) there. For fake money, open a <a href="https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup">sandbox account</a> the same way and create a test key (<code>mk_test_…</code>).</p>
+        <p class="muted">The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced in the portal. These keys work with the <code>/v3</code> routes and <code>POST /v2/checkouts</code> at <code>https://t3rnel-wavepay-v3.t3ratech.workers.dev</code>. Keys issued before 24 December 2026 keep working on the older routes, and sign in at the <a href="https://t3rnel-wavepay-production.t3ratech.workers.dev/portal/login">earlier portal</a>.</p>
       </div>
       <div class="card">
         <h3>1 · Start a v3 checkout session</h3>
@@ -181,7 +181,7 @@ GET  /v2/licensing/public-key  // Ed25519 trust root — verify entitlements off
 
     <div class="card" style="margin-top:16px">
       <h3>Test mode</h3>
-      <p class="muted">Every account has a live key (<code>mk_live_…</code>) and a test key (<code>mk_test_…</code>). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: <code>0771111111</code> paid, <code>0772222222</code> paid after ten seconds, <code>0773333333</code> cancelled, <code>0774444444</code> failed; or tag the email (<code>+decline</code>, <code>+cancel</code>, <code>+delay</code>). A test checkout's URL is a hosted page with Approve and Decline buttons. Read <a href="guide-test-mode.html">the test-mode guide</a>.</p>
+      <p class="muted">A free <a href="https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup">sandbox account</a> gives you test keys (<code>mk_test_…</code>). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: <code>0771111111</code> paid, <code>0772222222</code> paid after ten seconds, <code>0773333333</code> cancelled, <code>0774444444</code> failed; or tag the email (<code>+decline</code>, <code>+cancel</code>, <code>+delay</code>). A test checkout's URL is a hosted page with Approve and Decline buttons. Read <a href="guide-test-mode.html">the test-mode guide</a>.</p>
     </div>
 
     <div class="card" style="margin-top:16px">

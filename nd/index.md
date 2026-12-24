@@ -66,7 +66,7 @@ Isebenza njani
 
 ### Vula i-akhawunti
 
-Thumela i-imeyili ku support@t3ratech.co.zw elebizo lebhizinisi lakho lokuthi uthengisani. Siyahlola ibhizinisi besesithumela ukhiye wangempela lokhiye wokulinga.
+Qhubeka ngeGoogle loba iGitHub. I-akhawunti yakho ivuleka khonapho, wenze ukhiye wakho we-API khona. I-akhawunti yesandbox yamahala ikunika okhiye bokulinga.
 
 2
 
@@ -91,10 +91,10 @@ Isibonelo ngasinye semibhalo siqala sisebenze endaweni yokulinga ngokhiye wokuli
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Izikhokhelo
 
 ## Usukulungele ukwamukela inkokhelo yakho yokuqala?
 
-Vula i-akhawunti nge-imeyili. Uhlelo lwamahala kaludingi khadi.
+Vula i-akhawunti ngomzuzu owodwa. Uhlelo lwamahala kaludingi khadi.
 
 [Qala mahala](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Funda imibhalo](https://wavepay.t3ratech.co.zw/docs.html)

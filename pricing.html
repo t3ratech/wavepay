@@ -100,10 +100,11 @@ try {
 <p>Provider fees, bank charges and the transfer tax are paid by you to the provider at cost: WavePay adds no markup to them. Billed monthly in arrears as one invoice with Paynow and PayPal pay links.</p>
 </div></section>
 <section class="zone" id="get-started"><div class="wrap"><h2>Start in two steps</h2>
-<p><strong>1. Open an account.</strong> Email <a href="mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account">support@t3ratech.co.zw</a> with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.</p>
-<p><strong>2. Take a payment.</strong> Try it with the test key first; no money moves.</p>
+<p><strong>1. Open an account.</strong> It is free, opens at once and needs no card. You create your live key there.</p>
+<p><a class="btn btn-primary" href="https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup">Continue with Google or GitHub</a></p>
+<p><strong>2. Take a payment.</strong> Try it first with a key from a free <a href="https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup">sandbox account</a>; no money moves.</p>
 <pre><code># Create a localized v3 checkout session (or embed payme.js)
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'</code></pre>
 <p>Agents: <a href="/skill.md">skill.md</a> is the same story in one file, and the Model Context Protocol (MCP) endpoint at <code>/mcp</code> exposes it as tools. <a href="/integrations.html">Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more</a>. Also machine-readable: <a href="/pricing.json">pricing.json</a>.</p></div></section>

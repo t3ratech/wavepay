@@ -7,7 +7,7 @@
     "title": "T3rnel WavePay",
     "version": "3.0.0"
   },
-  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). WavePay v3 adds checkout sessions, payment links, embeddable payme.js buttons, coupons, 48h retried webhook outbox + pull APIs, and 24 buyer languages. Accounts are opened by emailing support@t3ratech.co.zw.",
+  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). WavePay v3 adds checkout sessions, payment links, embeddable payme.js buttons, coupons, 48h retried webhook outbox + pull APIs, and 24 buyer languages. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup.",
   "iconUrl": "https://wavepay.t3ratech.co.zw/assets/favicon.svg",
   "documentationUrl": "https://wavepay.t3ratech.co.zw/docs.html#mcp",
   "transport": {
@@ -22,7 +22,7 @@
     ],
     "header": "Authorization",
     "registration": "https://wavepay.t3ratech.co.zw/auth.md",
-    "note": "Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools; accounts are opened by emailing support@t3ratech.co.zw"
+    "note": "Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools; accounts open at once at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup"
   },
   "capabilities": {
     "tools": {
@@ -32,7 +32,7 @@
   "tools": [
     {
       "name": "wavepay_register",
-      "description": "Retired: answers MERCHANT_REGISTRATION_RETIRED. Accounts are opened by emailing support@t3ratech.co.zw."
+      "description": "Retired: answers MERCHANT_REGISTRATION_RETIRED. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup."
     },
     {
       "name": "wavepay_providers",

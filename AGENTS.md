@@ -8,7 +8,7 @@
 WavePay is a checkout, licensing and settlement API for software. One
 integration reaches Zimbabwean wallet rails (EcoCash, OneMoney, InnBucks,
 Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard,
-PayPal). A person opens the account by email; an agent then needs only the key.
+PayPal). A person opens the account with Google or GitHub; an agent then needs only the key.
 
 This site is the human surface; the API is at
 `https://t3rnel-wavepay-production.t3ratech.workers.dev`.
@@ -17,14 +17,18 @@ This site is the human surface; the API is at
 
 | Interface | Where | Auth |
 |---|---|---|
-| MCP (Streamable HTTP) | `POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` | key; public reads need none |
-| REST | `https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/*` | `x-wavepay-service-key: mk_live_…` |
+| MCP, v3 (Streamable HTTP) | `POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp` | key; public reads need none |
+| REST, v3 | `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/*` and `POST /v2/checkouts` | `Authorization: Bearer mk_live_…` |
+| MCP, v2 | `POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` | key; public reads need none |
+| REST, v2 | `https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/*` | `x-wavepay-service-key: mk_live_…` issued before 24 December 2026 |
 | OpenAPI | `https://wavepay.t3ratech.co.zw/openapi.json` | — |
 | Agent card | `https://wavepay.t3ratech.co.zw/.well-known/agent-card.json` | — |
 | WebMCP tools | `/portal` and `/admin` register read-only tools via `document.modelContext` (Chrome 149+); JSON mirrors at `/portal/api/*` and `/admin/api/*` | session cookie |
 
-Getting a key: a person emails `support@t3ratech.co.zw` with the business name, what is
-sold and the site. We verify the business and send a live key and a test key.
+Getting a key: a person opens https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup,
+continues with Google or GitHub, and creates a live key. It is free and opens at once. For fake
+money they do the same at https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup and
+create a test key, which works at that address only.
 
 ## Permissions
 

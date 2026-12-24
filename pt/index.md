@@ -66,7 +66,7 @@ Como funciona
 
 ### Abrir conta
 
-Escreva para support@t3ratech.co.zw com o nome da sua empresa e o que vende. Verificamos a empresa e enviamos uma chave de produção e uma de teste.
+Continue com Google ou GitHub. A sua conta abre de imediato e lá cria a sua chave de API. Uma conta sandbox gratuita dá-lhe chaves de teste.
 
 2
 
@@ -91,10 +91,10 @@ Todos os exemplos da documentação correm primeiro no ambiente de testes com um
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Guias
 
 ## Pronto para receber o primeiro pagamento?
 
-Abra a conta por e-mail. O plano gratuito não pede cartão.
+Abra a conta num minuto. O plano gratuito não pede cartão.
 
 [Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html)

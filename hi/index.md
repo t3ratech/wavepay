@@ -66,7 +66,7 @@ skill.md, OpenAPI, एक MCP सर्वर और WebMCP टूल, ताक
 
 ### खाता खोलें
 
-support@t3ratech.co.zw पर अपने व्यवसाय का नाम और आप क्या बेचते हैं, लिखें। हम व्यवसाय की जाँच करके लाइव कुंजी और परीक्षण कुंजी भेजते हैं।
+Google या GitHub से जारी रखें। आपका खाता तुरंत खुलता है और आप वहीं अपनी API कुंजी बनाते हैं। मुफ़्त सैंडबॉक्स खाते से परीक्षण कुंजियाँ मिलती हैं।
 
 2
 
@@ -91,10 +91,10 @@ support@t3ratech.co.zw पर अपने व्यवसाय का ना�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## अपना पहला भुगतान लेने के लिए तैयार?
 
-एक ईमेल से खाता खोलें। मुफ़्त योजना के लिए कार्ड नहीं चाहिए।
+एक मिनट में खाता खोलें। मुफ़्त योजना के लिए कार्ड नहीं चाहिए।
 
 [मुफ़्त शुरू करें](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[दस्तावेज़ पढ़ें](https://wavepay.t3ratech.co.zw/docs.html)

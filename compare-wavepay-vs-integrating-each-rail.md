@@ -28,7 +28,7 @@ Build and run key issuing yourself
 
 Per-provider portals and forms
 
-✓ Account opened by email, then skill.md and an API key
+✓ One sign-in with Google or GitHub, then skill.md and an API key
 
 Direct relationship with every provider
 

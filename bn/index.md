@@ -66,7 +66,7 @@ How it works
 
 ### Open an account
 
-Email support@t3ratech.co.zw with your business name and what you sell. We verify the business and send a live key and a test key.
+Continue with Google or GitHub. Your account opens at once and you create your API key there. A free sandbox account gives you test keys.
 
 2
 
@@ -91,10 +91,10 @@ Every example in the documentation runs against the sandbox with a test key firs
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Guides
 
 ## Ready to take your first payment?
 
-Open an account with one email. The free plan needs no card.
+Open an account in a minute. The free plan needs no card.
 
 [বিনামূল্যে শুরু করুন](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[ডকস পড়ুন](https://wavepay.t3ratech.co.zw/docs.html)

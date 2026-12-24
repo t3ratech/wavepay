@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "Register a merchant, price a product, create localized USD checkout sessions, embed payme.js buttons, manage coupons, pull /v3/events & /v3/payments, run subscriptions, instalments and refunds, and verify licences on T3rnel WavePay.",
       "url": "https://wavepay.t3ratech.co.zw/skill.md",
-      "digest": "sha256:33a8a1a190071303a3b871431ea35ac392919b2424e8aef5e7ec2eca8bd78023"
+      "digest": "sha256:d4c68ca4469824c3398ebd51a8f40deff08fd36b87e1cea4932686f46d88fbb3"
     }
   ]
 }

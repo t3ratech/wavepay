@@ -6,7 +6,7 @@ API reference
 
 Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
-Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw
+Retired: answers 410. A person opens the account at https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup
 
 Authentication: None (public)
 

@@ -16,14 +16,14 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 1. MCP payment tools: wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_catalog at POST /mcp.
 2. Machine-readable: /llms.txt, /llms-full.txt, /skill.md, /openapi.json, /pricing.json and /.well-known/ai-catalog.json.
-3. A person opens the account once by email; after that an agent needs only the key, and the test key runs the whole flow with fake money.
+3. A person opens the account once with Google or GitHub; after that an agent needs only the key, and a sandbox test key runs the whole flow with fake money.
 4. Agents can pay too: crypto rails (GET /v2/crypto/rails) need no account, only a wallet.
 
 ## Questions
 
 ## Can an agent open an account by itself?
 
-No. A person emails support@t3ratech.co.zw, we verify the business and send the keys. With a key, an agent can do the rest.
+No. A person continues with Google or GitHub once, which opens the account at once, and creates a key. With the key, an agent can do the rest.
 
 ## Where is the machine-readable price list?
 

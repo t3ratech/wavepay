@@ -66,7 +66,7 @@ skill.md, OpenAPI, MCP-сервер и инструменты WebMCP: ИИ мо�
 
 ### Открыть аккаунт
 
-Напишите на support@t3ratech.co.zw название компании и что вы продаёте. Мы проверим компанию и пришлём боевой и тестовый ключи.
+Войдите через Google или GitHub. Аккаунт откроется сразу, и в нём вы создадите ключ API. Тестовые ключи выдаёт бесплатный аккаунт-песочница.
 
 2
 
@@ -91,10 +91,10 @@ skill.md, OpenAPI, MCP-сервер и инструменты WebMCP: ИИ мо�
 curl MCP JavaScript
 
 ```
-# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
+# 1. open a free sandbox account and create a test key: https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
@@ -217,6 +217,6 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 ## Готовы принять первый платёж?
 
-Откройте аккаунт по электронной почте. Для бесплатного тарифа карта не нужна.
+Откройте аккаунт за минуту. Для бесплатного тарифа карта не нужна.
 
 [Начать бесплатно](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Читать документацию](https://wavepay.t3ratech.co.zw/docs.html)

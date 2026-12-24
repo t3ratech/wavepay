@@ -3,8 +3,8 @@
 > WavePay is the checkout, licensing and settlement API for software — apps,
 > browser extensions, games, APIs and bots. One integration reaches local
 > wallet rails (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and
-> international rails (Visa, Mastercard, PayPal). A person opens the account by
-> emailing support@t3ratech.co.zw; an agent then needs only the key. MCP tools are at POST /mcp (JSON-RPC 2.0).
+> international rails (Visa, Mastercard, PayPal). A person opens the account at
+> https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup with Google or GitHub; an agent then needs only the key. MCP tools are at POST /mcp (JSON-RPC 2.0).
 
 ## Agent onboarding
 
@@ -21,7 +21,7 @@
 ## API
 
 - Base: https://t3rnel-wavepay-production.t3ratech.workers.dev
-- Account: email support@t3ratech.co.zw with the business name and what is sold → `mk_live_…` key and `mk_test_…` key
+- Account: https://t3rnel-wavepay-v3.t3ratech.workers.dev/portal/signup with Google or GitHub → `mk_live_…` key; https://t3rnel-wavepay-v3-test.t3ratech.workers.dev/portal/signup → `mk_test_…` sandbox key
 - Checkout: `POST /v2/checkouts` `{productId, planId, provider, email}` → `checkoutUrl`
 - Status: `GET /v2/checkouts/<reference>/status`
 - Pricing: `GET /v2/pricing?productId=…`
