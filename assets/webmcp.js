@@ -48,13 +48,6 @@
           return Promise.resolve(result("Opening /" + target));
         },
       },
-      {
-        name: "wavepay_register_merchant",
-        description: "Register a merchant account. Returns a merchantId plus a live key and a test key, each shown once. Free tier, no card needed. Rate limited to five registrations a day per client; ask the user before calling.",
-        inputSchema: { type: "object", properties: { name: { type: "string", description: "The product or business name" }, ownerEmail: { type: "string", format: "email", description: "An inbox the owner reads" } }, required: ["name", "ownerEmail"], additionalProperties: false },
-        annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
-        execute: function (args) { return call("POST", "/v2/register", { name: args && args.name, ownerEmail: args && args.ownerEmail }); },
-      },
     ];
   }
 

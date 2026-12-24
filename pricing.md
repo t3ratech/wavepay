@@ -22,7 +22,7 @@ For trying it out: 25 payments a month, test mode, one site. It stops at the cap
 - 48h webhook retries & 7-day /v3/events pull
 - Stops at the cap and never charges
 
-Register free
+Open a free account
 
 Recommended
 
@@ -113,17 +113,17 @@ Each extra payment pays a percentage of its value, by its number in the month, w
 
 Provider fees, bank charges and the transfer tax are paid by you to the provider at cost: WavePay adds no markup to them. Billed monthly in arrears as one invoice with Paynow and PayPal pay links.
 
-## Start in two requests
+## Start in two steps
+
+**1. Open an account.** Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
+
+**2. Take a payment.** Try it with the test key first; no money moves.
 
 ```
-# 1. Register: returns your live key and a test key (shown once)
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register -H 'content-type: application/json' \
-  -d '{"name":"My product","ownerEmail":"you@example.com"}'
-
-# 2. Create a localized v3 checkout session (or embed payme.js)
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+# Create a localized v3 checkout session (or embed payme.js)
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```
 
-Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) endpoints at `/v3/mcp` and `/mcp` expose it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).
+Agents: [skill.md](https://wavepay.t3ratech.co.zw/skill.md) is the same story in one file, and the Model Context Protocol (MCP) endpoint at `/mcp` exposes it as tools. [Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more](https://wavepay.t3ratech.co.zw/integrations.html). Also machine-readable: [pricing.json](https://wavepay.t3ratech.co.zw/pricing.json).

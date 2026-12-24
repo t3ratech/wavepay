@@ -1,8 +1,8 @@
 (function (global) {
   "use strict";
   var API_BASE =
-    (typeof global.WAVEPAY_API === "string" && global.WAVEPAY_API) ||
-    "https://t3rnel-wavepay-production.t3ratech.workers.dev";
+    (typeof global.WAVEPAY_API_V3 === "string" && global.WAVEPAY_API_V3) ||
+    "https://t3rnel-wavepay-v3.t3ratech.workers.dev";
 
   var LABELS = {
     en: "Pay with WavePay",

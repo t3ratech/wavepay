@@ -1,14 +1,14 @@
 # WavePay — pagamentos e licenças para software
 
-> Aceite EcoCash, cartões e PayPal com uma só API. Registe-se num pedido, teste com dinheiro fictício e passe para produção com licenças, subscrições e reembolsos.
+> Aceite EcoCash, cartões e PayPal com uma só API. Teste com dinheiro fictício e passe para produção com licenças, subscrições e reembolsos.
 
 Now with crypto, subscriptions and your own PayPal account
 
 # Seja pago pelo seu software em *todos os meios que os seus clientes usam*
 
-Uma API para EcoCash, OneMoney, InnBucks, ZimSwitch, cartões e PayPal. Registe-se num pedido, teste com dinheiro fictício e passe para produção com licenças, subscrições e reembolsos incluídos.
+Uma API para EcoCash, OneMoney, InnBucks, ZimSwitch, cartões e PayPal. Teste com dinheiro fictício e passe para produção com licenças, subscrições e reembolsos incluídos.
 
-[Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#register) [Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html) [Para agentes](https://wavepay.t3ratech.co.zw/skill.md)
+[Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#get-started) [Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html) [Para agentes](https://wavepay.t3ratech.co.zw/skill.md)
 
 - Plano gratuito, sem cartão
 - A fee that falls as you grow
@@ -60,13 +60,13 @@ skill.md, OpenAPI, um servidor MCP e ferramentas WebMCP: uma IA pode configurar 
 
 Como funciona
 
-## Três pedidos do zero ao pagamento
+## Três passos do zero ao pagamento
 
 1
 
-### Registar
+### Abrir conta
 
-Um pedido devolve uma chave de produção e uma chave de teste. Plano gratuito, ativo de imediato.
+Escreva para support@t3ratech.co.zw com o nome da sua empresa e o que vende. Verificamos a empresa e enviamos uma chave de produção e uma de teste.
 
 2
 
@@ -91,27 +91,24 @@ Todos os exemplos da documentação correm primeiro no ambiente de testes com um
 curl MCP JavaScript
 
 ```
-# 1. register: returns a live key and a test key (shown once) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+# any MCP client: https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
     "name": "create_checkout_session",
     "arguments": { "productId": "my-app", "planId": "growth",
                    "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, get_providers, list_languages,
+# tools: get_providers, list_languages,
 #        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
@@ -119,7 +116,7 @@ curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
 // Drop-in payme.js button or v3 Events cursor pull:
 // &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
 // &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
-const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+const res = await fetch("https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
@@ -148,7 +145,7 @@ $0 para sempre
 - Webhooks assinados
 - Registo de pagamentos
 
-[Registar grátis](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Abrir conta grátis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 Recommended
 
@@ -162,7 +159,7 @@ $49 por mês
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
-[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 ### Scale
 
@@ -174,7 +171,7 @@ $499 por mês
 - Priority support and a response-time promise
 - Then 1.0% a payment, falling to 0.4%
 
-[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 [A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
 
@@ -220,6 +217,6 @@ Guias
 
 ## Pronto para receber o primeiro pagamento?
 
-Registo num pedido. Sem cartão, sem chamada.
+Abra a conta por e-mail. O plano gratuito não pede cartão.
 
-[Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#register)[Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html)
+[Começar grátis](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Ler a documentação](https://wavepay.t3ratech.co.zw/docs.html)

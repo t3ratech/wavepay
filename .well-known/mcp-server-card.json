@@ -1,21 +1,21 @@
 {
   "name": "T3rnel WavePay",
-  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). WavePay v3 adds checkout sessions, payment links, embeddable payme.js buttons, coupons, 48h retried webhook outbox + pull APIs, and 24 buyer languages. Merchants self-register with one POST.",
+  "description": "Checkout, licensing and settlement API for software — one integration reaches Zimbabwean wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard, PayPal). WavePay v3 adds checkout sessions, payment links, embeddable payme.js buttons, coupons, 48h retried webhook outbox + pull APIs, and 24 buyer languages. Accounts are opened by emailing support@t3ratech.co.zw.",
   "version": "3.0.0",
   "homepage": "https://wavepay.t3ratech.co.zw/",
   "documentation": "https://wavepay.t3ratech.co.zw/skill.md",
   "mcp": {
-    "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
+    "endpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
     "legacyEndpoint": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
     "transport": "streamable-http",
     "protocolVersion": "2025-03-26",
-    "authentication": "none for wavepay_register; Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools — mint both via POST /v2/register or wavepay_register",
+    "authentication": "Authorization: Bearer mk_live_… or x-wavepay-service-key: mk_live_… (or mk_test_… for the sandbox) for merchant tools; accounts are opened by emailing support@t3ratech.co.zw",
     "stdioShim": "mcp-server.mjs in the repo forwards stdio MCP clients (Claude Desktop, Cursor, Devin) to the HTTP endpoint"
   },
   "tools": [
     {
       "name": "wavepay_register",
-      "description": "Register a merchant account — returns merchantId, a live mk_live_… key and a mk_test_… test key on the free tier. Works unsigned."
+      "description": "Retired: answers MERCHANT_REGISTRATION_RETIRED. Accounts are opened by emailing support@t3ratech.co.zw."
     },
     {
       "name": "wavepay_providers",
@@ -26,36 +26,12 @@
       "description": "Plans, prices and promotions for a product id."
     },
     {
-      "name": "create_checkout_session",
-      "description": "Create a WavePay v3 localized hosted Checkout Session (/pay/:id) with optional couponCode, customerEmail, and locale across 24 languages."
-    },
-    {
       "name": "wavepay_checkout",
       "description": "Create a hosted checkout (or a wallet push with a phone and method) and get the buyer URL or next step."
     },
     {
-      "name": "verify_checkout_status",
-      "description": "Verify the settlement state of a v3 checkout session or v2 payment reference."
-    },
-    {
       "name": "wavepay_checkout_status",
       "description": "Poll a checkout's settlement status by reference."
-    },
-    {
-      "name": "create_coupon",
-      "description": "Create a percentage or fixed USD merchant discount coupon."
-    },
-    {
-      "name": "list_events",
-      "description": "Pull cursor-paged transactional merchant events from /v3/events."
-    },
-    {
-      "name": "list_payments",
-      "description": "Pull cursor-paged USD settlement payments from /v3/payments."
-    },
-    {
-      "name": "list_languages",
-      "description": "List all 24 supported buyer checkout and email languages including RTL scripts (ar, arz, ur)."
     },
     {
       "name": "wavepay_features",

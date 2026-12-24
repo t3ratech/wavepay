@@ -36,7 +36,7 @@ Paynow's reports
 
 Merchant sign-up with Paynow
 
-✓ POST /v2/register or skill.md (you still connect a Paynow account for Paynow payments)
+✓ Account opened by email, then skill.md (you still connect a Paynow account for Paynow payments)
 |  | Paynow directly | WavePay |
 | --- | --- | --- |
 | Zimbabwean wallets and ZimSwitch |  |  |

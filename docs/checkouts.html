@@ -156,12 +156,12 @@ try {
 </article><article class="op" id="get-v3-providers">
   <header><span class="verb get">GET</span><code class="path">/v3/providers</code></header>
   <div class="op-body">
-    <p>Enabled payment rails in USD (PayNow with EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Cards; PayPal; 2Checkout; USDT-BSC; 11 Crypto rails)</p>
+    <p>Enabled payment rails in USD (PayNow, Mobile push, Pesepay, Flutterwave, Paystack, Paddle, Lemon Squeezy, Polar, 2Checkout, SWIFT, PayPal, USDT-BSC, Crypto)</p>
     <p class="muted">Authentication: None (public)</p>
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ providers, currency: 'USD' }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers</code></pre>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/providers</code></pre>
   </div>
 </article><article class="op" id="get-v3-checkout-sessions">
   <header><span class="verb get">GET</span><code class="path">/v3/checkout/sessions</code></header>
@@ -171,7 +171,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ sessions }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-checkout-sessions">
@@ -180,34 +180,12 @@ try {
     <p>Create a hosted WavePay v3 checkout session (USD, optional merchant coupon and localized buyer UI)</p>
     <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
     
-    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>productId</code></td><td>string</td><td>yes</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr><tr><td><code>currency</code></td><td>USD</td><td>no</td></tr><tr><td><code>couponCode</code></td><td>string</td><td>no</td></tr><tr><td><code>locale</code></td><td>string</td><td>no</td></tr><tr><td><code>customerEmail</code></td><td>string</td><td>no</td></tr><tr><td><code>clientReferenceId</code></td><td>string</td><td>no</td></tr><tr><td><code>successUrl</code></td><td>string</td><td>no</td></tr><tr><td><code>cancelUrl</code></td><td>string</td><td>no</td></tr></tbody></table>
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>productId</code></td><td>string</td><td>yes</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr><tr><td><code>currency</code></td><td>USD</td><td>no</td></tr><tr><td><code>couponCode</code></td><td>string</td><td>no</td></tr><tr><td><code>locale</code></td><td>string</td><td>no</td></tr><tr><td><code>buyerCountry</code></td><td>string</td><td>no</td></tr><tr><td><code>vatId</code></td><td>string</td><td>no</td></tr><tr><td><code>withdrawalWaiverAccepted</code></td><td>boolean</td><td>no</td></tr><tr><td><code>successUrl</code></td><td>string</td><td>no</td></tr><tr><td><code>cancelUrl</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ id, url, status, amountMinor, discountMinor, currency }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
-  -d '{&quot;productId&quot;:&quot;…&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;currency&quot;:&quot;USD&quot;,&quot;couponCode&quot;:&quot;…&quot;,&quot;locale&quot;:&quot;…&quot;,&quot;customerEmail&quot;:&quot;…&quot;,&quot;clientReferenceId&quot;:&quot;…&quot;,&quot;successUrl&quot;:&quot;…&quot;,&quot;cancelUrl&quot;:&quot;…&quot;}'</code></pre>
-  </div>
-</article><article class="op" id="get-v3-checkout-sessions-v3listcheckoutsessionsalias">
-  <header><span class="verb get">GET</span><code class="path">/v3/checkout-sessions</code></header>
-  <div class="op-body">
-    <p>List merchant checkout sessions (hyphenated alias)</p>
-    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
-    
-    
-    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ sessions }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
-  -H 'Authorization: Bearer mk_live_…'</code></pre>
-  </div>
-</article><article class="op" id="post-v3-checkout-sessions-v3createcheckoutsessionalias">
-  <header><span class="verb post">POST</span><code class="path">/v3/checkout-sessions</code></header>
-  <div class="op-body">
-    <p>Create a hosted WavePay v3 checkout session (hyphenated alias)</p>
-    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
-    
-    
-    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ id, url, status, amountMinor, discountMinor, currency }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
-  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  -d '{&quot;productId&quot;:&quot;…&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;currency&quot;:&quot;USD&quot;,&quot;couponCode&quot;:&quot;…&quot;,&quot;locale&quot;:&quot;…&quot;,&quot;buyerCountry&quot;:&quot;…&quot;,&quot;vatId&quot;:&quot;…&quot;,&quot;withdrawalWaiverAccepted&quot;:true,&quot;successUrl&quot;:&quot;…&quot;,&quot;cancelUrl&quot;:&quot;…&quot;}'</code></pre>
   </div>
 </article><article class="op" id="get-v3-checkout-sessions-id-">
   <header><span class="verb get">GET</span><code class="path">/v3/checkout/sessions/{id}</code></header>
@@ -217,7 +195,7 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>CheckoutSession object</td></tr><tr><td>404</td><td>NOT_FOUND</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/&lt;id&gt; \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions/&lt;id&gt; \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-checkout-sessions-id-expire">
@@ -228,7 +206,7 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, status: 'expired' }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/&lt;id&gt;/expire \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions/&lt;id&gt;/expire \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="get-v3-payment-links">
@@ -239,7 +217,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ sessions }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-payment-links">
@@ -250,7 +228,7 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>productId</code></td><td>string</td><td>yes</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr><tr><td><code>title</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>Reusable Payment Link object</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;productId&quot;:&quot;…&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;title&quot;:&quot;…&quot;}'</code></pre>
@@ -263,7 +241,7 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, status }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links/&lt;id&gt;/disable \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links/&lt;id&gt;/disable \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="get-v3-buttons">
@@ -274,7 +252,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ buttons }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-buttons">
@@ -285,7 +263,7 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>productId</code></td><td>string</td><td>yes</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>label</code></td><td>string</td><td>no</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr><tr><td><code>theme</code></td><td>dark | light</td><td>no</td></tr><tr><td><code>locale</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>Button configuration</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;productId&quot;:&quot;…&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;label&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;theme&quot;:&quot;dark&quot;,&quot;locale&quot;:&quot;…&quot;}'</code></pre>
@@ -298,20 +276,42 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, active: false }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons/&lt;id&gt;/disable \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons/&lt;id&gt;/disable \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-public-button-sessions">
   <header><span class="verb post">POST</span><code class="path">/v3/public/button-sessions</code></header>
   <div class="op-body">
-    <p>Mint an ephemeral Checkout Session when a buyer clicks a payme.js button (supports open-amount donations)</p>
+    <p>Mint an ephemeral Checkout Session when a buyer clicks a payme.js button</p>
     <p class="muted">Authentication: None (public)</p>
     
-    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>buttonId</code></td><td>string</td><td>yes</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr><tr><td><code>customerEmail</code></td><td>string</td><td>no</td></tr><tr><td><code>clientReferenceId</code></td><td>string</td><td>no</td></tr><tr><td><code>locale</code></td><td>string</td><td>no</td></tr><tr><td><code>successUrl</code></td><td>string</td><td>no</td></tr><tr><td><code>cancelUrl</code></td><td>string</td><td>no</td></tr></tbody></table>
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>buttonId</code></td><td>string</td><td>yes</td></tr><tr><td><code>locale</code></td><td>string</td><td>no</td></tr><tr><td><code>successUrl</code></td><td>string</td><td>no</td></tr><tr><td><code>cancelUrl</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ id, url, locale, expiresAt }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/public/button-sessions \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/public/button-sessions \
   -H 'content-type: application/json' \
-  -d '{&quot;buttonId&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;customerEmail&quot;:&quot;…&quot;,&quot;clientReferenceId&quot;:&quot;…&quot;,&quot;locale&quot;:&quot;…&quot;,&quot;successUrl&quot;:&quot;…&quot;,&quot;cancelUrl&quot;:&quot;…&quot;}'</code></pre>
+  -d '{&quot;buttonId&quot;:&quot;…&quot;,&quot;locale&quot;:&quot;…&quot;,&quot;successUrl&quot;:&quot;…&quot;,&quot;cancelUrl&quot;:&quot;…&quot;}'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-checkout-sessions-v3listcheckoutsessionsalias">
+  <header><span class="verb get">GET</span><code class="path">/v3/checkout-sessions</code></header>
+  <div class="op-body">
+    <p>List merchant checkout sessions (hyphenated alias)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ sessions }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-checkout-sessions-v3createcheckoutsessionalias">
+  <header><span class="verb post">POST</span><code class="path">/v3/checkout-sessions</code></header>
+  <div class="op-body">
+    <p>Create a hosted WavePay v3 checkout session (hyphenated alias)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ id, url, status, amountMinor, discountMinor, currency }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article></div></div>
 </main>

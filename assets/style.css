@@ -380,10 +380,6 @@ ul.plain li { margin: .35rem 0; }
   .burger { display: block; margin-inline-start: 0; }
   .site-nav.open, .burger[open] ~ .site-nav { display: flex; }
   .head-actions { margin-inline-start: auto; }
-  .mobile-nav { position: absolute; inset-inline: 0; top: 100%; background: var(--wp-bg); border-bottom: 1px solid var(--wp-line); padding: 12px 20px 22px; display: grid; gap: 4px; box-shadow: var(--wp-shadow-lg); max-height: calc(100vh - 70px); overflow: auto; }
-  .mobile-nav a { display: block; padding: 12px 8px; color: var(--wp-ink); font-weight: 650; text-decoration: none; border-radius: 10px; }
-  .mobile-nav a:hover { background: var(--wp-soft); }
-  .mobile-nav h2 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp-muted); margin: 14px 8px 2px; }
 }
 @media (max-width: 760px) {
   .grid-3, .grid-2, .plans { grid-template-columns: 1fr; }
@@ -557,7 +553,7 @@ blockquote.answer, [data-answer] { padding-inline-start: 18px; }
 .head-actions .btn, .site-nav a, .site-nav summary { white-space: nowrap; }
 .head-actions { flex-wrap: nowrap; }
 .site-head .wrap { gap: 14px; }
-@media (max-width: 1180px) { .site-nav { display: none; } }
+@media (max-width: 1279px) { .site-nav { display: none; } }
 
 /* Footer */
 .site-foot { margin-block-start: 0; background: var(--wp-band-black); color: var(--wp-band-muted); }
@@ -781,3 +777,25 @@ blockquote.answer, [data-answer] { border-inline-start-color: var(--wp-accent); 
 .billing-switch button[aria-pressed="true"] { background: var(--wp-accent); color: var(--wp-on-accent); }
 .billing-switch button .save, .billing-switch button[aria-pressed="false"] .save { color: var(--wp-accent-strong); }
 .billing-switch button[aria-pressed="true"] .save { color: inherit; }
+
+/* The full menu and the menu button are never both missing. Below 1280px, and up to 1760px in languages whose
+   labels are long, the button takes over; its panel is styled at every width. */
+.mobile-nav { position: absolute; inset-inline: 0; top: 100%; background: var(--wp-bg); border-bottom: 1px solid var(--wp-line); padding: 12px 20px 22px; display: grid; gap: 4px; box-shadow: var(--wp-shadow-lg); max-height: calc(100vh - 70px); overflow: auto; }
+.mobile-nav a { display: block; padding: 12px 8px; color: var(--wp-ink); font-weight: 650; text-decoration: none; border-radius: 10px; }
+.mobile-nav a:hover { background: var(--wp-soft); }
+.mobile-nav h2 { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--wp-muted); margin: 14px 8px 2px; }
+@media (max-width: 1279px) { .burger { display: block; margin-inline-start: 0; } }
+@media (max-width: 1760px) {
+  :is(:lang(fr), :lang(es), :lang(pt), :lang(de), :lang(ru), :lang(vi), :lang(sn), :lang(nd), :lang(zu), :lang(ha)) > body .site-nav { display: none; }
+  :is(:lang(fr), :lang(es), :lang(pt), :lang(de), :lang(ru), :lang(vi), :lang(sn), :lang(nd), :lang(zu), :lang(ha)) > body .burger { display: block; margin-inline-start: 0; }
+}
+@media (max-width: 360px) {
+  .site-head .wrap { gap: 8px; }
+  .lang-dd > summary > span:not(.flag) { display: none; }
+}
+/* A long address in a sentence breaks instead of widening the page. */
+:not(pre) > code { overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .mobile-nav { display: block; columns: 3; padding-inline: max(20px, calc((100% - 1180px) / 2)); }
+  .mobile-nav h2 { break-after: avoid; }
+}

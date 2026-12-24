@@ -19,7 +19,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/coupons \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -46,7 +46,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/coupons \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"code":"…","kind":"percent","percentOff":0,"amountMinor":0,"maxRedemptions":0}'
@@ -67,11 +67,12 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 | Status | Meaning |
 | --- | --- |
 | 200 | { coupon, redemptions } |
+| 404 | NOT_FOUND |
 
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/coupons/<id> \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -94,7 +95,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX DELETE https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id> \
+curl -sX DELETE https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/coupons/<id> \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -117,6 +118,6 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/coupons/<id>/disable \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/coupons/<id>/disable \
   -H 'Authorization: Bearer mk_live_…'
 ```

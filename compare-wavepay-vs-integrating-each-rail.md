@@ -28,7 +28,7 @@ Build and run key issuing yourself
 
 Per-provider portals and forms
 
-✓ POST /v2/register or skill.md — no browser
+✓ Account opened by email, then skill.md and an API key
 
 Direct relationship with every provider
 

@@ -14,7 +14,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## The flow
 
-1. Start: POST /v2/register returns a live key and a test key (mk_test_…) that settles through a simulator, with fake money.
+1. Start: email support@t3ratech.co.zw to open an account. You receive a live key and a test key (mk_test_…) that settles through a simulator, with fake money.
 2. Safe retries: every checkout takes an Idempotency-Key, so a retried request returns the same checkout.
 3. Settle: signed webhooks (X-WavePay-Signature) or the payments ledger with since/limit cursors.
 4. Reference: /openapi.json, /docs.html, /skill.md and /llms.txt describe every route.

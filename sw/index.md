@@ -1,14 +1,14 @@
 # WavePay — malipo na leseni kwa programu
 
-> Pokea EcoCash, kadi na PayPal kwa API moja. Jisajili kwa ombi moja, jaribu kwa pesa bandia, kisha anza kutumia leseni, usajili na marejesho.
+> Pokea EcoCash, kadi na PayPal kwa API moja. Jaribu kwa pesa bandia, kisha anza kutumia leseni, usajili na marejesho.
 
 Now with crypto, subscriptions and your own PayPal account
 
 # Lipwa kwa programu yako kupitia *kila njia ambayo wateja wako wanatumia*
 
-API moja kwa EcoCash, OneMoney, InnBucks, ZimSwitch, kadi na PayPal. Jisajili kwa ombi moja, jaribu kwa pesa bandia, kisha anza na leseni, usajili na marejesho vilivyojengwa ndani.
+API moja kwa EcoCash, OneMoney, InnBucks, ZimSwitch, kadi na PayPal. Jaribu kwa pesa bandia, kisha anza na leseni, usajili na marejesho vilivyojengwa ndani.
 
-[Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#register) [Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html) [Kwa mawakala](https://wavepay.t3ratech.co.zw/skill.md)
+[Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#get-started) [Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html) [Kwa mawakala](https://wavepay.t3ratech.co.zw/skill.md)
 
 - Mpango bure, bila kadi
 - A fee that falls as you grow
@@ -60,13 +60,13 @@ skill.md, OpenAPI, seva ya MCP na zana za WebMCP, ili AI iweze kuweka malipo kwa
 
 Jinsi inavyofanya kazi
 
-## Maombi matatu kutoka sifuri hadi kulipwa
+## Hatua tatu kutoka sifuri hadi kulipwa
 
 1
 
-### Jisajili
+### Fungua akaunti
 
-Ombi moja linarudisha ufunguo halisi na wa majaribio. Mpango bure, unafanya kazi mara moja.
+Andika kwa support@t3ratech.co.zw jina la biashara yako na unachouza. Tunathibitisha biashara kisha tunatuma ufunguo halisi na wa majaribio.
 
 2
 
@@ -91,27 +91,24 @@ Kila mfano katika nyaraka unaendeshwa kwanza kwenye mazingira ya majaribio na uf
 curl MCP JavaScript
 
 ```
-# 1. register: returns a live key and a test key (shown once) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+# any MCP client: https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
     "name": "create_checkout_session",
     "arguments": { "productId": "my-app", "planId": "growth",
                    "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, get_providers, list_languages,
+# tools: get_providers, list_languages,
 #        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
@@ -119,7 +116,7 @@ curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
 // Drop-in payme.js button or v3 Events cursor pull:
 // &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
 // &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
-const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+const res = await fetch("https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
@@ -148,7 +145,7 @@ Malipo 25 kwa siku 30
 - Webhooks zilizotiwa saini
 - Daftari la malipo
 
-[Jisajili bure](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Fungua akaunti bure](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 Recommended
 
@@ -162,7 +159,7 @@ $49 kwa mwezi
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
-[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 ### Scale
 
@@ -174,7 +171,7 @@ $499 kwa mwezi
 - Priority support and a response-time promise
 - Then 1.0% a payment, falling to 0.4%
 
-[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 [A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
 
@@ -220,6 +217,6 @@ Miongozo
 
 ## Tayari kupokea malipo yako ya kwanza?
 
-Jisajili kwa ombi moja. Bila kadi, bila simu.
+Fungua akaunti kwa barua pepe. Mpango wa bure hauhitaji kadi.
 
-[Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#register)[Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html)
+[Anza bila malipo](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Soma nyaraka](https://wavepay.t3ratech.co.zw/docs.html)

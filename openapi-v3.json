@@ -101,11 +101,27 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "buyerCountry": { "type": "string" },
-                  "vatId": { "type": "string" },
-                  "mode": { "type": "string", "enum": ["subscription", "one_time", "marketplace", "enterprise"] },
-                  "planId": { "type": "string" },
-                  "provider": { "type": "string" }
+                  "buyerCountry": {
+                    "type": "string"
+                  },
+                  "vatId": {
+                    "type": "string"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "subscription",
+                      "one_time",
+                      "marketplace",
+                      "enterprise"
+                    ]
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "provider": {
+                    "type": "string"
+                  }
                 }
               }
             }
@@ -124,8 +140,22 @@
         "security": [],
         "operationId": "v3UnifiedEntitlements",
         "parameters": [
-          { "name": "email", "in": "query", "required": false, "schema": { "type": "string" } },
-          { "name": "subjectHash", "in": "query", "required": false, "schema": { "type": "string" } }
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subjectHash",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -832,12 +862,27 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "sinceSeq": { "type": "integer" },
-                  "afterSeq": { "type": "integer" },
-                  "eventId": { "type": "string" },
-                  "eventIds": { "type": "array", "items": { "type": "string" } },
-                  "siteId": { "type": "string" },
-                  "limit": { "type": "integer" }
+                  "sinceSeq": {
+                    "type": "integer"
+                  },
+                  "afterSeq": {
+                    "type": "integer"
+                  },
+                  "eventId": {
+                    "type": "string"
+                  },
+                  "eventIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "siteId": {
+                    "type": "string"
+                  },
+                  "limit": {
+                    "type": "integer"
+                  }
                 }
               }
             }
@@ -863,11 +908,46 @@
         ],
         "operationId": "v3PullPayments",
         "parameters": [
-          { "name": "status", "in": "query", "required": false, "schema": { "type": "string" } },
-          { "name": "updatedAfter", "in": "query", "required": false, "schema": { "type": "integer" } },
-          { "name": "clientReferenceId", "in": "query", "required": false, "schema": { "type": "string" } },
-          { "name": "cursor", "in": "query", "required": false, "schema": { "type": "integer" } },
-          { "name": "limit", "in": "query", "required": false, "schema": { "type": "integer" } }
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedAfter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "clientReferenceId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -1151,15 +1231,31 @@
     "/v3/invoices/swift": {
       "get": {
         "summary": "List Enterprise SWIFT wire / B2B purchase-order invoices",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3ListSwiftInvoices",
         "responses": {
-          "200": { "description": "{ invoices }" }
+          "200": {
+            "description": "{ invoices }"
+          }
         }
       },
       "post": {
         "summary": "Issue a Net-30 Enterprise SWIFT wire / Purchase Order invoice in USD",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3CreateSwiftInvoice",
         "requestBody": {
           "required": true,
@@ -1167,83 +1263,182 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["buyerName", "buyerEmail", "amountMinor"],
+                "required": [
+                  "buyerName",
+                  "buyerEmail",
+                  "amountMinor"
+                ],
                 "properties": {
-                  "productId": { "type": "string" },
-                  "planId": { "type": "string" },
-                  "seatCount": { "type": "integer" },
-                  "buyerName": { "type": "string" },
-                  "buyerEmail": { "type": "string" },
-                  "amountMinor": { "type": "integer" },
-                  "purchaseOrder": { "type": "string" },
-                  "billingAddress": { "type": "string" },
-                  "vatId": { "type": "string" },
-                  "dueDays": { "type": "integer" }
+                  "productId": {
+                    "type": "string"
+                  },
+                  "planId": {
+                    "type": "string"
+                  },
+                  "seatCount": {
+                    "type": "integer"
+                  },
+                  "buyerName": {
+                    "type": "string"
+                  },
+                  "buyerEmail": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  },
+                  "purchaseOrder": {
+                    "type": "string"
+                  },
+                  "billingAddress": {
+                    "type": "string"
+                  },
+                  "vatId": {
+                    "type": "string"
+                  },
+                  "dueDays": {
+                    "type": "integer"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "201": { "description": "{ invoice, bankDetails }" }
+          "201": {
+            "description": "{ invoice, bankDetails }"
+          }
         }
       }
     },
     "/v3/invoices/swift/{id}": {
       "get": {
         "summary": "Fetch a single SWIFT wire invoice",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3GetSwiftInvoice",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "{ invoice }" },
-          "404": { "description": "NOT_FOUND" }
+          "200": {
+            "description": "{ invoice }"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          }
         }
       }
     },
     "/v3/invoices/swift/{id}/mark-paid": {
       "post": {
         "summary": "Mark a SWIFT wire invoice settled and grant cross-product Enterprise entitlement",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3MarkSwiftInvoicePaid",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "{ ok, invoiceId, entitlementId, paymentReference, status: 'paid' }" }
+          "200": {
+            "description": "{ ok, invoiceId, entitlementId, paymentReference, status: 'paid' }"
+          }
         }
       }
     },
     "/v3/marketplace/creators/{id}/ledger": {
       "get": {
         "summary": "Inspect a marketplace creator's 80/20 earnings balance and $50 payout eligibility",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3CreatorMarketplaceLedger",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "{ creatorId, currency: 'USD', availableMinor, paidOutMinor, minPayoutMinor: 5000, canPayout, entries, payouts }" }
+          "200": {
+            "description": "{ creatorId, currency: 'USD', availableMinor, paidOutMinor, minPayoutMinor: 5000, canPayout, entries, payouts }"
+          }
         }
       }
     },
     "/v3/marketplace/payouts": {
       "get": {
         "summary": "List marketplace creator payouts",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3ListMarketplacePayouts",
         "parameters": [
-          { "name": "creatorId", "in": "query", "required": false, "schema": { "type": "string" } }
+          {
+            "name": "creatorId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "{ payouts }" }
+          "200": {
+            "description": "{ payouts }"
+          }
         }
       },
       "post": {
         "summary": "Create a marketplace creator payout (>= $50.00 / 5000 minor units across paypal, payoneer, ecocash, usdc)",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3CreateMarketplacePayout",
         "requestBody": {
           "required": true,
@@ -1251,32 +1446,68 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["creatorId", "rail", "destination"],
+                "required": [
+                  "creatorId",
+                  "rail",
+                  "destination"
+                ],
                 "properties": {
-                  "creatorId": { "type": "string" },
-                  "rail": { "type": "string", "enum": ["paypal", "payoneer", "ecocash", "usdc"] },
-                  "destination": { "type": "string" },
-                  "amountMinor": { "type": "integer" }
+                  "creatorId": {
+                    "type": "string"
+                  },
+                  "rail": {
+                    "type": "string",
+                    "enum": [
+                      "paypal",
+                      "payoneer",
+                      "ecocash",
+                      "usdc"
+                    ]
+                  },
+                  "destination": {
+                    "type": "string"
+                  },
+                  "amountMinor": {
+                    "type": "integer"
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "201": { "description": "MarketplacePayout object" }
+          "201": {
+            "description": "MarketplacePayout object"
+          }
         }
       }
     },
     "/v3/marketplace/payouts/{id}/mark-paid": {
       "post": {
         "summary": "Mark a pending marketplace creator payout settled",
-        "security": [{ "bearerAuth": [] }, { "merchantKey": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
         "operationId": "v3MarkMarketplacePayoutPaid",
         "parameters": [
-          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
-          "200": { "description": "{ ok, id, status: 'paid' }" }
+          "200": {
+            "description": "{ ok, id, status: 'paid' }"
+          }
         }
       }
     },
@@ -1291,6 +1522,42 @@
           }
         }
       }
+    },
+    "/v3/checkout-sessions": {
+      "get": {
+        "summary": "List merchant checkout sessions (hyphenated alias)",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3ListCheckoutSessionsAlias",
+        "responses": {
+          "200": {
+            "description": "{ sessions }"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a hosted WavePay v3 checkout session (hyphenated alias)",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "merchantKey": []
+          }
+        ],
+        "operationId": "v3CreateCheckoutSessionAlias",
+        "responses": {
+          "201": {
+            "description": "{ id, url, status, amountMinor, discountMinor, currency }"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1299,7 +1566,7 @@
         "type": "apiKey",
         "in": "header",
         "name": "x-wavepay-service-key",
-        "description": "mk_live_… / mk_test_… — minted by POST /v2/register, SHA-256 stored, shown once"
+        "description": "mk_live_… / mk_test_… — sent when the account is opened by emailing support@t3ratech.co.zw; only the SHA-256 is stored"
       },
       "bearerAuth": {
         "type": "http",

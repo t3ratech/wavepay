@@ -6,6 +6,6 @@ startCommand:
     properties:
       serviceKey:
         type: string
-        description: Merchant key returned by wavepay_register (mk_live_…)
+        description: Merchant key (mk_live_…), sent when the account is opened
   exampleConfig:
     serviceKey: mk_live_xxxxxxxxxxxxxxxx

@@ -1,14 +1,14 @@
 # WavePay — ソフトウェアの決済とライセンス
 
-> 1つのAPIでEcoCash、カード、PayPalに対応。1回のリクエストで登録し、擬似資金でテストして、ライセンス・定期課金・返金とともに本番へ。
+> 1つのAPIでEcoCash、カード、PayPalに対応。擬似資金でテストして、ライセンス・定期課金・返金とともに本番へ。
 
 Now with crypto, subscriptions and your own PayPal account
 
 # あなたのソフトウェアの代金を *購入者が持つあらゆる決済手段で受け取る*
 
-EcoCash、OneMoney、InnBucks、ZimSwitch、カード、PayPalを1つのAPIで。1回のリクエストで登録し、擬似資金でテストし、ライセンス・定期課金・返金が組み込まれた状態で本番へ。
+EcoCash、OneMoney、InnBucks、ZimSwitch、カード、PayPalを1つのAPIで。擬似資金でテストし、ライセンス・定期課金・返金が組み込まれた状態で本番へ。
 
-[無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#register) [ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html) [エージェント向け](https://wavepay.t3ratech.co.zw/skill.md)
+[無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#get-started) [ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html) [エージェント向け](https://wavepay.t3ratech.co.zw/skill.md)
 
 - 無料プラン、カード不要
 - A fee that falls as you grow
@@ -60,13 +60,13 @@ skill.md、OpenAPI、MCPサーバー、WebMCPツールにより、AIがチェッ
 
 仕組み
 
-## 3回のリクエストで、ゼロから入金まで
+## 3つのステップで、ゼロから入金まで
 
 1
 
-### 登録
+### アカウント開設
 
-1回のリクエストで本番キーとテストキーが返ります。無料プランですぐに利用できます。
+support@t3ratech.co.zw に事業名と販売内容をお送りください。事業を確認のうえ、本番キーとテストキーをお送りします。
 
 2
 
@@ -91,27 +91,24 @@ skill.md、OpenAPI、MCPサーバー、WebMCPツールにより、AIがチェッ
 curl MCP JavaScript
 
 ```
-# 1. register: returns a live key and a test key (shown once) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+# any MCP client: https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
     "name": "create_checkout_session",
     "arguments": { "productId": "my-app", "planId": "growth",
                    "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, get_providers, list_languages,
+# tools: get_providers, list_languages,
 #        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
@@ -119,7 +116,7 @@ curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
 // Drop-in payme.js button or v3 Events cursor pull:
 // &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
 // &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
-const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+const res = await fetch("https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
@@ -148,7 +145,7 @@ $0 ずっと
 - 署名付きWebhook
 - 決済台帳
 
-[無料で登録](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[無料アカウントを開設](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 Recommended
 
@@ -162,7 +159,7 @@ $49 月額
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
-[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 ### Scale
 
@@ -174,7 +171,7 @@ $499 月額
 - Priority support and a response-time promise
 - Then 1.0% a payment, falling to 0.4%
 
-[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 [A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
 
@@ -220,6 +217,6 @@ AIエージェントはWavePayを使えますか？
 
 ## 最初の支払いを受け取る準備はできましたか？
 
-1回のリクエストで登録。カードも電話も不要です。
+メール1通でアカウント開設。無料プランにカードは不要です。
 
-[無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#register)[ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html)
+[無料で始める](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[ドキュメントを読む](https://wavepay.t3ratech.co.zw/docs.html)

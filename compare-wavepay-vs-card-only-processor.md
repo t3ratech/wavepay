@@ -28,14 +28,14 @@ Typically a percentage of sales
 
 Varies
 
-✓ POST /v2/register, skill.md, MCP tools
+✓ skill.md, MCP tools and an API key; the account is opened by email
 |  | Card-only processor | WavePay |
 | --- | --- | --- |
 | Mobile wallets (EcoCash, OneMoney, InnBucks, Telecash, O'mari) |  |  |
 | ZimSwitch |  |  |
 | Visa / Mastercard / PayPal |  |  |
 | Pricing basis |  |  |
-| Self-serve for agents |  |  |
+| Built for agents |  |  |
 
 ## Questions
 

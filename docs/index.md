@@ -1,4 +1,4 @@
-> Register, test with fake money and take a payment: the WavePay API reference start page, with conventions for money, idempotency and errors.
+> Open an account, test with fake money and take a payment: the WavePay API reference start page, with conventions for money, idempotency and errors.
 
 API reference
 
@@ -6,17 +6,11 @@ API reference
 
 [Download the whole reference as Markdown](https://wavepay.t3ratech.co.zw/wavepay-docs.md)
 
-Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`. JSON in, JSON out. Routes under `/v3/` accept `Authorization: Bearer mk_…` (or `x-wavepay-service-key`) and settle in USD; `/v2/internal/` uses `x-wavepay-service-key`.
+Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`, and `https://t3rnel-wavepay-v3.t3ratech.workers.dev` for routes under `/v3/`. JSON in, JSON out. The `/v3/` routes accept `Authorization: Bearer mk_…` (or `x-wavepay-service-key`) and settle in USD; `/v2/internal/` uses `x-wavepay-service-key`.
 
-## 1. Register
+## 1. Open an account
 
-One call creates your merchant and returns a live key and a test key. Both are shown once and only their hashes are stored.
-
-```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"My product","ownerEmail":"you@example.com"}'
-```
+Email [support@t3ratech.co.zw](mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account) with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key. Only their hashes are stored, so keep them safe.
 
 ## 2. Test with fake money
 
@@ -25,7 +19,7 @@ The `mk_test_…` key uses the same routes and settles through a simulator. It n
 ## 3. Take a payment (v3 session, payme.js, or v2 checkout)
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'
 ```

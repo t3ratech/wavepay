@@ -1,14 +1,14 @@
 # WavePay — mari nemalayisensi ezvirongwa
 
-> Tambira EcoCash, makadhi nePayPal neAPI imwe. Nyoresa nechikumbiro chimwe, edza nemari yekunyepedzera, wobva waenda pamhepo nemalayisensi nekudzosera mari.
+> Tambira EcoCash, makadhi nePayPal neAPI imwe. Edza nemari yekunyepedzera, wobva waenda pamhepo nemalayisensi nekudzosera mari.
 
 Now with crypto, subscriptions and your own PayPal account
 
 # Bhadharwa zvirongwa zvako kuburikidza *nenzira dzese dzinoshandiswa nevatengi vako*
 
-API imwe yeEcoCash, OneMoney, InnBucks, ZimSwitch, makadhi nePayPal. Nyoresa nechikumbiro chimwe, edza nemari yekunyepedzera, wobva waenda pamhepo nemalayisensi, zvibhadharo zvenguva nekudzosera mari zvakabatanidzwa.
+API imwe yeEcoCash, OneMoney, InnBucks, ZimSwitch, makadhi nePayPal. Edza nemari yekunyepedzera, wobva waenda pamhepo nemalayisensi, zvibhadharo zvenguva nekudzosera mari zvakabatanidzwa.
 
-[Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#register) [Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html) [Kumaejenti](https://wavepay.t3ratech.co.zw/skill.md)
+[Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#get-started) [Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html) [Kumaejenti](https://wavepay.t3ratech.co.zw/skill.md)
 
 - Hurongwa hwemahara, hapana kadhi inodiwa
 - A fee that falls as you grow
@@ -60,13 +60,13 @@ skill.md, OpenAPI, sevha yeMCP nezvishandiso zveWebMCP, kuti AI igone kugadzirir
 
 Zvinoshanda sei
 
-## Zvikumbiro zvitatu kubva pachiro kusvika wabhadharwa
+## Matanho matatu kubva pachiro kusvika wabhadharwa
 
 1
 
-### Nyoresa
+### Vhura akaundi
 
-Chikumbiro chimwe chinodzosa kiyi chaiyo nekiyi yekuyedza. Hurongwa hwemahara, hunoshanda pakarepo.
+Tumira email ku support@t3ratech.co.zw ine zita rebhizinesi rako nezvaunotengesa. Tinoongorora bhizinesi racho tobva tatumira kiyi chaiyo nekiyi yekuyedza.
 
 2
 
@@ -91,27 +91,24 @@ Muenzaniso wese mumagwaro unotanga wamhanya musandbox nekiyi yekuyedza, kuti ukw
 curl MCP JavaScript
 
 ```
-# 1. register: returns a live key and a test key (shown once) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"My App","ownerEmail":"you@example.com"}'
+# 1. open an account: email support@t3ratech.co.zw, we send a live key and a test key 
 
 # 2. sell (v3 Checkout Session + coupon + 24 buyer languages) 
-curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_… ' \
   -H 'content-type: application/json' \
   -d '{"productId":"my-app","planId":"growth","amountMinor":4900,"couponCode":"SAVE20","locale":"auto"}'
 ```
 
 ```
-# any MCP client: https://wavepay.t3ratech.co.zw/v3/mcp (or /mcp) 
+# any MCP client: https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp 
 { "jsonrpc": "2.0", "id": 1, "method": "tools/call",
   "params": {
     "name": "create_checkout_session",
     "arguments": { "productId": "my-app", "planId": "growth",
                    "amountMinor": 4900, "customerEmail": "buyer@example.com" } } }
 
-# tools: wavepay_register, get_providers, list_languages,
+# tools: get_providers, list_languages,
 #        create_checkout_session, create_coupon, list_events, list_payments … 
 ```
 
@@ -119,7 +116,7 @@ curl -sX POST https://wavepay.t3ratech.co.zw/v3/checkout/sessions \
 // Drop-in payme.js button or v3 Events cursor pull:
 // &lt;button data-wavepay-button="btn_…" data-amount="49.00"&gt;Pay $49&lt;/button&gt;
 // &lt;script src="https://wavepay.t3ratech.co.zw/payme.js" defer&gt;&lt;/script&gt;
-const res = await fetch("https://wavepay.t3ratech.co.zw/v3/checkout/sessions", {
+const res = await fetch("https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions", {
   method: "POST",
   headers: {
     "content-type": "application/json",
@@ -148,7 +145,7 @@ Zvibhadharo 25 mumazuva 30
 - Webhooks dzakasainwa
 - Bhuku rezvibhadharo
 
-[Nyoresa mahara](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Vhura akaundi mahara](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 Recommended
 
@@ -162,7 +159,7 @@ $49 pamwedzi
 - Subscriptions and instalments (buy now, pay later, BNPL)
 - Then 2.25% a payment, falling with volume
 
-[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Growth](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 ### Scale
 
@@ -174,7 +171,7 @@ $499 pamwedzi
 - Priority support and a response-time promise
 - Then 1.0% a payment, falling to 0.4%
 
-[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#register)
+[Get Scale](https://wavepay.t3ratech.co.zw/pricing.html#get-started)
 
 [A plan for the software, plus a small percentage after the included payments that falls as you grow. No quote needed at any volume. See the full price list and the cost chart.](https://wavepay.t3ratech.co.zw/pricing.html)
 
@@ -220,6 +217,6 @@ Nzira dzekutevera
 
 ## Wagadzirira kutambira mubhadharo wako wekutanga here?
 
-Nyoresa nechikumbiro chimwe. Hapana kadhi, hapana runhare.
+Vhura akaundi neemail. Hurongwa hwemahara hahudi kadhi.
 
-[Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#register)[Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html)
+[Tanga mahara](https://wavepay.t3ratech.co.zw/pricing.html#get-started)[Verenga zvinyorwa](https://wavepay.t3ratech.co.zw/docs.html)

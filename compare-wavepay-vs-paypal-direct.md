@@ -28,7 +28,7 @@ PayPal's reports
 
 Developer portal and app review
 
-✓ POST /v2/register or skill.md
+✓ Account opened by email, then skill.md
 |  | PayPal directly | WavePay |
 | --- | --- | --- |
 | Rails |  |  |

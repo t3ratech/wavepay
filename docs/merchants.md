@@ -1,35 +1,25 @@
-> Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
+> Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
 API reference
 
 # Merchants, sites and keys
 
-Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
+Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.
 
-Register a merchant account — no key required — returns a live key and a test key
+Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw
 
 Authentication: None (public)
-
-#### Body (JSON)
-
-| Field | Type | Required |
-| --- | --- | --- |
-| `name` | string | yes |
-| `ownerEmail` | string | yes |
 
 #### Responses
 
 | Status | Meaning |
 | --- | --- |
-| 200 | { merchantId, key: mk_live_… shown once, planId, paymentsPerMonth } |
-| 409 | MERCHANT_ALREADY_REGISTERED |
+| 410 | MERCHANT_REGISTRATION_RETIRED |
 
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register \
-  -H 'content-type: application/json' \
-  -d '{"name":"…","ownerEmail":"…"}'
+curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register
 ```
 
 Everything this key can sell — sites, plans, live prices. The sign-in check.
@@ -67,7 +57,7 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal
   -H 'x-wavepay-service-key: mk_live_…'
 ```
 
-Database-backed readiness and health check
+Shallow process liveness check (database is unchecked unless ?deep=1)
 
 Authentication: None (public)
 
@@ -75,13 +65,13 @@ Authentication: None (public)
 
 | Status | Meaning |
 | --- | --- |
-| 200 | { status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' } |
-| 503 | Database unconfigured or unreachable |
+| 200 | { status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'unchecked' } |
+| 503 | Database unconfigured or unreachable when ?deep=1 |
 
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/health
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/health
 ```
 
 List all 24 supported buyer checkout, email, and receipt languages including RTL scripts (ar, arz, ur)
@@ -97,7 +87,7 @@ Authentication: None (public)
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/languages
 ```
 
 List merchant customers
@@ -113,7 +103,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -139,10 +129,34 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"email":"…","name":"…","phone":"…","preferredLocale":"…"}'
+```
+
+Fetch a single merchant customer by id
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | Customer object |
+| 404 | NOT_FOUND |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers/<id> \
+  -H 'Authorization: Bearer mk_live_…'
 ```
 
 List active catalog products
@@ -158,7 +172,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -183,7 +197,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"id":"…","name":"…","returnUrl":"…"}'
@@ -216,7 +230,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products/<id>/plans \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products/<id>/plans \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"id":"…","name":"…","amountMinor":0}'

@@ -93,6 +93,17 @@ try {
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>Recovery email sent</td></tr></tbody></table>
     <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensing/recover</code></pre>
   </div>
+</article><article class="op" id="get-v3-entitlements-unified">
+  <header><span class="verb get">GET</span><code class="path">/v3/entitlements/unified</code></header>
+  <div class="op-body">
+    <p>Query unified tier and cross-product unlock across t3rnel-browser, t3rnel-power-testing, and t3rnel-connectors</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>email</code></td><td>query</td><td>no</td><td>string</td></tr><tr><td><code>subjectHash</code></td><td>query</td><td>no</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ subjectHash, tier, crossProductUnlocked, unlockedProducts, products, entitlements, grants }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/entitlements/unified \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
 </article></div></div>
 </main>
 

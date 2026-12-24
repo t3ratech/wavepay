@@ -6,7 +6,7 @@ API reference
 
 The same API as MCP tools, plus the machine-readable files agents read.
 
-MCP endpoint — JSON-RPC 2.0 over HTTP. Tools: wavepay_register, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_features, wavepay_subscribe, wavepay_bnpl, wavepay_refund, wavepay_test_billing_run, wavepay_catalog
+MCP endpoint — JSON-RPC 2.0 over HTTP. Tools: wavepay_register (retired), wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_features, wavepay_subscribe, wavepay_bnpl, wavepay_refund, wavepay_test_billing_run, wavepay_catalog
 
 Authentication: None (public)
 
@@ -35,5 +35,5 @@ Authentication: None (public)
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp
 ```

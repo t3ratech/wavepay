@@ -74,13 +74,9 @@ try {
 
     <div class="grid grid-2" style="margin-top:24px">
       <div class="card">
-        <h3>0 · Register — no browser</h3>
-        <pre><code>POST /v2/register
-{ "name": "My Product", "ownerEmail": "you@x.com" }
-// 201 → { "merchantId": "mer_…", "key": "mk_live_…",
-//         "testKey": "mk_test_…", "planId": "free", "paymentsPerMonth": 25 }
-// The key is shown once — only its hash is stored.</code></pre>
-        <p class="muted">One registration per email; 5/day per client. A lost key is re-minted by the operator against the owner email.</p>
+        <h3>0 · Open an account</h3>
+        <p>Email <a href="mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account">support@t3ratech.co.zw</a> with your business name, what you sell and the site it is sold on. We verify the business and send a live key (<code>mk_live_…</code>) and a test key (<code>mk_test_…</code>).</p>
+        <p class="muted">The free plan covers 25 payments per 30 days. Only the hashes of your keys are stored; a lost key is replaced when you write from the address on the account.</p>
       </div>
       <div class="card">
         <h3>1 · Start a v3 checkout session</h3>
@@ -185,7 +181,7 @@ GET  /v2/licensing/public-key  // Ed25519 trust root — verify entitlements off
 
     <div class="card" style="margin-top:16px">
       <h3>Test mode</h3>
-      <p class="muted"><code>POST /v2/register</code> returns <code>key</code> (<code>mk_live_…</code>) and <code>testKey</code> (<code>mk_test_…</code>). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: <code>0771111111</code> paid, <code>0772222222</code> paid after ten seconds, <code>0773333333</code> cancelled, <code>0774444444</code> failed; or tag the email (<code>+decline</code>, <code>+cancel</code>, <code>+delay</code>). A test checkout's URL is a hosted page with Approve and Decline buttons. Read <a href="guide-test-mode.html">the test-mode guide</a>.</p>
+      <p class="muted">Every account has a live key (<code>mk_live_…</code>) and a test key (<code>mk_test_…</code>). A test key calls the same routes but settles through a simulator that never contacts a provider and never counts against your cap. Choose the outcome with Paynow's test phones: <code>0771111111</code> paid, <code>0772222222</code> paid after ten seconds, <code>0773333333</code> cancelled, <code>0774444444</code> failed; or tag the email (<code>+decline</code>, <code>+cancel</code>, <code>+delay</code>). A test checkout's URL is a hosted page with Approve and Decline buttons. Read <a href="guide-test-mode.html">the test-mode guide</a>.</p>
     </div>
 
     <div class="card" style="margin-top:16px">

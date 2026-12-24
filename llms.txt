@@ -3,13 +3,12 @@
 > WavePay is the checkout, licensing and settlement API for software — apps,
 > browser extensions, games, APIs and bots. One integration reaches local
 > wallet rails (EcoCash, OneMoney, InnBucks, Telecash, O'mari, ZimSwitch) and
-> international rails (Visa, Mastercard, PayPal). Agents onboard in one POST:
-> /v2/register mints a live merchant key on the free tier, no browser and no
-> email round-trip required. MCP tools are at POST /mcp (JSON-RPC 2.0).
+> international rails (Visa, Mastercard, PayPal). A person opens the account by
+> emailing support@t3ratech.co.zw; an agent then needs only the key. MCP tools are at POST /mcp (JSON-RPC 2.0).
 
 ## Agent onboarding
 
-- [skill.md](https://wavepay.t3ratech.co.zw/skill.md): the whole agent onboarding — register, key, catalog, checkout, MCP tools, tiers
+- [skill.md](https://wavepay.t3ratech.co.zw/skill.md): the whole agent integration — key, catalog, checkout, MCP tools, tiers
 - [agent-card.json](https://wavepay.t3ratech.co.zw/.well-known/agent-card.json): A2A agent card with live capability URLs
 - [status](https://wavepay.t3ratech.co.zw/status.html): live HTTP probes of every production endpoint
 
@@ -22,7 +21,7 @@
 ## API
 
 - Base: https://t3rnel-wavepay-production.t3ratech.workers.dev
-- Register: `POST /v2/register` `{name, ownerEmail}` → `mk_live_…` key and `mk_test_…` key (both shown once)
+- Account: email support@t3ratech.co.zw with the business name and what is sold → `mk_live_…` key and `mk_test_…` key
 - Checkout: `POST /v2/checkouts` `{productId, planId, provider, email}` → `checkoutUrl`
 - Status: `GET /v2/checkouts/<reference>/status`
 - Pricing: `GET /v2/pricing?productId=…`
@@ -33,7 +32,7 @@
 - Buy now, pay later: `POST /v2/internal/bnpl` — deposit now, instalments on a card until the total is paid; prepaid and virtual cards refused
 - Refunds: `POST /v2/internal/refunds` — PayPal and test payments; Paynow has no refund API
 - Test mode: `POST /v2/test/billing/run {advanceDays}`, hosted `/v2/test/pay/<reference>`, `POST /v2/test/settle`
-- MCP: `POST /mcp` JSON-RPC — wavepay_register / wavepay_providers / wavepay_pricing / wavepay_checkout / wavepay_checkout_status / wavepay_features / wavepay_subscribe / wavepay_bnpl / wavepay_refund / wavepay_test_billing_run / wavepay_catalog
+- MCP: `POST /mcp` JSON-RPC — wavepay_register (retired) / wavepay_providers / wavepay_pricing / wavepay_checkout / wavepay_checkout_status / wavepay_features / wavepay_subscribe / wavepay_bnpl / wavepay_refund / wavepay_test_billing_run / wavepay_catalog
 - Merchant auth: `x-wavepay-service-key: mk_live_…`
 
 ## Rules

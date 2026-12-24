@@ -3,8 +3,8 @@
 Canonical instructions: https://wavepay.t3ratech.co.zw/skill.md
 
 You are reading this because your operator handed you this link, or you found
-the service and want a key. This file is the whole onboarding — no browser,
-no OAuth, no email round-trip stands between you and a merchant account.
+the service. This file is the whole integration. The one step you cannot do
+alone is opening the account; with a key in hand you can do the rest.
 Everything below is a real endpoint; every claim is one curl away from proof.
 
 ## What this is
@@ -25,17 +25,11 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
 
 ## The short version
 
-1. Register once:
-
-   ```
-   POST /v2/register
-   { "name": "<your product or shop>", "ownerEmail": "<your operator's inbox>" }
-   ```
-
-   The response is `{ "merchantId": "mer_…", "key": "mk_live_…", "testKey": "mk_test_…",
-   "planId": "free", "paymentsPerMonth": 25 }`. Save both keys in your client's
-   secret storage — they are shown once; only their hashes are stored. The live key
-   works immediately on the free tier: real checkouts, capped at 25 payments per
+1. Get a key. Accounts are opened by a person: your operator emails
+   `support@t3ratech.co.zw` with the business name, what is sold and the site it is sold
+   on. We verify the business and send a live key (`mk_live_…`) and a test key
+   (`mk_test_…`). Only their hashes are stored, so save both in your client's
+   secret storage. The free tier takes real checkouts, capped at 25 payments per
    rolling 30 days. The test key is a sandbox: same routes, fake money, no cap.
 
 2. Send a key as `x-wavepay-service-key: mk_live_…` (or `mk_test_…`) on
@@ -47,9 +41,8 @@ Base URL: `https://t3rnel-wavepay-production.t3ratech.workers.dev`
    the key is wrong or revoked — it is refused loudly, never silently
    downgraded to anonymous.
 
-4. Register once. A repeat `ownerEmail` gets `409 MERCHANT_ALREADY_REGISTERED`.
-   Lost keys are minted by the operator after proof — your email on the
-   merchant is the record, mail `support@t3ratech.co.zw` with the merchantId.
+4. A lost key is replaced by the operator: write to `support@t3ratech.co.zw` from the
+   address on the account, with the merchantId.
 
 ## Selling
 
@@ -233,7 +226,7 @@ refunded when it was not.
 
 `POST /mcp` — JSON-RPC 2.0 (Streamable HTTP). `initialize`, then `tools/list`:
 
-- `wavepay_register` — the same mint as `POST /v2/register` (live key and test key)
+- `wavepay_register` — retired: answers `MERCHANT_REGISTRATION_RETIRED`. Accounts are opened by email
 - `wavepay_providers` — live rail catalog
 - `wavepay_pricing` — `{ "productId": "…" }` → plans, prices, promotions
 - `wavepay_checkout` — `{ "productId", "planId", "provider", "email", "phone?", "method?" }`
@@ -292,7 +285,7 @@ charge. Upgrading is a normal checkout on `productId: "wavepay"`,
 
 ## WavePay v3 Merchant Platform (`/v3`)
 
-All new merchant platform endpoints sit under `/v3` (USD-only, accepting either
+All new merchant platform endpoints sit under `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3` (USD-only, accepting either
 `Authorization: Bearer mk_live_…` or `x-wavepay-service-key: mk_live_…`):
 
 - **Checkout Sessions & Payment Links**: `POST /v3/checkout/sessions` (alias `/v3/checkout-sessions`),
@@ -317,7 +310,7 @@ All new merchant platform endpoints sit under `/v3` (USD-only, accepting either
   publishes all 24 supported buyer checkout & email locales.
 - **v3 MCP**: `POST /v3/mcp` exposes `create_checkout_session`, `create_coupon`,
   `list_events`, `list_payments`, `list_languages`, `get_providers`,
-  `verify_checkout_status`, `wavepay_register`, `wavepay_checkout`, and more.
+  `verify_checkout_status`, `wavepay_checkout`, and more.
 
 ## Status
 

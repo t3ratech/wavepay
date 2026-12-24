@@ -1,12 +1,12 @@
 # Testing WavePay with fake money: test keys, simulated outcomes…
 
-> POST /v2/register returns a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment…
+> Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so…
 
 HOW IT WORKS
 
 # Testing WavePay with fake money: test keys, simulated outcomes and time travel
 
-POST /v2/register returns a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
+Every account has a live key and a test key (mk_test_…); the test key calls the same routes but settles through a simulator that never contacts a payment provider, so you can drive every outcome of your integration, including renewals and instalments, without moving money.
 
 [Start free](https://wavepay.t3ratech.co.zw/pricing.html)[API reference](https://wavepay.t3ratech.co.zw/docs/index.html)
 

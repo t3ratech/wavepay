@@ -72,7 +72,7 @@ try {
 <div class="plans-3" data-billing-root>
 <article class="card plan"><h2>Free</h2>
 <p class="price"><span class="m">$0 <small class="per">forever</small></span><span class="a" hidden>$0</span></p>
-<p class="muted">For trying it out: 25 payments a month, test mode, one site. It stops at the cap and never charges.</p><ul><li>25 USD payments a month</li><li>Test mode with fake money &amp; 24 buyer languages</li><li>One site with payme.js buttons &amp; payment links</li><li>48h webhook retries &amp; 7-day /v3/events pull</li><li>Stops at the cap and never charges</li></ul><a class="btn btn-ghost" href="#get-started">Register free</a></article>
+<p class="muted">For trying it out: 25 payments a month, test mode, one site. It stops at the cap and never charges.</p><ul><li>25 USD payments a month</li><li>Test mode with fake money &amp; 24 buyer languages</li><li>One site with payme.js buttons &amp; payment links</li><li>48h webhook retries &amp; 7-day /v3/events pull</li><li>Stops at the cap and never charges</li></ul><a class="btn btn-ghost" href="#get-started">Open a free account</a></article>
 <article class="card plan featured"><span class="tag">Recommended</span><h2>Growth</h2>
 <p class="price"><span class="m">$49 <small class="per">USD / month</small></span><span class="a" hidden><span class="old">$588</span>$490 <small class="per">USD / year</small></span></p>
 <p class="muted">500 payments included, ten sites, subscriptions, instalments and coupons. After 500, a small percentage.</p><ul><li>500 USD payments included</li><li>Then 2.25% of each payment (minimum 10 cents), falling with volume</li><li>Ten sites, percent/fixed coupons, 90-day event pull, subscriptions, BNPL</li><li>Own PayPal account, Paynow (all 5 wallets), 2Checkout, crypto</li><li>Reaches $499 at 2,500 payments of $10, exactly Scale's price</li></ul><a class="btn btn-primary" href="#get-started">Start with Growth</a></article>
@@ -99,16 +99,14 @@ try {
 <div class="card"><table><thead><tr><th scope="col">Payments × ticket</th><th scope="col">Plan</th><th scope="col">WavePay bill</th><th scope="col">% of sales</th><th scope="col">Per payment</th></tr></thead><tbody><tr><td>1,000 × $3</td><td>Growth</td><td>$99</td><td>3.30%</td><td>$0.10</td></tr><tr><td>1,000 × $10</td><td>Growth</td><td>$162</td><td>1.62%</td><td>$0.16</td></tr><tr><td>2,500 × $10</td><td>Growth</td><td>$499</td><td>2.00%</td><td>$0.20</td></tr><tr><td>5,000 × $10</td><td>Growth</td><td>$749</td><td>1.50%</td><td>$0.15</td></tr><tr><td>2,500 × $25</td><td>Scale</td><td>$499</td><td>0.80%</td><td>$0.20</td></tr><tr><td>1,000 × $100</td><td>Scale</td><td>$499</td><td>0.50%</td><td>$0.50</td></tr><tr><td>5,000 × $100</td><td>Scale</td><td>$2,999</td><td>0.60%</td><td>$0.60</td></tr></tbody></table></div>
 <p>Provider fees, bank charges and the transfer tax are paid by you to the provider at cost: WavePay adds no markup to them. Billed monthly in arrears as one invoice with Paynow and PayPal pay links.</p>
 </div></section>
-<section class="zone" id="get-started"><div class="wrap"><h2>Start in two requests</h2>
-<pre><code># 1. Register: returns your live key and a test key (shown once)
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register -H 'content-type: application/json' \
-  -d '{"name":"My product","ownerEmail":"you@example.com"}'
-
-# 2. Create a localized v3 checkout session (or embed payme.js)
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+<section class="zone" id="get-started"><div class="wrap"><h2>Start in two steps</h2>
+<p><strong>1. Open an account.</strong> Email <a href="mailto:support@t3ratech.co.zw?subject=Open%20a%20WavePay%20account">support@t3ratech.co.zw</a> with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.</p>
+<p><strong>2. Take a payment.</strong> Try it with the test key first; no money moves.</p>
+<pre><code># Create a localized v3 checkout session (or embed payme.js)
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_test_…' -H 'content-type: application/json' \
   -d '{"productId":"my-product","planId":"growth","locale":"en"}'</code></pre>
-<p>Agents: <a href="/skill.md">skill.md</a> is the same story in one file, and the Model Context Protocol (MCP) endpoints at <code>/v3/mcp</code> and <code>/mcp</code> expose it as tools. <a href="/integrations.html">Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more</a>. Also machine-readable: <a href="/pricing.json">pricing.json</a>.</p></div></section>
+<p>Agents: <a href="/skill.md">skill.md</a> is the same story in one file, and the Model Context Protocol (MCP) endpoint at <code>/mcp</code> exposes it as tools. <a href="/integrations.html">Connect Claude Code, Codex CLI, Gemini CLI, OpenClaw and more</a>. Also machine-readable: <a href="/pricing.json">pricing.json</a>.</p></div></section>
 </main>
 
 <footer class="site-foot">

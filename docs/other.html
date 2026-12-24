@@ -210,6 +210,122 @@ try {
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>302</td><td>redirect to the provider's checkout</td></tr><tr><td>401</td><td>wrong token</td></tr></tbody></table>
     <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/invoices/&lt;id&gt;/pay/&lt;provider&gt;</code></pre>
   </div>
+</article><article class="op" id="get-v3-ready">
+  <header><span class="verb get">GET</span><code class="path">/v3/ready</code></header>
+  <div class="op-body">
+    <p>Database-backed readiness check (queries Neon SELECT 1)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' }</td></tr><tr><td>503</td><td>Database unconfigured or unreachable</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/ready \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-pricing-unified">
+  <header><span class="verb get">GET</span><code class="path">/v3/pricing/unified</code></header>
+  <div class="op-body">
+    <p>Unified T3ratech USD pricing matrix across Browser, Power Testing, and Connectors (15% annual discount, 20% reseller/affiliate, $100 restore fee, $50 min payout)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ currency: 'USD', tiers, products, annualDiscountPct, resellerDiscountPct, affiliateCommissionPct, unarchiveFeeMinor, minCreatorPayoutMinor }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/pricing/unified \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-checkout-route">
+  <header><span class="verb post">POST</span><code class="path">/v3/checkout/route</code></header>
+  <div class="op-body">
+    <p>Evaluate A9.3 regional payment routing and BD61 EU/EEA/UK withdrawal-waiver requirements before checkout</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>buyerCountry</code></td><td>string</td><td>no</td></tr><tr><td><code>vatId</code></td><td>string</td><td>no</td></tr><tr><td><code>mode</code></td><td>subscription | one_time | marketplace | enterprise</td><td>no</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>provider</code></td><td>string</td><td>no</td></tr></tbody></table>
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ decision, withdrawalWaiverVersion, withdrawalWaiverStatement, noRefundPolicyStatement }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/route \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{&quot;buyerCountry&quot;:&quot;…&quot;,&quot;vatId&quot;:&quot;…&quot;,&quot;mode&quot;:&quot;subscription&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;provider&quot;:&quot;…&quot;}'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-invoices-swift">
+  <header><span class="verb get">GET</span><code class="path">/v3/invoices/swift</code></header>
+  <div class="op-body">
+    <p>List Enterprise SWIFT wire / B2B purchase-order invoices</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ invoices }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/invoices/swift \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-invoices-swift">
+  <header><span class="verb post">POST</span><code class="path">/v3/invoices/swift</code></header>
+  <div class="op-body">
+    <p>Issue a Net-30 Enterprise SWIFT wire / Purchase Order invoice in USD</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>productId</code></td><td>string</td><td>no</td></tr><tr><td><code>planId</code></td><td>string</td><td>no</td></tr><tr><td><code>seatCount</code></td><td>integer</td><td>no</td></tr><tr><td><code>buyerName</code></td><td>string</td><td>yes</td></tr><tr><td><code>buyerEmail</code></td><td>string</td><td>yes</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>yes</td></tr><tr><td><code>purchaseOrder</code></td><td>string</td><td>no</td></tr><tr><td><code>billingAddress</code></td><td>string</td><td>no</td></tr><tr><td><code>vatId</code></td><td>string</td><td>no</td></tr><tr><td><code>dueDays</code></td><td>integer</td><td>no</td></tr></tbody></table>
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ invoice, bankDetails }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/invoices/swift \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{&quot;productId&quot;:&quot;…&quot;,&quot;planId&quot;:&quot;…&quot;,&quot;seatCount&quot;:0,&quot;buyerName&quot;:&quot;…&quot;,&quot;buyerEmail&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0,&quot;purchaseOrder&quot;:&quot;…&quot;,&quot;billingAddress&quot;:&quot;…&quot;,&quot;vatId&quot;:&quot;…&quot;,&quot;dueDays&quot;:0}'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-invoices-swift-id-">
+  <header><span class="verb get">GET</span><code class="path">/v3/invoices/swift/{id}</code></header>
+  <div class="op-body">
+    <p>Fetch a single SWIFT wire invoice</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ invoice }</td></tr><tr><td>404</td><td>NOT_FOUND</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/invoices/swift/&lt;id&gt; \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-invoices-swift-id-mark-paid">
+  <header><span class="verb post">POST</span><code class="path">/v3/invoices/swift/{id}/mark-paid</code></header>
+  <div class="op-body">
+    <p>Mark a SWIFT wire invoice settled and grant cross-product Enterprise entitlement</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, invoiceId, entitlementId, paymentReference, status: 'paid' }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/invoices/swift/&lt;id&gt;/mark-paid \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-marketplace-payouts">
+  <header><span class="verb get">GET</span><code class="path">/v3/marketplace/payouts</code></header>
+  <div class="op-body">
+    <p>List marketplace creator payouts</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>creatorId</code></td><td>query</td><td>no</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ payouts }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/marketplace/payouts \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-marketplace-payouts">
+  <header><span class="verb post">POST</span><code class="path">/v3/marketplace/payouts</code></header>
+  <div class="op-body">
+    <p>Create a marketplace creator payout (&gt;= $50.00 / 5000 minor units across paypal, payoneer, ecocash, usdc)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>creatorId</code></td><td>string</td><td>yes</td></tr><tr><td><code>rail</code></td><td>paypal | payoneer | ecocash | usdc</td><td>yes</td></tr><tr><td><code>destination</code></td><td>string</td><td>yes</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>no</td></tr></tbody></table>
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>MarketplacePayout object</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/marketplace/payouts \
+  -H 'Authorization: Bearer mk_live_…' \
+  -H 'content-type: application/json' \
+  -d '{&quot;creatorId&quot;:&quot;…&quot;,&quot;rail&quot;:&quot;paypal&quot;,&quot;destination&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0}'</code></pre>
+  </div>
+</article><article class="op" id="post-v3-marketplace-payouts-id-mark-paid">
+  <header><span class="verb post">POST</span><code class="path">/v3/marketplace/payouts/{id}/mark-paid</code></header>
+  <div class="op-body">
+    <p>Mark a pending marketplace creator payout settled</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, status: 'paid' }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/marketplace/payouts/&lt;id&gt;/mark-paid \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
 </article></div></div>
 </main>
 

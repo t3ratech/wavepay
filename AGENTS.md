@@ -8,8 +8,7 @@
 WavePay is a checkout, licensing and settlement API for software. One
 integration reaches Zimbabwean wallet rails (EcoCash, OneMoney, InnBucks,
 Telecash, O'mari, ZimSwitch) and international rails (Visa, Mastercard,
-PayPal). A merchant registers itself with one POST — no browser, no OAuth
-dance, no email round-trip.
+PayPal). A person opens the account by email; an agent then needs only the key.
 
 This site is the human surface; the API is at
 `https://t3rnel-wavepay-production.t3ratech.workers.dev`.
@@ -18,27 +17,21 @@ This site is the human surface; the API is at
 
 | Interface | Where | Auth |
 |---|---|---|
-| MCP (Streamable HTTP) | `POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` | none for `wavepay_register`; key for the rest |
+| MCP (Streamable HTTP) | `POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` | key; public reads need none |
 | REST | `https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/*` | `x-wavepay-service-key: mk_live_…` |
 | OpenAPI | `https://wavepay.t3ratech.co.zw/openapi.json` | — |
 | Agent card | `https://wavepay.t3ratech.co.zw/.well-known/agent-card.json` | — |
 | WebMCP tools | `/portal` and `/admin` register read-only tools via `document.modelContext` (Chrome 149+); JSON mirrors at `/portal/api/*` and `/admin/api/*` | session cookie |
 
-Register a merchant without human help:
-
-```
-POST /v2/register { "name": "<your product>", "ownerEmail": "<operator inbox>" }
-→ { "merchantId": "mer_…", "key": "mk_live_…", "testKey": "mk_test_…", "planId": "free" }
-```
+Getting a key: a person emails `support@t3ratech.co.zw` with the business name, what is
+sold and the site. We verify the business and send a live key and a test key.
 
 ## Permissions
 
 - Allowed: every public read (`/v2/providers`, `/v2/pricing`,
-  `/v2/checkouts`, status polls), `wavepay_register` unsigned, every
-  merchant-scoped call once keyed.
+  `/v2/checkouts`, status polls), every merchant-scoped call once keyed.
 - Never: create checkouts against sites not bound to your merchant
-  (`MERCHANT_SCOPE`), retry `409 MERCHANT_ALREADY_REGISTERED` to force a new
-  account, or poll status faster than your checkout's lifecycle needs —
+  (`MERCHANT_SCOPE`), or poll status faster than your checkout's lifecycle needs —
   `GET /v2/checkouts/:ref/status` is cheap; abuse is not free.
 
 ## Sequences that matter

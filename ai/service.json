@@ -9,7 +9,7 @@
     },
     {
       "kind": "mcp",
-      "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
+      "url": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp",
       "legacyUrl": "https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp",
       "transport": "json-rpc-2.0"
     },
@@ -23,16 +23,21 @@
     }
   ],
   "registration": {
-    "method": "POST",
-    "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register",
-    "body": {
-      "name": "<product>",
-      "ownerEmail": "<operator inbox>"
-    }
+    "method": "email",
+    "address": "support@t3ratech.co.zw",
+    "send": [
+      "business name",
+      "what is sold",
+      "site"
+    ],
+    "receive": [
+      "live key",
+      "test key"
+    ]
   },
   "checkoutSessions": {
     "method": "POST",
-    "url": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions",
+    "url": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions",
     "auth": "Authorization: Bearer mk_…",
     "currency": "USD"
   },

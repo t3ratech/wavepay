@@ -66,7 +66,7 @@ try {
 <div class="wrap docs-shell"><nav class="docs-nav" aria-label="API reference"><h2>Reference</h2><a href="/docs/index.html">Get started</a><a href="/docs/checkouts.html">Checkouts and payments</a><a href="/docs/merchants.html">Merchants, sites and keys</a><a href="/docs/settlement.html">Where the money lands</a><a href="/docs/pricing.html">Pricing and usage</a><a href="/docs/crypto.html">Crypto</a><a href="/docs/billing.html">Subscriptions, instalments and refunds</a><a href="/docs/licensing.html">Licences</a><a href="/docs/coupons.html">Coupons and promotions</a><a href="/docs/webhooks.html">Webhooks and the ledger</a><a href="/docs/agents.html" aria-current="page">MCP and agents</a><a href="/docs/testing.html">Test mode</a><a href="/docs/other.html">Everything else</a><a href="/docs/errors.html">Errors</a><h2>Also</h2><a href="/wavepay-docs.md" download>Download as one Markdown file</a><a href="/openapi.json">openapi.json</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></nav><div class="docs-body"><p class="kicker">API reference</p><h1>MCP and agents</h1><p class="lede">The same API as MCP tools, plus the machine-readable files agents read.</p><article class="op" id="post-mcp">
   <header><span class="verb post">POST</span><code class="path">/mcp</code></header>
   <div class="op-body">
-    <p>MCP endpoint — JSON-RPC 2.0 over HTTP. Tools: wavepay_register, wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_features, wavepay_subscribe, wavepay_bnpl, wavepay_refund, wavepay_test_billing_run, wavepay_catalog</p>
+    <p>MCP endpoint — JSON-RPC 2.0 over HTTP. Tools: wavepay_register (retired), wavepay_providers, wavepay_pricing, wavepay_checkout, wavepay_checkout_status, wavepay_features, wavepay_subscribe, wavepay_bnpl, wavepay_refund, wavepay_test_billing_run, wavepay_catalog</p>
     <p class="muted">Authentication: None (public)</p>
     
     
@@ -81,7 +81,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>JSON-RPC 2.0 response</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp</code></pre>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp</code></pre>
   </div>
 </article></div></div>
 </main>

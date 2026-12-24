@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merchants, sites and keys — WavePay API reference · WavePay</title>
-<meta name="description" content="Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.">
+<meta name="description" content="Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.">
 <link rel="canonical" href="https://wavepay.t3ratech.co.zw/docs/merchants.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="WavePay">
 <meta property="og:title" content="Merchants, sites and keys — WavePay API reference · WavePay">
-<meta property="og:description" content="Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.">
+<meta property="og:description" content="Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.">
 <meta property="og:url" content="https://wavepay.t3ratech.co.zw/docs/merchants.html">
 <meta property="og:image" content="https://wavepay.t3ratech.co.zw/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -63,17 +63,15 @@ try {
 </header>
 
 <main id="main">
-<div class="wrap docs-shell"><nav class="docs-nav" aria-label="API reference"><h2>Reference</h2><a href="/docs/index.html">Get started</a><a href="/docs/checkouts.html">Checkouts and payments</a><a href="/docs/merchants.html" aria-current="page">Merchants, sites and keys</a><a href="/docs/settlement.html">Where the money lands</a><a href="/docs/pricing.html">Pricing and usage</a><a href="/docs/crypto.html">Crypto</a><a href="/docs/billing.html">Subscriptions, instalments and refunds</a><a href="/docs/licensing.html">Licences</a><a href="/docs/coupons.html">Coupons and promotions</a><a href="/docs/webhooks.html">Webhooks and the ledger</a><a href="/docs/agents.html">MCP and agents</a><a href="/docs/testing.html">Test mode</a><a href="/docs/other.html">Everything else</a><a href="/docs/errors.html">Errors</a><h2>Also</h2><a href="/wavepay-docs.md" download>Download as one Markdown file</a><a href="/openapi.json">openapi.json</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></nav><div class="docs-body"><p class="kicker">API reference</p><h1>Merchants, sites and keys</h1><p class="lede">Register, receive keys, manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.</p><article class="op" id="post-v2-register">
+<div class="wrap docs-shell"><nav class="docs-nav" aria-label="API reference"><h2>Reference</h2><a href="/docs/index.html">Get started</a><a href="/docs/checkouts.html">Checkouts and payments</a><a href="/docs/merchants.html" aria-current="page">Merchants, sites and keys</a><a href="/docs/settlement.html">Where the money lands</a><a href="/docs/pricing.html">Pricing and usage</a><a href="/docs/crypto.html">Crypto</a><a href="/docs/billing.html">Subscriptions, instalments and refunds</a><a href="/docs/licensing.html">Licences</a><a href="/docs/coupons.html">Coupons and promotions</a><a href="/docs/webhooks.html">Webhooks and the ledger</a><a href="/docs/agents.html">MCP and agents</a><a href="/docs/testing.html">Test mode</a><a href="/docs/other.html">Everything else</a><a href="/docs/errors.html">Errors</a><h2>Also</h2><a href="/wavepay-docs.md" download>Download as one Markdown file</a><a href="/openapi.json">openapi.json</a><a href="/llms.txt">llms.txt</a><a href="/skill.md">skill.md</a></nav><div class="docs-body"><p class="kicker">API reference</p><h1>Merchants, sites and keys</h1><p class="lede">Manage v3 products, customers and supported languages, bind products to sites, and read what a key can sell.</p><article class="op" id="post-v2-register">
   <header><span class="verb post">POST</span><code class="path">/v2/register</code></header>
   <div class="op-body">
-    <p>Register a merchant account — no key required — returns a live key and a test key</p>
+    <p>Retired: answers 410. Accounts are opened by emailing support@t3ratech.co.zw</p>
     <p class="muted">Authentication: None (public)</p>
     
-    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>name</code></td><td>string</td><td>yes</td></tr><tr><td><code>ownerEmail</code></td><td>string</td><td>yes</td></tr></tbody></table>
-    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ merchantId, key: mk_live_… shown once, planId, paymentsPerMonth }</td></tr><tr><td>409</td><td>MERCHANT_ALREADY_REGISTERED</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register \
-  -H 'content-type: application/json' \
-  -d '{&quot;name&quot;:&quot;…&quot;,&quot;ownerEmail&quot;:&quot;…&quot;}'</code></pre>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>410</td><td>MERCHANT_REGISTRATION_RETIRED</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register</code></pre>
   </div>
 </article><article class="op" id="get-v2-internal-merchant-catalog">
   <header><span class="verb get">GET</span><code class="path">/v2/internal/merchant/catalog</code></header>
@@ -100,12 +98,12 @@ try {
 </article><article class="op" id="get-v3-health">
   <header><span class="verb get">GET</span><code class="path">/v3/health</code></header>
   <div class="op-body">
-    <p>Database-backed readiness and health check</p>
+    <p>Shallow process liveness check (database is unchecked unless ?deep=1)</p>
     <p class="muted">Authentication: None (public)</p>
     
     
-    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'ok' }</td></tr><tr><td>503</td><td>Database unconfigured or unreachable</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/health</code></pre>
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ status: 'ok', service: 't3rnel-wavepay', version, environment, database: 'unchecked' }</td></tr><tr><td>503</td><td>Database unconfigured or unreachable when ?deep=1</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/health</code></pre>
   </div>
 </article><article class="op" id="get-v3-languages">
   <header><span class="verb get">GET</span><code class="path">/v3/languages</code></header>
@@ -115,7 +113,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ version, default, rtl, count: 24, languages }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages</code></pre>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/languages</code></pre>
   </div>
 </article><article class="op" id="get-v3-customers">
   <header><span class="verb get">GET</span><code class="path">/v3/customers</code></header>
@@ -125,7 +123,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ customers }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-customers">
@@ -136,10 +134,21 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>email</code></td><td>string</td><td>yes</td></tr><tr><td><code>name</code></td><td>string</td><td>no</td></tr><tr><td><code>phone</code></td><td>string</td><td>no</td></tr><tr><td><code>preferredLocale</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>Customer object</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/customers \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;email&quot;:&quot;…&quot;,&quot;name&quot;:&quot;…&quot;,&quot;phone&quot;:&quot;…&quot;,&quot;preferredLocale&quot;:&quot;…&quot;}'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-customers-id-">
+  <header><span class="verb get">GET</span><code class="path">/v3/customers/{id}</code></header>
+  <div class="op-body">
+    <p>Fetch a single merchant customer by id</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>Customer object</td></tr><tr><td>404</td><td>NOT_FOUND</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/customers/&lt;id&gt; \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="get-v3-products">
   <header><span class="verb get">GET</span><code class="path">/v3/products</code></header>
@@ -149,7 +158,7 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ products }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-products">
@@ -160,7 +169,7 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>id</code></td><td>string</td><td>yes</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td></tr><tr><td><code>returnUrl</code></td><td>string</td><td>yes</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ id, name, active }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;id&quot;:&quot;…&quot;,&quot;name&quot;:&quot;…&quot;,&quot;returnUrl&quot;:&quot;…&quot;}'</code></pre>
@@ -173,7 +182,7 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>id</code></td><td>string</td><td>yes</td></tr><tr><td><code>name</code></td><td>string</td><td>yes</td></tr><tr><td><code>amountMinor</code></td><td>integer</td><td>yes</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>201</td><td>{ productId, planId, amountMinor, currency: 'USD' }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/products/&lt;id&gt;/plans \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/products/&lt;id&gt;/plans \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;id&quot;:&quot;…&quot;,&quot;name&quot;:&quot;…&quot;,&quot;amountMinor&quot;:0}'</code></pre>

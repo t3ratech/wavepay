@@ -5,14 +5,14 @@
   "provider": { "organization": "T3raTech", "url": "https://t3ratech.co.zw" },
   "version": "3.0",
   "capabilities": {
-    "checkoutSessions": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions",
+    "checkoutSessions": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions",
     "checkout": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/checkouts",
     "pricing": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/pricing",
-    "providers": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers",
-    "languages": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/languages",
-    "events": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events",
+    "providers": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/providers",
+    "languages": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/languages",
+    "events": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/events",
     "licensing": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensing/checkout",
-    "mcp": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
+    "mcp": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp",
     "status": "https://wavepay.t3ratech.co.zw/status.html"
   },
   "documentation": "https://wavepay.t3ratech.co.zw/docs.html"

@@ -71,7 +71,7 @@ try {
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>after</code></td><td>query</td><td>no</td><td>integer</td></tr><tr><td><code>limit</code></td><td>query</td><td>no</td><td>integer</td></tr><tr><td><code>type</code></td><td>query</td><td>no</td><td>string</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ events, nextCursor, hasMore }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/events \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-events-replay">
@@ -80,22 +80,22 @@ try {
     <p>Re-queue specific outbox events onto webhook deliveries</p>
     <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
     
-    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>eventId</code></td><td>string</td><td>no</td></tr><tr><td><code>eventIds</code></td><td>string</td><td>no</td></tr><tr><td><code>afterSeq</code></td><td>integer</td><td>no</td></tr><tr><td><code>siteId</code></td><td>string</td><td>no</td></tr></tbody></table>
+    <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>sinceSeq</code></td><td>integer</td><td>no</td></tr><tr><td><code>afterSeq</code></td><td>integer</td><td>no</td></tr><tr><td><code>eventId</code></td><td>string</td><td>no</td></tr><tr><td><code>eventIds</code></td><td>array</td><td>no</td></tr><tr><td><code>siteId</code></td><td>string</td><td>no</td></tr><tr><td><code>limit</code></td><td>integer</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, queued }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events/replay \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/events/replay \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
-  -d '{&quot;eventId&quot;:&quot;…&quot;,&quot;eventIds&quot;:&quot;…&quot;,&quot;afterSeq&quot;:0,&quot;siteId&quot;:&quot;…&quot;}'</code></pre>
+  -d '{&quot;sinceSeq&quot;:0,&quot;afterSeq&quot;:0,&quot;eventId&quot;:&quot;…&quot;,&quot;eventIds&quot;:&quot;…&quot;,&quot;siteId&quot;:&quot;…&quot;,&quot;limit&quot;:0}'</code></pre>
   </div>
 </article><article class="op" id="get-v3-payments">
   <header><span class="verb get">GET</span><code class="path">/v3/payments</code></header>
   <div class="op-body">
     <p>Cursor-paged USD settlement ledger for merchants</p>
     <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
-    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>since</code></td><td>query</td><td>no</td><td>string</td></tr><tr><td><code>status</code></td><td>query</td><td>no</td><td>string</td></tr><tr><td><code>limit</code></td><td>query</td><td>no</td><td>integer</td></tr></tbody></table>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>status</code></td><td>query</td><td>no</td><td>string</td></tr><tr><td><code>updatedAfter</code></td><td>query</td><td>no</td><td>integer</td></tr><tr><td><code>clientReferenceId</code></td><td>query</td><td>no</td><td>string</td></tr><tr><td><code>cursor</code></td><td>query</td><td>no</td><td>integer</td></tr><tr><td><code>limit</code></td><td>query</td><td>no</td><td>integer</td></tr></tbody></table>
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ payments, cursor, hasMore }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payments \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payments \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="get-v3-webhooks-deliveries">
@@ -106,7 +106,18 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ deliveries }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/deliveries \
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/deliveries \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-webhook-deliveries">
+  <header><span class="verb get">GET</span><code class="path">/v3/webhook-deliveries</code></header>
+  <div class="op-body">
+    <p>Inspect recent webhook delivery attempts (alias of /v3/webhooks/deliveries)</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ deliveries }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhook-deliveries \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-webhook-deliveries-id-resend">
@@ -116,8 +127,8 @@ try {
     <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
     <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
     
-    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, status: 'pending' }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhook-deliveries/&lt;id&gt;/resend \
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ ok, id, status: 'pending' }</td></tr><tr><td>404</td><td>NOT_FOUND</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhook-deliveries/&lt;id&gt;/resend \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article><article class="op" id="post-v3-webhooks-test">
@@ -128,7 +139,7 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>siteId</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ delivered, webhookUrl, responseStatus }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/test \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/test \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;siteId&quot;:&quot;…&quot;}'</code></pre>
@@ -141,7 +152,7 @@ try {
     
     <h4>Body (JSON)</h4><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td><code>siteId</code></td><td>string</td><td>no</td></tr></tbody></table>
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ siteId, webhookSecret, previousSecretGraceUntil }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/rotate-secret \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/rotate-secret \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{&quot;siteId&quot;:&quot;…&quot;}'</code></pre>
@@ -154,7 +165,18 @@ try {
     
     
     <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ delivered, failed, alerted }</td></tr></tbody></table>
-    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/retries/run \
+    <h4>Example</h4><pre><code>curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/retries/run \
+  -H 'Authorization: Bearer mk_live_…'</code></pre>
+  </div>
+</article><article class="op" id="get-v3-marketplace-creators-id-ledger">
+  <header><span class="verb get">GET</span><code class="path">/v3/marketplace/creators/{id}/ledger</code></header>
+  <div class="op-body">
+    <p>Inspect a marketplace creator's 80/20 earnings balance and $50 payout eligibility</p>
+    <p class="muted">Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)</p>
+    <h4>Parameters</h4><table><thead><tr><th>Name</th><th>In</th><th>Required</th><th>Type</th></tr></thead><tbody><tr><td><code>id</code></td><td>path</td><td>yes</td><td>string</td></tr></tbody></table>
+    
+    <h4>Responses</h4><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>200</td><td>{ creatorId, currency: 'USD', availableMinor, paidOutMinor, minPayoutMinor: 5000, canPayout, entries, payouts }</td></tr></tbody></table>
+    <h4>Example</h4><pre><code>curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/marketplace/creators/&lt;id&gt;/ledger \
   -H 'Authorization: Bearer mk_live_…'</code></pre>
   </div>
 </article></div></div>

@@ -14,10 +14,10 @@ Updated 2026-10-31 · every command below comes from that client's own documenta
 
 ## The endpoints
 
-Streamable-HTTP MCP servers for registration, providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: an agent registers itself with `wavepay_register` and receives a live key and a test key (sent via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
+Streamable-HTTP MCP servers for providers, pricing, v3 checkout sessions, coupons, events, status and the catalogue: `https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp` and `https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp`. They speak JSON-RPC 2.0 (`tools/list`, `tools/call`) and need no OAuth: open an account by emailing support@t3ratech.co.zw, then send your live key or test key (via `Authorization: Bearer mk_…` or `x-wavepay-service-key`).
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
@@ -149,7 +149,7 @@ shttp_servers = ["https://t3rnel-wavepay-production.t3ratech.workers.dev/mcp"]
 
 ### Aider No confirmed MCP client
 
-Aider has no confirmed native MCP client. Use WavePay's REST API directly (POST /v2/register, POST /v2/checkouts) from your repo, or call it through another MCP client.
+Aider has no confirmed native MCP client. Use WavePay's REST API directly (POST /v2/checkouts) from your repo, or call it through another MCP client.
 
 [Source](https://aider.chat/)
 
@@ -284,7 +284,7 @@ Use the WavePay MCP endpoint https://t3rnel-wavepay-production.t3ratech.workers.
 
 How do I connect WavePay to Aider?
 
-Aider has no confirmed native MCP client. Use WavePay's REST API directly (POST /v2/register, POST /v2/checkouts) from your repo, or call it through another MCP client.
+Aider has no confirmed native MCP client. Use WavePay's REST API directly (POST /v2/checkouts) from your repo, or call it through another MCP client.
 
 How do I connect WavePay to Cursor?
 

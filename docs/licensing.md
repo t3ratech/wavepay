@@ -53,3 +53,27 @@ Authentication: None (public)
 ```
 curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/licensing/recover
 ```
+
+Query unified tier and cross-product unlock across t3rnel-browser, t3rnel-power-testing, and t3rnel-connectors
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `email` | query | no | string |
+| `subjectHash` | query | no | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { subjectHash, tier, crossProductUnlocked, unlockedProducts, products, entitlements, grants } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/entitlements/unified \
+  -H 'Authorization: Bearer mk_live_…'
+```

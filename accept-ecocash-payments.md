@@ -12,7 +12,7 @@ Updated 2026-12-17 · by T3raTech · Free: 25 payments per 30 days, $0; Growth (
 
 ## How it works
 
-1. **Register once.** POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/register with a name and ownerEmail. The live key is shown once.
+1. **Open an account.** Email support@t3ratech.co.zw with your business name, what you sell and the site it is sold on. We verify the business and send a live key and a test key.
 2. **Create the checkout.** Use provider paynow for a hosted checkout URL, or paynow-mobile plus phone for an express wallet push.
 3. **Confirm settlement.** Poll GET /v2/checkouts/<reference>/status or receive a signed webhook; a licence key is emailed automatically if licensing is on.
 

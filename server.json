@@ -18,7 +18,7 @@
       "headers": [
         {
           "name": "x-wavepay-service-key",
-          "description": "Merchant key from wavepay_register (mk_live_\u2026) \u2014 registration works unsigned",
+          "description": "Merchant key (mk_live_\u2026), sent when the account is opened by emailing support@t3ratech.co.zw",
           "isSecret": true
         }
       ]

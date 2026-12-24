@@ -1,10 +1,10 @@
 {
   "linkset": [
     {
-      "anchor": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3",
+      "anchor": "https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3",
       "service-desc": [
         {
-          "href": "https://wavepay.t3ratech.co.zw/openapi.json",
+          "href": "https://wavepay.t3ratech.co.zw/openapi-v3.json",
           "type": "application/json"
         }
       ],
@@ -41,27 +41,6 @@
         {
           "href": "https://wavepay.t3ratech.co.zw/skill.md",
           "type": "text/markdown"
-        }
-      ],
-      "status": [
-        {
-          "href": "https://wavepay.t3ratech.co.zw/status.html",
-          "type": "text/html"
-        }
-      ]
-    },
-    {
-      "anchor": "https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/mcp",
-      "service-desc": [
-        {
-          "href": "https://wavepay.t3ratech.co.zw/.well-known/mcp/server-card.json",
-          "type": "application/json"
-        }
-      ],
-      "service-doc": [
-        {
-          "href": "https://wavepay.t3ratech.co.zw/docs.html#mcp",
-          "type": "text/html"
         }
       ],
       "status": [

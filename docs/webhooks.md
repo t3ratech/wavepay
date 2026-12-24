@@ -27,7 +27,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/events \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -39,10 +39,12 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 
 | Field | Type | Required |
 | --- | --- | --- |
-| `eventId` | string | no |
-| `eventIds` | string | no |
+| `sinceSeq` | integer | no |
 | `afterSeq` | integer | no |
+| `eventId` | string | no |
+| `eventIds` | array | no |
 | `siteId` | string | no |
+| `limit` | integer | no |
 
 #### Responses
 
@@ -53,10 +55,10 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/events/replay \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/events/replay \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
-  -d '{"eventId":"…","eventIds":"…","afterSeq":0,"siteId":"…"}'
+  -d '{"sinceSeq":0,"afterSeq":0,"eventId":"…","eventIds":"…","siteId":"…","limit":0}'
 ```
 
 Cursor-paged USD settlement ledger for merchants
@@ -67,8 +69,10 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 
 | Name | In | Required | Type |
 | --- | --- | --- | --- |
-| `since` | query | no | string |
 | `status` | query | no | string |
+| `updatedAfter` | query | no | integer |
+| `clientReferenceId` | query | no | string |
+| `cursor` | query | no | integer |
 | `limit` | query | no | integer |
 
 #### Responses
@@ -80,7 +84,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payments \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payments \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -97,7 +101,24 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/deliveries \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/deliveries \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Inspect recent webhook delivery attempts (alias of /v3/webhooks/deliveries)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { deliveries } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhook-deliveries \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -116,11 +137,12 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 | Status | Meaning |
 | --- | --- |
 | 200 | { ok, id, status: 'pending' } |
+| 404 | NOT_FOUND |
 
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhook-deliveries/<id>/resend \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhook-deliveries/<id>/resend \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -143,7 +165,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/test \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/test \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"siteId":"…"}'
@@ -168,7 +190,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/rotate-secret \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/rotate-secret \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"siteId":"…"}'
@@ -187,6 +209,29 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/webhooks/retries/run \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/webhooks/retries/run \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Inspect a marketplace creator's 80/20 earnings balance and $50 payout eligibility
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Parameters
+
+| Name | In | Required | Type |
+| --- | --- | --- | --- |
+| `id` | path | yes | string |
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { creatorId, currency: 'USD', availableMinor, paidOutMinor, minPayoutMinor: 5000, canPayout, entries, payouts } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/marketplace/creators/<id>/ledger \
   -H 'Authorization: Bearer mk_live_…'
 ```

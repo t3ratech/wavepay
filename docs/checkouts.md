@@ -194,7 +194,7 @@ curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v2/internal
   -d '{"reference":"…","otp":"…"}'
 ```
 
-Enabled payment rails in USD (PayNow with EcoCash, OneMoney, Telecash, InnBucks, O'mari, ZimSwitch, Cards; PayPal; 2Checkout; USDT-BSC; 11 Crypto rails)
+Enabled payment rails in USD (PayNow, Mobile push, Pesepay, Flutterwave, Paystack, Paddle, Lemon Squeezy, Polar, 2Checkout, SWIFT, PayPal, USDT-BSC, Crypto)
 
 Authentication: None (public)
 
@@ -207,7 +207,7 @@ Authentication: None (public)
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/providers
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/providers
 ```
 
 List merchant checkout sessions
@@ -223,7 +223,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -241,8 +241,9 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 | `currency` | USD | no |
 | `couponCode` | string | no |
 | `locale` | string | no |
-| `customerEmail` | string | no |
-| `clientReferenceId` | string | no |
+| `buyerCountry` | string | no |
+| `vatId` | string | no |
+| `withdrawalWaiverAccepted` | boolean | no |
 | `successUrl` | string | no |
 | `cancelUrl` | string | no |
 
@@ -255,44 +256,10 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
-  -d '{"productId":"…","planId":"…","amountMinor":0,"currency":"USD","couponCode":"…","locale":"…","customerEmail":"…","clientReferenceId":"…","successUrl":"…","cancelUrl":"…"}'
-```
-
-List merchant checkout sessions (hyphenated alias)
-
-Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
-
-#### Responses
-
-| Status | Meaning |
-| --- | --- |
-| 200 | { sessions } |
-
-#### Example
-
-```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
-  -H 'Authorization: Bearer mk_live_…'
-```
-
-Create a hosted WavePay v3 checkout session (hyphenated alias)
-
-Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
-
-#### Responses
-
-| Status | Meaning |
-| --- | --- |
-| 201 | { id, url, status, amountMinor, discountMinor, currency } |
-
-#### Example
-
-```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout-sessions \
-  -H 'Authorization: Bearer mk_live_…'
+  -d '{"productId":"…","planId":"…","amountMinor":0,"currency":"USD","couponCode":"…","locale":"…","buyerCountry":"…","vatId":"…","withdrawalWaiverAccepted":true,"successUrl":"…","cancelUrl":"…"}'
 ```
 
 Fetch a single checkout session
@@ -315,7 +282,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id> \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions/<id> \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -338,7 +305,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/checkout/sessions/<id>/expire \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout/sessions/<id>/expire \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -355,7 +322,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -381,7 +348,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"productId":"…","planId":"…","amountMinor":0,"title":"…"}'
@@ -406,7 +373,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/payment-links/<id>/disable \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/payment-links/<id>/disable \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -423,7 +390,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX GET https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
@@ -451,7 +418,7 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons \
   -H 'Authorization: Bearer mk_live_…' \
   -H 'content-type: application/json' \
   -d '{"productId":"…","planId":"…","label":"…","amountMinor":0,"theme":"dark","locale":"…"}'
@@ -476,11 +443,11 @@ Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-servi
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/buttons/<id>/disable \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/buttons/<id>/disable \
   -H 'Authorization: Bearer mk_live_…'
 ```
 
-Mint an ephemeral Checkout Session when a buyer clicks a payme.js button (supports open-amount donations)
+Mint an ephemeral Checkout Session when a buyer clicks a payme.js button
 
 Authentication: None (public)
 
@@ -489,9 +456,6 @@ Authentication: None (public)
 | Field | Type | Required |
 | --- | --- | --- |
 | `buttonId` | string | yes |
-| `amountMinor` | integer | no |
-| `customerEmail` | string | no |
-| `clientReferenceId` | string | no |
 | `locale` | string | no |
 | `successUrl` | string | no |
 | `cancelUrl` | string | no |
@@ -505,7 +469,41 @@ Authentication: None (public)
 #### Example
 
 ```
-curl -sX POST https://t3rnel-wavepay-production.t3ratech.workers.dev/v3/public/button-sessions \
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/public/button-sessions \
   -H 'content-type: application/json' \
-  -d '{"buttonId":"…","amountMinor":0,"customerEmail":"…","clientReferenceId":"…","locale":"…","successUrl":"…","cancelUrl":"…"}'
+  -d '{"buttonId":"…","locale":"…","successUrl":"…","cancelUrl":"…"}'
+```
+
+List merchant checkout sessions (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 200 | { sessions } |
+
+#### Example
+
+```
+curl -sX GET https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
+```
+
+Create a hosted WavePay v3 checkout session (hyphenated alias)
+
+Authentication: Merchant key in Authorization: Bearer mk_… (or x-wavepay-service-key)
+
+#### Responses
+
+| Status | Meaning |
+| --- | --- |
+| 201 | { id, url, status, amountMinor, discountMinor, currency } |
+
+#### Example
+
+```
+curl -sX POST https://t3rnel-wavepay-v3.t3ratech.workers.dev/v3/checkout-sessions \
+  -H 'Authorization: Bearer mk_live_…'
 ```
