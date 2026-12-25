@@ -197,7 +197,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 AIエージェントはWavePayを使えますか？
 
-はい。skill.md、OpenAPIドキュメント、MCPサーバーを案内してください。エージェントはブラウザなしで登録、価格設定、決済、照合ができます。
+はい。最初に一度だけ、人がGoogleまたはGitHubでアカウントを開設します。その後はskill.md、OpenAPIドキュメント、MCPサーバーを案内すれば、エージェントはブラウザなしで決済やクーポンの作成、照合ができます。
 
 ガイド
 

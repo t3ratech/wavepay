@@ -197,7 +197,7 @@ Malipo yakikamilika, WavePay hutuma ufunguo wa leseni kwa barua pepe, na program
 
 Wakala wa AI anaweza kutumia WavePay?
 
-Ndiyo. Mwelekeze kwenye skill.md, hati ya OpenAPI au seva ya MCP. Wakala anaweza kujisajili, kupanga bei, kupokea malipo na kulinganisha bila kivinjari.
+Ndiyo. Mtu hufungua akaunti mara moja kwa Google au GitHub. Baada ya hapo mwelekeze wakala kwenye skill.md, hati ya OpenAPI au seva ya MCP: anaweza kuunda malipo na kuponi na kulinganisha bila kivinjari.
 
 Miongozo
 

@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI agent fit use WavePay by itself?
 
-Yes. Point am to skill.md, OpenAPI doc or our MCP server (/v3/mcp) so e fit register, create sessions and coupons, pull events and settle everything without browser.
+Yes. Person go open the account one time with Google or GitHub. After that, point the agent to skill.md, OpenAPI doc or our MCP server (/v3/mcp) so e fit create sessions and coupons, pull events and reconcile without browser.
 
 Guides
 

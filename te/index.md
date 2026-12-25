@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI ఏజెంట్ WavePay ను ఉపయోగించగలదా?
 
-అవును. skill.md, OpenAPI లేదా MCP సర్వర్ (/v3/mcp) ద్వారా బ్రౌజర్ లేకుండానే నమోదు, చెకౌట్ మరియు రికన్సిలియేషన్ చేయవచ్చు.
+అవును. ఒక వ్యక్తి Google లేదా GitHub తో ఒకసారి ఖాతా తెరుస్తారు. ఆ తర్వాత ఏజెంట్ skill.md, OpenAPI లేదా MCP సర్వర్ (/v3/mcp) ద్వారా బ్రౌజర్ లేకుండానే చెకౌట్ మరియు రికన్సిలియేషన్ చేయవచ్చు.
 
 Guides
 

@@ -197,7 +197,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 AI 智能体可以使用 WavePay 吗？
 
-可以。让它读取 skill.md、OpenAPI 文档或 MCP 服务器即可。智能体无需浏览器就能完成注册、定价、结账和对账。
+可以。先由真人用 Google 或 GitHub 开户一次。之后让智能体读取 skill.md、OpenAPI 文档或 MCP 服务器，它无需浏览器就能创建付款和优惠券并对账。
 
 指南
 

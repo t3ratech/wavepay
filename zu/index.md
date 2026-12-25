@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Ingabe i-AI agent ingasebenzisa i-WavePay?
 
-Yebo. Yikhombe ku-skill.md, i-OpenAPI noma iseva ye-MCP (/v3/mcp) ukuze ibhalise, idale amakhuphoni, idonse imicimbi futhi ilungise ngaphandle kwesiphequluli.
+Yebo. Umuntu uvula i-akhawunti kanye nge-Google noma i-GitHub. Emva kwalokho khombisa i-ejenti i-skill.md, i-OpenAPI noma iseva ye-MCP (/v3/mcp) ukuze idale izinkokhelo namakhuphoni futhi iqhathanise ngaphandle kwesiphequluli.
 
 Guides
 

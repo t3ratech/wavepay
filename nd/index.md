@@ -197,7 +197,7 @@ Lapho inkokhelo isiphelile, i-WavePay ithumela ukhiye welayisense nge-imeyili, n
 
 I-ejenti ye-AI ingasebenzisa i-WavePay yini?
 
-Yebo. Yikhombise i-skill.md, imibhalo ye-OpenAPI loba iseva ye-MCP. I-ejenti ingabhalisa, ibeke intengo, ikhokhise iqathanise ingelayo isiphequluli.
+Yebo. Umuntu uvula i-akhawunti kanye nge-Google loba i-GitHub. Emva kwalokho khombisa i-ejenti i-skill.md, imibhalo ye-OpenAPI loba iseva ye-MCP: ingakhokhisa iqathanise ingelayo isiphequluli.
 
 Izikhokhelo
 

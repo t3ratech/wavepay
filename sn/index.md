@@ -197,7 +197,7 @@ Mubhadharo kana wapera, WavePay inotumira kiyi yerayisensi neemail, uye app yako
 
 Ejenti yeAI inogona kushandisa WavePay here?
 
-Hongu. Iratidze skill.md, gwaro reOpenAPI kana sevha yeMCP. Ejenti inogona kunyoresa, kuisa mitengo, kubhadharisa nekuenzanisa isina browser.
+Hongu. Munhu anovhura account kamwe chete neGoogle kana GitHub. Mushure mezvo ratidza ejenti skill.md, gwaro reOpenAPI kana sevha yeMCP: inogona kubhadharisa nekuenzanisa isina browser.
 
 Nzira dzekutevera
 

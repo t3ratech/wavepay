@@ -197,7 +197,7 @@ Quando un pagamento è regolato, WavePay invia una chiave di licenza via e-mail 
 
 Un agente IA può usare WavePay?
 
-Sì. Indicagli skill.md, il documento OpenAPI o il server MCP. Un agente può registrarsi, fissare i prezzi, incassare e riconciliare senza browser.
+Sì. Una persona apre l'account una volta, con Google o GitHub. Poi indica all'agente skill.md, il documento OpenAPI o il server MCP: può creare pagamenti e coupon e riconciliare senza browser.
 
 Guide
 

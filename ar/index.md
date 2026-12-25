@@ -197,7 +197,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 هل يمكن لوكيل ذكاء اصطناعي استخدام WavePay؟
 
-نعم. وجّهه إلى skill.md أو مستند OpenAPI أو خادم MCP. يستطيع الوكيل التسجيل وتحديد الأسعار والتحصيل والمطابقة دون متصفح.
+نعم. يفتح شخص الحساب مرة واحدة عبر Google أو GitHub. بعد ذلك وجّه الوكيل إلى skill.md أو مستند OpenAPI أو خادم MCP، فيستطيع إنشاء المدفوعات والقسائم والمطابقة دون متصفح.
 
 الأدلة
 

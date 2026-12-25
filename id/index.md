@@ -197,7 +197,7 @@ Saat pembayaran selesai, WavePay mengirim kunci lisensi lewat email, dan aplikas
 
 Bisakah agen AI menggunakan WavePay?
 
-Bisa. Arahkan ke skill.md, dokumen OpenAPI, atau server MCP. Agen dapat mendaftar, menentukan harga, melakukan checkout, dan merekonsiliasi tanpa peramban.
+Bisa. Seseorang membuka akun satu kali dengan Google atau GitHub. Setelah itu, arahkan agen ke skill.md, dokumen OpenAPI, atau server MCP: agen dapat membuat pembayaran dan kupon serta merekonsiliasi tanpa peramban.
 
 Panduan
 

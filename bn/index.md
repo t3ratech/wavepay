@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 একটি AI এজেন্ট কি WavePay ব্যবহার করতে পারে?
 
-হ্যাঁ। skill.md, OpenAPI বা MCP সার্ভারে (/v3/mcp) নির্দেশ দিন—ব্রাউজার ছাড়াই রেজিস্ট্রেশন, চেকআউট ও রিকনসাইল করা যায়।
+হ্যাঁ। একজন মানুষ একবার Google বা GitHub দিয়ে অ্যাকাউন্ট খোলেন। এরপর এজেন্টকে skill.md, OpenAPI বা MCP সার্ভারে (/v3/mcp) নির্দেশ দিন—ব্রাউজার ছাড়াই চেকআউট ও রিকনসাইল করা যায়।
 
 Guides
 

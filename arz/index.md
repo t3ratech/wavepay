@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 هل يمكن لوكيل ذكاء اصطناعي استخدام WavePay؟
 
-نعم. وجّهه إلى skill.md أو مستند OpenAPI أو خادم MCP (/v3/mcp) لتسجيل المتجر وإنشاء الجلسات وسحب الأحداث بدون متصفح.
+نعم. شخص يفتح الحساب مرة واحدة بـ Google أو GitHub. بعد كده وجّه الوكيل لـ skill.md أو مستند OpenAPI أو خادم MCP (/v3/mcp) عشان ينشئ الجلسات ويسحب الأحداث من غير متصفح.
 
 Guides
 

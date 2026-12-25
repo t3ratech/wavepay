@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Can an AI agent use WavePay?
 
-Yes. Point it at skill.md, the OpenAPI document or the MCP server (/v3/mcp and /mcp). An agent can register, create sessions and coupons, pull events, and reconcile without a browser.
+Yes. A person opens the account once, with Google or GitHub. After that, point the agent at skill.md, the OpenAPI document or the MCP server (/v3/mcp): it can create sessions and coupons, pull events, and reconcile without a browser.
 
 Guides
 

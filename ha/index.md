@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Shin wakilin AI zai iya amfani da WavePay?
 
-Eh. Nuna masa skill.md, OpenAPI ko uwar garken MCP (/v3/mcp) domin ya yi rajista, ya ƙirƙiri biyan kuɗi da ragi, kuma ya daidaita ba tare da burauza ba.
+Eh. Mutum yana buɗe asusun sau ɗaya da Google ko GitHub. Bayan haka, nuna wa wakilin skill.md, OpenAPI ko uwar garken MCP (/v3/mcp) domin ya ƙirƙiri biyan kuɗi da ragi, kuma ya daidaita ba tare da burauza ba.
 
 Guides
 

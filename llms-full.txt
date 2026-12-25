@@ -598,7 +598,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 هل يمكن لوكيل ذكاء اصطناعي استخدام WavePay؟
 
-نعم. وجّهه إلى skill.md أو مستند OpenAPI أو خادم MCP. يستطيع الوكيل التسجيل وتحديد الأسعار والتحصيل والمطابقة دون متصفح.
+نعم. يفتح شخص الحساب مرة واحدة عبر Google أو GitHub. بعد ذلك وجّه الوكيل إلى skill.md أو مستند OpenAPI أو خادم MCP، فيستطيع إنشاء المدفوعات والقسائم والمطابقة دون متصفح.
 
 الأدلة
 
@@ -826,7 +826,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 هل يمكن لوكيل ذكاء اصطناعي استخدام WavePay؟
 
-نعم. وجّهه إلى skill.md أو مستند OpenAPI أو خادم MCP (/v3/mcp) لتسجيل المتجر وإنشاء الجلسات وسحب الأحداث بدون متصفح.
+نعم. شخص يفتح الحساب مرة واحدة بـ Google أو GitHub. بعد كده وجّه الوكيل لـ skill.md أو مستند OpenAPI أو خادم MCP (/v3/mcp) عشان ينشئ الجلسات ويسحب الأحداث من غير متصفح.
 
 Guides
 
@@ -1054,7 +1054,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 একটি AI এজেন্ট কি WavePay ব্যবহার করতে পারে?
 
-হ্যাঁ। skill.md, OpenAPI বা MCP সার্ভারে (/v3/mcp) নির্দেশ দিন—ব্রাউজার ছাড়াই রেজিস্ট্রেশন, চেকআউট ও রিকনসাইল করা যায়।
+হ্যাঁ। একজন মানুষ একবার Google বা GitHub দিয়ে অ্যাকাউন্ট খোলেন। এরপর এজেন্টকে skill.md, OpenAPI বা MCP সার্ভারে (/v3/mcp) নির্দেশ দিন—ব্রাউজার ছাড়াই চেকআউট ও রিকনসাইল করা যায়।
 
 Guides
 
@@ -1954,7 +1954,7 @@ Sobald eine Zahlung abgewickelt ist, sendet WavePay einen Lizenzschlüssel per E
 
 Kann ein KI-Agent WavePay nutzen?
 
-Ja. Verweisen Sie ihn auf skill.md, das OpenAPI-Dokument oder den MCP-Server. Ein Agent kann sich registrieren, Preise setzen, kassieren und abgleichen, ganz ohne Browser.
+Ja. Ein Mensch eröffnet das Konto einmal mit Google oder GitHub. Danach verweisen Sie den Agenten auf skill.md, das OpenAPI-Dokument oder den MCP-Server: Er kann Zahlungen und Gutscheine anlegen und abgleichen, ganz ohne Browser.
 
 Anleitungen
 
@@ -4877,7 +4877,7 @@ Cuando un pago se liquida, WavePay envía una clave de licencia por correo y tu 
 
 ¿Puede un agente de IA usar WavePay?
 
-Sí. Indícale skill.md, el documento OpenAPI o el servidor MCP. Un agente puede registrarse, fijar precios, cobrar y conciliar sin navegador.
+Sí. Una persona abre la cuenta una vez, con Google o GitHub. Después, indícale al agente skill.md, el documento OpenAPI o el servidor MCP: puede crear pagos y cupones y conciliar sin navegador.
 
 Guías
 
@@ -5216,7 +5216,7 @@ Quand un paiement est réglé, WavePay envoie une clé de licence par e-mail, et
 
 Un agent IA peut-il utiliser WavePay ?
 
-Oui. Indiquez-lui skill.md, le document OpenAPI ou le serveur MCP. Un agent peut s'inscrire, fixer les prix, encaisser et rapprocher sans navigateur.
+Oui. Une personne ouvre le compte une fois, avec Google ou GitHub. Ensuite, indiquez à l'agent skill.md, le document OpenAPI ou le serveur MCP : il peut créer des paiements et des coupons et rapprocher sans navigateur.
 
 Guides
 
@@ -5824,7 +5824,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Shin wakilin AI zai iya amfani da WavePay?
 
-Eh. Nuna masa skill.md, OpenAPI ko uwar garken MCP (/v3/mcp) domin ya yi rajista, ya ƙirƙiri biyan kuɗi da ragi, kuma ya daidaita ba tare da burauza ba.
+Eh. Mutum yana buɗe asusun sau ɗaya da Google ko GitHub. Bayan haka, nuna wa wakilin skill.md, OpenAPI ko uwar garken MCP (/v3/mcp) domin ya ƙirƙiri biyan kuɗi da ragi, kuma ya daidaita ba tare da burauza ba.
 
 Guides
 
@@ -6052,7 +6052,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 क्या कोई AI एजेंट WavePay इस्तेमाल कर सकता है?
 
-हाँ। उसे skill.md, OpenAPI दस्तावेज़ या MCP सर्वर की ओर इंगित करें। एजेंट बिना ब्राउज़र के पंजीकरण, मूल्य निर्धारण, चेकआउट और मिलान कर सकता है।
+हाँ। कोई व्यक्ति Google या GitHub से एक बार खाता खोलता है। उसके बाद एजेंट को skill.md, OpenAPI दस्तावेज़ या MCP सर्वर की ओर इंगित करें: वह बिना ब्राउज़र के भुगतान और कूपन बना सकता है और मिलान कर सकता है।
 
 गाइड
 
@@ -6280,7 +6280,7 @@ Saat pembayaran selesai, WavePay mengirim kunci lisensi lewat email, dan aplikas
 
 Bisakah agen AI menggunakan WavePay?
 
-Bisa. Arahkan ke skill.md, dokumen OpenAPI, atau server MCP. Agen dapat mendaftar, menentukan harga, melakukan checkout, dan merekonsiliasi tanpa peramban.
+Bisa. Seseorang membuka akun satu kali dengan Google atau GitHub. Setelah itu, arahkan agen ke skill.md, dokumen OpenAPI, atau server MCP: agen dapat membuat pembayaran dan kupon serta merekonsiliasi tanpa peramban.
 
 Panduan
 
@@ -6508,7 +6508,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Can an AI agent use WavePay?
 
-Yes. Point it at skill.md, the OpenAPI document or the MCP server (/v3/mcp and /mcp). An agent can register, create sessions and coupons, pull events, and reconcile without a browser.
+Yes. A person opens the account once, with Google or GitHub. After that, point the agent at skill.md, the OpenAPI document or the MCP server (/v3/mcp): it can create sessions and coupons, pull events, and reconcile without a browser.
 
 Guides
 
@@ -7080,7 +7080,7 @@ Quando un pagamento è regolato, WavePay invia una chiave di licenza via e-mail 
 
 Un agente IA può usare WavePay?
 
-Sì. Indicagli skill.md, il documento OpenAPI o il server MCP. Un agente può registrarsi, fissare i prezzi, incassare e riconciliare senza browser.
+Sì. Una persona apre l'account una volta, con Google o GitHub. Poi indica all'agente skill.md, il documento OpenAPI o il server MCP: può creare pagamenti e coupon e riconciliare senza browser.
 
 Guide
 
@@ -7308,7 +7308,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 AIエージェントはWavePayを使えますか？
 
-はい。skill.md、OpenAPIドキュメント、MCPサーバーを案内してください。エージェントはブラウザなしで登録、価格設定、決済、照合ができます。
+はい。最初に一度だけ、人がGoogleまたはGitHubでアカウントを開設します。その後はskill.md、OpenAPIドキュメント、MCPサーバーを案内すれば、エージェントはブラウザなしで決済やクーポンの作成、照合ができます。
 
 ガイド
 
@@ -7610,7 +7610,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI एजंट WavePay वापरू शकतो का?
 
-होय. skill.md, OpenAPI दस्तऐवज किंवा MCP सर्व्हर (/v3/mcp) वापरा; एजंट ब्राउझरशिवाय नोंदणी आणि पेमेंट हाताळू शकतो.
+होय. एक व्यक्ती Google किंवा GitHub ने एकदा खाते उघडते. त्यानंतर एजंटला skill.md, OpenAPI दस्तऐवज किंवा MCP सर्व्हर (/v3/mcp) द्या; तो ब्राउझरशिवाय पेमेंट हाताळू शकतो.
 
 Guides
 
@@ -7898,7 +7898,7 @@ Lapho inkokhelo isiphelile, i-WavePay ithumela ukhiye welayisense nge-imeyili, n
 
 I-ejenti ye-AI ingasebenzisa i-WavePay yini?
 
-Yebo. Yikhombise i-skill.md, imibhalo ye-OpenAPI loba iseva ye-MCP. I-ejenti ingabhalisa, ibeke intengo, ikhokhise iqathanise ingelayo isiphequluli.
+Yebo. Umuntu uvula i-akhawunti kanye nge-Google loba i-GitHub. Emva kwalokho khombisa i-ejenti i-skill.md, imibhalo ye-OpenAPI loba iseva ye-MCP: ingakhokhisa iqathanise ingelayo isiphequluli.
 
 Izikhokhelo
 
@@ -8419,7 +8419,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI agent fit use WavePay by itself?
 
-Yes. Point am to skill.md, OpenAPI doc or our MCP server (/v3/mcp) so e fit register, create sessions and coupons, pull events and settle everything without browser.
+Yes. Person go open the account one time with Google or GitHub. After that, point the agent to skill.md, OpenAPI doc or our MCP server (/v3/mcp) so e fit create sessions and coupons, pull events and reconcile without browser.
 
 Guides
 
@@ -8864,7 +8864,7 @@ Quando um pagamento é liquidado, a WavePay envia uma chave de licença por e-ma
 
 Um agente de IA pode usar a WavePay?
 
-Sim. Indique-lhe o skill.md, o documento OpenAPI ou o servidor MCP. Um agente pode registar-se, definir preços, cobrar e reconciliar sem navegador.
+Sim. Uma pessoa abre a conta uma vez, com Google ou GitHub. Depois, indique ao agente o skill.md, o documento OpenAPI ou o servidor MCP: pode criar pagamentos e cupões e reconciliar sem navegador.
 
 Guias
 
@@ -9092,7 +9092,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 Может ли ИИ-агент пользоваться WavePay?
 
-Да. Укажите ему skill.md, документ OpenAPI или MCP-сервер. Агент может зарегистрироваться, назначить цены, принять оплату и сверить данные без браузера.
+Да. Человек один раз открывает аккаунт через Google или GitHub. После этого укажите агенту skill.md, документ OpenAPI или MCP-сервер: он может создавать платежи и купоны и сверять данные без браузера.
 
 Руководства
 
@@ -9469,7 +9469,7 @@ Mubhadharo kana wapera, WavePay inotumira kiyi yerayisensi neemail, uye app yako
 
 Ejenti yeAI inogona kushandisa WavePay here?
 
-Hongu. Iratidze skill.md, gwaro reOpenAPI kana sevha yeMCP. Ejenti inogona kunyoresa, kuisa mitengo, kubhadharisa nekuenzanisa isina browser.
+Hongu. Munhu anovhura account kamwe chete neGoogle kana GitHub. Mushure mezvo ratidza ejenti skill.md, gwaro reOpenAPI kana sevha yeMCP: inogona kubhadharisa nekuenzanisa isina browser.
 
 Nzira dzekutevera
 
@@ -9697,7 +9697,7 @@ Malipo yakikamilika, WavePay hutuma ufunguo wa leseni kwa barua pepe, na program
 
 Wakala wa AI anaweza kutumia WavePay?
 
-Ndiyo. Mwelekeze kwenye skill.md, hati ya OpenAPI au seva ya MCP. Wakala anaweza kujisajili, kupanga bei, kupokea malipo na kulinganisha bila kivinjari.
+Ndiyo. Mtu hufungua akaunti mara moja kwa Google au GitHub. Baada ya hapo mwelekeze wakala kwenye skill.md, hati ya OpenAPI au seva ya MCP: anaweza kuunda malipo na kuponi na kulinganisha bila kivinjari.
 
 Miongozo
 
@@ -9925,7 +9925,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI ఏజెంట్ WavePay ను ఉపయోగించగలదా?
 
-అవును. skill.md, OpenAPI లేదా MCP సర్వర్ (/v3/mcp) ద్వారా బ్రౌజర్ లేకుండానే నమోదు, చెకౌట్ మరియు రికన్సిలియేషన్ చేయవచ్చు.
+అవును. ఒక వ్యక్తి Google లేదా GitHub తో ఒకసారి ఖాతా తెరుస్తారు. ఆ తర్వాత ఏజెంట్ skill.md, OpenAPI లేదా MCP సర్వర్ (/v3/mcp) ద్వారా బ్రౌజర్ లేకుండానే చెకౌట్ మరియు రికన్సిలియేషన్ చేయవచ్చు.
 
 Guides
 
@@ -10227,7 +10227,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 کیا کوئی AI ایجنٹ WavePay استعمال کر سکتا ہے؟
 
-جی ہاں۔ اسے skill.md، OpenAPI دستاویز یا MCP سرور (/v3/mcp) کی طرف رہنمائی کریں تاکہ وہ براؤزر کے بغیر رجسٹر اور چیک آؤٹ کر سکے۔
+جی ہاں۔ ایک شخص Google یا GitHub سے ایک بار اکاؤنٹ کھولتا ہے۔ اس کے بعد ایجنٹ کو skill.md، OpenAPI دستاویز یا MCP سرور (/v3/mcp) دکھائیں؛ وہ براؤزر کے بغیر چیک آؤٹ کر سکتا ہے۔
 
 Guides
 
@@ -10455,7 +10455,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Tác tử AI có thể sử dụng WavePay không?
 
-Có. Chỉ cần trỏ tới skill.md, tài liệu OpenAPI hoặc máy chủ MCP (/v3/mcp) để tự đăng ký, tạo phiên thanh toán, mã giảm giá và đối soát không cần trình duyệt.
+Có. Một người mở tài khoản một lần bằng Google hoặc GitHub. Sau đó trỏ tác nhân tới skill.md, tài liệu OpenAPI hoặc máy chủ MCP (/v3/mcp) để tạo phiên thanh toán, mã giảm giá và đối soát không cần trình duyệt.
 
 Guides
 
@@ -10683,7 +10683,7 @@ Only after your plan's included payments, and the percentage falls as your volum
 
 AI 智能体可以使用 WavePay 吗？
 
-可以。让它读取 skill.md、OpenAPI 文档或 MCP 服务器即可。智能体无需浏览器就能完成注册、定价、结账和对账。
+可以。先由真人用 Google 或 GitHub 开户一次。之后让智能体读取 skill.md、OpenAPI 文档或 MCP 服务器，它无需浏览器就能创建付款和优惠券并对账。
 
 指南
 
@@ -10971,7 +10971,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Ingabe i-AI agent ingasebenzisa i-WavePay?
 
-Yebo. Yikhombe ku-skill.md, i-OpenAPI noma iseva ye-MCP (/v3/mcp) ukuze ibhalise, idale amakhuphoni, idonse imicimbi futhi ilungise ngaphandle kwesiphequluli.
+Yebo. Umuntu uvula i-akhawunti kanye nge-Google noma i-GitHub. Emva kwalokho khombisa i-ejenti i-skill.md, i-OpenAPI noma iseva ye-MCP (/v3/mcp) ukuze idale izinkokhelo namakhuphoni futhi iqhathanise ngaphandle kwesiphequluli.
 
 Guides
 

@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 کیا کوئی AI ایجنٹ WavePay استعمال کر سکتا ہے؟
 
-جی ہاں۔ اسے skill.md، OpenAPI دستاویز یا MCP سرور (/v3/mcp) کی طرف رہنمائی کریں تاکہ وہ براؤزر کے بغیر رجسٹر اور چیک آؤٹ کر سکے۔
+جی ہاں۔ ایک شخص Google یا GitHub سے ایک بار اکاؤنٹ کھولتا ہے۔ اس کے بعد ایجنٹ کو skill.md، OpenAPI دستاویز یا MCP سرور (/v3/mcp) دکھائیں؛ وہ براؤزر کے بغیر چیک آؤٹ کر سکتا ہے۔
 
 Guides
 

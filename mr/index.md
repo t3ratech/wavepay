@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 AI एजंट WavePay वापरू शकतो का?
 
-होय. skill.md, OpenAPI दस्तऐवज किंवा MCP सर्व्हर (/v3/mcp) वापरा; एजंट ब्राउझरशिवाय नोंदणी आणि पेमेंट हाताळू शकतो.
+होय. एक व्यक्ती Google किंवा GitHub ने एकदा खाते उघडते. त्यानंतर एजंटला skill.md, OpenAPI दस्तऐवज किंवा MCP सर्व्हर (/v3/mcp) द्या; तो ब्राउझरशिवाय पेमेंट हाताळू शकतो.
 
 Guides
 

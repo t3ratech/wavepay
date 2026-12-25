@@ -197,7 +197,7 @@ When a payment settles, WavePay emails a licence key, and your app can verify th
 
 Tác tử AI có thể sử dụng WavePay không?
 
-Có. Chỉ cần trỏ tới skill.md, tài liệu OpenAPI hoặc máy chủ MCP (/v3/mcp) để tự đăng ký, tạo phiên thanh toán, mã giảm giá và đối soát không cần trình duyệt.
+Có. Một người mở tài khoản một lần bằng Google hoặc GitHub. Sau đó trỏ tác nhân tới skill.md, tài liệu OpenAPI hoặc máy chủ MCP (/v3/mcp) để tạo phiên thanh toán, mã giảm giá và đối soát không cần trình duyệt.
 
 Guides
 

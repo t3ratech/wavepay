@@ -197,7 +197,7 @@ Sobald eine Zahlung abgewickelt ist, sendet WavePay einen Lizenzschlüssel per E
 
 Kann ein KI-Agent WavePay nutzen?
 
-Ja. Verweisen Sie ihn auf skill.md, das OpenAPI-Dokument oder den MCP-Server. Ein Agent kann sich registrieren, Preise setzen, kassieren und abgleichen, ganz ohne Browser.
+Ja. Ein Mensch eröffnet das Konto einmal mit Google oder GitHub. Danach verweisen Sie den Agenten auf skill.md, das OpenAPI-Dokument oder den MCP-Server: Er kann Zahlungen und Gutscheine anlegen und abgleichen, ganz ohne Browser.
 
 Anleitungen
 
