@@ -3,7 +3,7 @@
   "info": {
     "title": "WavePay Public API v3",
     "version": "2.1.0",
-    "description": "The /v3 merchant platform, served by the Rust Worker (t3rnel-wavepay-v3). Not live on the production hostname until cutover; see docs/CUTOVER.md. The live API is openapi.json.",
+    "description": "The /v3 merchant platform, served by the Rust Worker (t3rnel-wavepay-v3). It answers at the server address below. The older v2 API is openapi.json.",
     "contact": {
       "email": "support@t3ratech.co.zw",
       "url": "https://wavepay.t3ratech.co.zw/docs.html"
